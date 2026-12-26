@@ -2358,5 +2358,8 @@
   "P_CU_Report": "Packages/SB_Credit/CU_Report",
   "P_Guarantee": "Packages/SB_Credit/CM_ guarantee"
  },
+ "picturesNotRead": [
+  "Packages/SB_Credit/CM_FolderPlace/FilterUnitImpl.dfm: Image12"
+ ],
  "childModules": []
 }

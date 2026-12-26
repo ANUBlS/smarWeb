@@ -176,6 +176,108 @@ name is added to `smartweb_api/registry/ready.json` after its checks pass (see *
 | XMasterBook — Əlavə modullar / Mühasibat və balans / Baş kitab (report (on hold)) | ⏸ waiting |
 | XPrudensial — Əlavə modullar / Müştərilər və uyğunluq / Prudensial normativlər (report (on hold)) | ⏸ waiting |
 | BackupCreator — Balans / Sistem servisi / Məlumatın arxivləşdirilməsi (runs Oracle `exp` on the user's PC — not possible in a browser; needs a server-side export decision) | ⏸ waiting |
+| P_CMArFilter — credit window (12 datasets) | ✅ ready |
+| P_CMAr_Conclusion — credit window (48 datasets; CM_ADMINISTRATION, CM_COMMON, CM_CREDIT) | ✅ ready |
+| P_CMAr_Guarantee — credit window (17 datasets; CM_Credit) | ✅ ready |
+| P_CMAr_Payment — credit window (13 datasets; CM_PAYMENT, CM_SCHEDULE, CM_UTILS, sbutil) | ✅ ready |
+| P_CMAr_Schedule — credit window (9 datasets; CM_ADMINISTRATION, CM_SCHEDULE) | ✅ ready |
+| P_CMAr_Search — credit window (1 datasets) | ✅ ready |
+| P_CMFilter — credit window (14 datasets) | ✅ ready |
+| P_CMSYSTEM — credit window (0 datasets) | ✅ ready |
+| P_CM_ADM — credit window (21 datasets; CM_ADMINISTRATION) | ✅ ready |
+| P_CM_AEBeforeOneDay — credit window (6 datasets) | ✅ ready |
+| P_CM_Activate — credit window (2 datasets; CM_ACTIVATION) | ✅ ready |
+| P_CM_AdvancedInfo — credit window (2 datasets; CM_CREDIT) | ✅ ready |
+| P_CM_Analysofcustomers_2 — credit window (24 datasets; p_business_proc, sb_transaction) | ✅ ready |
+| P_CM_AutoExpires — credit window (19 datasets; CM_AUTO_EXPIRE) | ✅ ready |
+| P_CM_AutoExpiresAll_2 — credit window (13 datasets) | ✅ ready |
+| P_CM_AutoPayment — credit window (1 datasets; CM_PAYMENT) | ✅ ready |
+| P_CM_BUSINESS_PLAN — credit window (16 datasets; CM_AKF) | ✅ ready |
+| P_CM_Bali_Src — credit window (3 datasets) | ✅ ready |
+| P_CM_CORR_Trch_Pay — credit window (2 datasets; CM_CORR_TRCH_PAY) | ✅ ready |
+| P_CM_CalcIntOB — credit window (2 datasets; CM_CALCINOUTBALANCE) | ✅ ready |
+| P_CM_Conclusion — credit window (50 datasets; CM_ADMINISTRATION, CM_COMMON, CM_CREDIT) | ✅ ready |
+| P_CM_Control — credit window (4 datasets) | ✅ ready |
+| P_CM_Corrector — credit window (2 datasets) | ✅ ready |
+| P_CM_CorrectorCardPer — credit window (4 datasets) | ✅ ready |
+| P_CM_CreditCardSettings — credit window (5 datasets; cm_cards) | ✅ ready |
+| P_CM_CreditControl — credit window (1 datasets; CM_CREDIT) | ✅ ready |
+| P_CM_Credit_Types — credit window (3 datasets) | ✅ ready |
+| P_CM_Customer — credit window (9 datasets; cm_credit) | ✅ ready |
+| P_CM_Custominformesin — credit window (9 datasets; cm_ak_reports) | ✅ ready |
+| P_CM_Custsoccategories — credit window (1 datasets) | ✅ ready |
+| P_CM_DECA — credit window (15 datasets) | ✅ ready |
+| P_CM_DefIntCalc — credit window (2 datasets; CM_CREDIT) | ✅ ready |
+| P_CM_Expire — credit window (5 datasets; CM_EXPIRE) | ✅ ready |
+| P_CM_FinishPeriodCredits — credit window (11 datasets) | ✅ ready |
+| P_CM_Fizler — credit window (1 datasets) | ✅ ready |
+| P_CM_FolderPlace — credit window (33 datasets; CM_ADMINISTRATION, cm_folder) | ✅ ready |
+| P_CM_IP — credit window (14 datasets; CM_IP) | ✅ ready |
+| P_CM_IP2YM — credit window (2 datasets; cm_im2ym) | ✅ ready |
+| P_CM_IP_SETTINGS — credit window (runs the queries stored in the table `ip_settings`; to be checked on the real database) | ⏸ waiting |
+| P_CM_IP_Schedule — credit window (7 datasets; CM_IP_SCHEDULE) | ✅ ready |
+| P_CM_ImportPayments — credit window (2 datasets; cm_agro_pay) | ✅ ready |
+| P_CM_InfoOfIntOutB — credit window (2 datasets; CM_RETURN_INT_OB) | ✅ ready |
+| P_CM_IntPlaceOB — credit window (9 datasets; CM_INT_PLACEOUTBALANCE) | ✅ ready |
+| P_CM_InterestCalculation — credit window (14 datasets; CM_CALCULATOR) | ✅ ready |
+| P_CM_InterestProg — credit window (3 datasets) | ✅ ready |
+| P_CM_LazyTransactions — credit window (2 datasets; CM_DIFFERENCE_TRANSACTIONS) | ✅ ready |
+| P_CM_Message — credit window (10 datasets) | ✅ ready |
+| P_CM_MonthsPay — credit window (5 datasets; CM_UNVERSAL) | ✅ ready |
+| P_CM_N2SD — credit window (6 datasets; CM_N3_SD) | ✅ ready |
+| P_CM_N3SD — credit window (8 datasets; CM_N3_SD) | ✅ ready |
+| P_CM_NOTES — credit window (2 datasets; cm_credit) | ✅ ready |
+| P_CM_PayGrantAmt — credit window (4 datasets; CM_PAYMENTGRANT) | ✅ ready |
+| P_CM_Payment — credit window (13 datasets; CM_PAYMENT, CM_SCHEDULE, CM_UTILS, sbutil) | ✅ ready |
+| P_CM_PaymentScheduleRep — credit window (5 datasets; CM_SCHEDULE) | ✅ ready |
+| P_CM_PenatltySettings — credit window (5 datasets; cm_setup) | ✅ ready |
+| P_CM_PledgsSorts — credit window (1 datasets) | ✅ ready |
+| P_CM_PortFel_Filials — credit window (3 datasets; CM_AK_REPORTS) | ✅ ready |
+| P_CM_Portfel_2 — credit window (14 datasets) | ✅ ready |
+| P_CM_Portokol — credit window (5 datasets; CM_COMMON) | ✅ ready |
+| P_CM_Prolongation — credit window (7 datasets; CM_PROLONGATION, CM_TRANCHE) | ✅ ready |
+| P_CM_RC_All — credit window (1 datasets; CM_RESERVE_COUNT_NEW) | ✅ ready |
+| P_CM_RETIL — credit window (22 datasets; CM_COMMON, cm_rtl) | ✅ ready |
+| P_CM_RETSETTING — credit window (30 datasets) | ✅ ready |
+| P_CM_ReReserves — credit window (0 datasets; cm_reserve_contr) | ✅ ready |
+| P_CM_ReestrInfo — credit window (5 datasets) | ✅ ready |
+| P_CM_ReserveInf — credit window (7 datasets) | ✅ ready |
+| P_CM_Reserve_CN — credit window (0 datasets; CM_RESERVE_COUNT_NEW) | ✅ ready |
+| P_CM_Reserves — credit window (1 datasets; CM_RESERVE_CONTR) | ✅ ready |
+| P_CM_RtlLizinq — credit window (2 datasets; cm_credit) | ✅ ready |
+| P_CM_SETUP — credit window (39 datasets; CM_SETUP) | ✅ ready |
+| P_CM_Schedule — credit window (9 datasets; CM_ADMINISTRATION, CM_SCHEDULE) | ✅ ready |
+| P_CM_SdNew — credit window (8 datasets; CM_SD) | ✅ ready |
+| P_CM_Search — credit window (1 datasets) | ✅ ready |
+| P_CM_SelDate — credit window (1 datasets) | ✅ ready |
+| P_CM_StartReserve — credit window (0 datasets; CM_RESERVE_REFRESH) | ✅ ready |
+| P_CM_Tranche — credit window (9 datasets; CM_TRANCHE, sbutil) | ✅ ready |
+| P_CM_TrancheCreditCards — credit window (4 datasets; CM_CARDS) | ✅ ready |
+| P_CM_TurningAccounts — credit window (5 datasets) | ✅ ready |
+| P_CM_ip_export — credit window (16 datasets) | ✅ ready |
+| P_CM_noteMCB — credit window (10 datasets; cm_credit) | ✅ ready |
+| P_CM_onclusion — credit window (51 datasets; CM_ADMINISTRATION, CM_COMMON, CM_CREDIT) | ✅ ready |
+| P_CM_pledge_guarantor — credit window (2 datasets) | ✅ ready |
+| P_CRA_ExtractMoney — credit window (4 datasets; cra_contract, sbop) | ✅ ready |
+| P_CU_Conclusion — credit window (62 datasets; CM_ADMINISTRATION, CM_COMMON, CM_CREDIT) | ✅ ready |
+| P_CU_Payment — credit window (13 datasets; CM_PAYMENT, CM_SCHEDULE, CM_UTILS, sbutil) | ✅ ready |
+| P_CU_Paymentcompany — credit window (13 datasets; CM_PAYMENT, CM_SCHEDULE, CM_UTILS, sbutil) | ✅ ready |
+| P_CU_Schedule — credit window (7 datasets; CM_ADMINISTRATION, CM_SCHEDULE) | ✅ ready |
+| P_Cm_AutoReserve_Settings — credit window (10 datasets) | ✅ ready |
+| P_Cm_Guarantee — credit window (9 datasets; CM_Credit) | ✅ ready |
+| P_Cm_Guarantee_2 — credit window (9 datasets; CM_Credit) | ✅ ready |
+| P_cm_Intcorrection — credit window (3 datasets) | ✅ ready |
+| P_cm_activits — credit window (10 datasets; CM_SETUP) | ✅ ready |
+| P_cm_bankset — credit window (1 datasets) | ✅ ready |
+| P_cm_inttrance — credit window (8 datasets; CM_CALCULATOR) | ✅ ready |
+| P_cm_obl — credit window (2 datasets; cm_obl) | ✅ ready |
+| P_cm_restr — credit window (2 datasets; CM_CREDIT) | ✅ ready |
+| P_CM_Analysofcustomers — credit window (opened only from XGuaranty, which is waiting) | ⏸ waiting |
+| P_CM_AutoExpiresAll — credit window (opened only from XGuaranty, which is waiting) | ⏸ waiting |
+| P_CM_Portfel — credit window (opened only from XGuaranty, which is waiting) | ⏸ waiting |
+| P_CR_Conclusion — credit window (opened only from XGuaranty, which is waiting) | ⏸ waiting |
+| P_CM_DailyOper — credit window (reads dataset `odstime`, which the Delphi source never opens) | ⏸ waiting |
+| P_CMCrdFilter — credit window ("Ləğv et" uses a panel the Delphi source no longer sets (its assignment is commented out)) | ⏸ waiting |
 | all others | gateway works; own Swagger section pending |
 
 The web client uses the gateway for **every** module already; the per-module sections document and

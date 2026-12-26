@@ -95,7 +95,7 @@ async function keyEvents(c: TControl, e: { key: string; keyCode: number; shift: 
   if (ref.value !== '\0' && ref.value !== '') await c.fire('OnKeyPress', c, ref);
   return { keep: ref.value !== '\0' && ref.value !== '', key: String(ref.value) };
 }
-function shiftOf(e: KeyboardEvent): string[] {
+function shiftOf(e: { shiftKey: boolean; ctrlKey: boolean; altKey: boolean }): string[] {
   const s: string[] = [];
   if (e.shiftKey) s.push('ssshift');
   if (e.ctrlKey) s.push('ssctrl');
@@ -212,9 +212,29 @@ function Ctl({ c, r }: { c: TControl; r: Rect }) {
   useLayoutEffect(() => { c.dom = ref.current; });
   const base: CSSProperties = { left: r.left, top: r.top, width: r.width, height: r.height };
   const title = c.ShowHint || c.Hint ? c.Hint.split('|')[0] || undefined : undefined;
-  const common = { ref, className: 'vc', style: base, title, onContextMenu: onContext(c), 'data-name': c.Name } as const;
+  const common = { ref, className: 'vc', style: base, title, onContextMenu: onContext(c), 'data-name': c.Name, ...mouseEvents(c) } as const;
   const el = renderKind(c, r, common);
   return el;
+}
+
+/** OnMouseMove / OnMouseDown / OnMouseUp: they go to the control under the pointer, not to its parents. */
+function mouseEvents(c: TControl) {
+  const out: Record<string, (e: React.MouseEvent<HTMLElement>) => void> = {};
+  const own = (e: React.MouseEvent<HTMLElement>) => (e.target as HTMLElement).closest('.vc') === e.currentTarget && c.Enabled;
+  const at = (e: React.MouseEvent<HTMLElement>) => { const b = e.currentTarget.getBoundingClientRect(); return [Math.round(e.clientX - b.left), Math.round(e.clientY - b.top)]; };
+  if (c.hasHandler('OnMouseMove')) {
+    let busy = false;
+    out.onMouseMove = (e) => {
+      if (busy || !own(e)) return;
+      busy = true;
+      const [x, y] = at(e);
+      run(c.fire('OnMouseMove', c, shiftOf(e), x, y).finally(() => { busy = false; }), c.Name);
+    };
+  }
+  for (const [ev, prop] of [['OnMouseDown', 'onMouseDown'], ['OnMouseUp', 'onMouseUp']] as const) {
+    if (c.hasHandler(ev)) out[prop] = (e) => { if (own(e)) { const [x, y] = at(e); run(c.fire(ev, c, ['mbleft', 'mbmiddle', 'mbright'][e.button] ?? 'mbleft', shiftOf(e), x, y), c.Name); } };
+  }
+  return out;
 }
 
 type Common = { ref: React.RefObject<HTMLDivElement | null>; className: string; style: CSSProperties; title?: string; onContextMenu?: (e: React.MouseEvent) => void };
@@ -360,9 +380,9 @@ function renderKind(c: TControl, r: Rect, p: Common): ReactNode {
     case 'image': {
       // TImage / TDBImage: the picture's data (picked file, BLOB field …); Stretch / Proportional / Center
       const im = c as any;
-      const url: string | null = im.Picture?.url ?? null;
+      const url: string | null = im.Picture?.Graphic ? im.Picture.url ?? null : im.PictureFile ? GEN_BASE + im.PictureFile : null;
       const fit = im.Stretch ? (im.Proportional ? 'contain' : 'fill') : im.Proportional ? 'contain' : 'none';
-      const active = c.hasHandler('OnClick') || c.hasHandler('OnDblClick');
+      const active = ['OnClick', 'OnDblClick', 'OnMouseMove', 'OnMouseDown', 'OnMouseUp'].some((e) => c.hasHandler(e));
       const g = im.Picture?.Graphic;
       const auto = im.AutoSize && url && g?.Width ? { width: g.Width, height: g.Height } : null;
       return (

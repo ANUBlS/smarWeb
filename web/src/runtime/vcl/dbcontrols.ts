@@ -2,7 +2,7 @@
 import { registerBuiltin } from '../env';
 import { num, str } from '../pascal';
 import { invalidate } from '../ui';
-import { TWinControl, TCustomEdit, TCheckBox, TComboBox, TRadioGroup, TControl } from './controls';
+import { TWinControl, TCustomEdit, TCheckBox, TCheckListBox, TComboBox, TRadioGroup, TControl } from './controls';
 import { TCollection, TCollectionItem, TFont, TCanvas, TStrings, Indexed, TPicture } from './classes';
 import { base64ToBlob, blobToBase64 } from '../files';
 import { colorValue } from './colors';
@@ -345,6 +345,7 @@ export class TDBNavigator extends TWinControl {
   }
 }
 registerBuiltin('TDBNavigator', TDBNavigator);
+registerBuiltin('TOracleNavigator', TDBNavigator);
 
 /* ------------------------------------------------------------------ grids */
 
@@ -659,3 +660,49 @@ registerBuiltin('TDBDateTimeEditEh', TDBDateTimeEditEh);
 registerBuiltin('TDateTimeEditEh', TDBDateTimeEditEh);
 
 export { TControl, TStrings };
+
+/** SmartBank TEvanescence (Packages/VCL/Evanescence.pas): a check list filled from ListField of a dataset;
+ *  KeyItems keeps the KeyField of every line (quoted when it is a string, ready for an `in (…)` list). */
+export class TEvanescence extends TCheckListBox {
+  DataSource: TDataSource | null = null;
+  ListField = '';
+  KeyField = '';
+  KeyItems = new TStrings();
+  private _active = false;
+  get Active() { return this._active; }
+  private async fill() {
+    const ds = linkedDataSet(this.DataSource);
+    if (!ds) return;
+    if (!ds.Active) await ds.Open();
+    this.Items.Clear();
+    this.KeyItems.Clear();
+    await ds.First();
+    while (!ds.Eof) {
+      const key = ds.FieldByName(this.KeyField);
+      this.Items.Add(ds.FieldByName(this.ListField).AsString);
+      this.KeyItems.Add(key.fieldType === 'string' ? `'${key.AsString}'` : key.AsString);
+      await ds.Next();
+    }
+  }
+  private async setActive(v: boolean) {
+    this._active = v;
+    if (v) await this.fill();
+    else { this.Items.Clear(); this.KeyItems.Clear(); }
+    invalidate();
+  }
+  Open() { return this.setActive(true); }
+  Close() { return this.setActive(false); }
+  async RefreshList() { await this.Close(); await this.Open(); }
+  GetCheckedKeyList() {
+    const l = new TStrings();
+    this.KeyItems.list().forEach((k, i) => { if (this.checks.get(i)) l.Add(k); });
+    return l;
+  }
+  UncheckAll() { this.CheckAll('cbunchecked'); }
+  ToggleAll() { this.Items.list().forEach((_, i) => this.checks.set(i, !this.checks.get(i))); invalidate(); }
+  override pset(lname: string, v: unknown) {
+    if (lname === 'active') return this.setActive(!!v).then(() => true);
+    return super.pset(lname, v);
+  }
+}
+registerBuiltin('TEvanescence', TEvanescence);

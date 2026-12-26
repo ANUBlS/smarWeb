@@ -168,6 +168,7 @@ export class TDataSet extends TComponent {
   get Eof() { return this._eof; }
   get IsEmpty() { return this.view.length === 0 && this._state !== 'dsinsert'; }
   get RecordCount() { return this.view.length; }
+  get RecCount() { return this.RecordCount; } // DOA
   get RecNo() { return this._state === 'dsinsert' ? -1 : this.cur + 1; }
   set RecNo(v: number) { void this.setRecNo(v); }
   get Modified() { return this._modified; }

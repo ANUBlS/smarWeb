@@ -217,6 +217,7 @@ python3 tools/smoke.py '' 'X*'      # logs in, opens every module (here: the ext
 SHARD=0/3 python3 tools/crawl.py out.json   # presses every toolbar button, button, tab and grid row of every
                                             # module; records exceptions and repaint churn (flicker)
 python3 tools/interact.py 0.0.0 '["row:0","tb:Yeni hesab","btn:İmtina","dlg:Bəli"]'   # drive a workflow
+python3 tools/crawl_plugins.py out.json P_CM_Payment   # the same for package windows (P_*) that open from another module
 ```
 
 Current status: every menu node opens; the crawler exercises each module's buttons, tabs and grid rows

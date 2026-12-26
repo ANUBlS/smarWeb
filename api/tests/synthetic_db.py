@@ -120,6 +120,10 @@ def learn_dfm_fields():
                 sqls[o.get('name', '')] = '\n'.join(p['SQL.Strings'])
             if isinstance(p.get('DataSet'), dict) and 'i' in p['DataSet']:
                 sources[o.get('name', '')] = p['DataSet']['i']
+            # look-up lists: ListField / KeyField of the dataset behind ListSource (TEvanescence: DataSource)
+            src = p.get('ListSource') or p.get('DataSource')
+            if isinstance(src, dict) and isinstance(p.get('ListField'), str):
+                grids.append((src.get('i', ''), [*re.split(r'[;,]', p['ListField']), p.get('KeyField')]))
             if isinstance(p.get('Columns'), list) and isinstance(p.get('DataSource'), dict):
                 grids.append((p['DataSource'].get('i', ''), [c.get('FieldName') for c in p['Columns'] if isinstance(c, dict)]))
         stack = [tree]
@@ -130,7 +134,7 @@ def learn_dfm_fields():
             for c in o.get('children', []):
                 n, cls = c.get('props', {}).get('FieldName'), c.get('class', '')
                 if n and cls.endswith('Field'):
-                    FIELD_CLASSES.setdefault(n.upper(), set()).add('DATE' if re.match(r'TDate', cls) else 'OTHER')
+                    FIELD_CLASSES.setdefault(n.upper(), set()).add('DATE' if re.match(r'TDate', cls) else 'NUM' if re.match(r'T(Float|Integer|Smallint|BCD|Currency)', cls) else 'OTHER')
             sql = '\n'.join(o.get('props', {}).get('SQL.Strings') or [])
             if not sql or re.search(r'\bjoin\b', sql, re.I):
                 continue
@@ -156,6 +160,10 @@ def learn_dfm_fields():
             for x, col in re.findall(r'\b([a-z]\w*)\s*\.\s*([a-z_][\w$#]*)', sql, re.I):
                 if x.upper() in al and col.upper() != 'ROWID':
                     TABLE_COLS.setdefault(al[x.upper()], set()).add(col.upper())
+    # FieldByName('x').AsFloat, never AsString/AsDateTime: a number
+    for js in glob.glob(str(root / '**' / '*.js'), recursive=True):
+        for col, how in re.findall(r'"FieldByName", \["(\w+)"\]\)\), "(As\w+)"', open(js, encoding='utf-8').read(), re.I):
+            READ_AS.setdefault(col.upper(), set()).add('NUM' if re.match(r'as(float|integer|currency)', how, re.I) else 'OTHER')
     # DataSet.FieldByName('status') in the code of `select * from …` datasets
     for mod, sqls in mod_sqls.items():
         low = {k.lower(): v for k, v in sqls.items()}
@@ -252,14 +260,19 @@ def select_list(sql: str) -> list[str]:
 
 
 FIELD_CLASSES: dict[str, set[str]] = {}
+READ_AS: dict[str, set[str]] = {}  # column → how the code reads it (NUM: AsFloat, AsInteger …)
 
 
 def guess(name: str) -> str:
     n = name.upper()
     if n == 'ROWID':
         return 'ROWID'
+    if READ_AS.get(n) == {'NUM'} and FIELD_CLASSES.get(n) != {'DATE'}:
+        return 'INT' if re.search(r'ID$|NO$|COUNT|CNT', n) else 'NUMBER'
     if re.search(r'DAT|DATE|TIME', n) or FIELD_CLASSES.get(n) == {'DATE'}:
         return 'DATE'
+    if FIELD_CLASSES.get(n) == {'NUM'} and re.search(r'PURPOSE|REST', n):
+        return 'NUMBER'
     # BAL_CN, BAL_CN1 … are balance account numbers (integers), not balances
     if re.search(r'ID$|^ID|_ID|NO$|COUNT|CNT|KOD|CODE|VALUTE|VAL_ACC|STATUS|FLAG|TYPE|FIL|^BAL_CN', n):
         return 'INT'

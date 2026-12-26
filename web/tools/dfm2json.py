@@ -101,6 +101,26 @@ def join_coded(parts):
     return ''.join((azdec(p[0]) if azlat else p[0]) if isinstance(p, list) else p for p in out)
 
 
+CYR = re.compile('[\u0400-\u04ff]')
+SHOWN = {'Caption', 'Hint', 'DisplayLabel', 'Title.Caption', 'text', 'Text', 'Hints.Strings'}
+
+
+def shown_texts(o):
+    """Captions whose words could be Russian too ("Дебет", "Истифадячи", "Статусу"): what a form shows is
+    Azerbaijani in this program, so what is still Cyrillic is AzLat as well. Data (FieldName, SQL) is left alone."""
+    if isinstance(o, list):
+        for x in o:
+            shown_texts(x)
+    elif isinstance(o, dict):
+        for k, v in o.items():
+            if k in SHOWN and isinstance(v, str) and CYR.search(v):
+                o[k] = azdec(v)
+            elif k in SHOWN and isinstance(v, list) and all(isinstance(x, str) for x in v):
+                o[k] = [azdec(x) for x in v]
+            else:
+                shown_texts(v)
+
+
 def parse_string(tk):
     """Parse 'abc'#13#10'def' + 'ghi' sequences. Returns decoded str.
     Adjacent pieces join only without whitespace or across a '+' (list items are separate strings)."""
