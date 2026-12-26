@@ -156,7 +156,7 @@ export default function define($) {
   return L1.result;
 });
   L0["check"] = $.fn(async function Check(p0, p1, p2) {
-  const L1 = {"field": $.copyArg(p0), "message": (p1 === undefined ? (await $.v(C, "sDefEmptyFieldMessage")) : p1), "fieldname": (p2 === undefined ? "" : p2), result: undefined};
+  const L1 = {"field": $.copyArg(p0), "message": (p1 === undefined ? L0["sdefemptyfieldmessage"] : p1), "fieldname": (p2 === undefined ? "" : p2), result: undefined};
   await $.fixArgs(L1, ["field", "message", "fieldname"]);
   if ($.truthy((await $.mv(L1["field"], "IsNull")))) {
     if ($.truthy($.eq(L1["fieldname"], ""))) {

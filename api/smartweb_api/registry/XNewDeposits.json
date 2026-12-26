@@ -8,7 +8,7 @@
   "newdepositsapplymoney.bpl": "P_NewDepositsApplyMoney",
   "newdepositsbalancesettings.bpl": "P_NewDepositsBalanceSettings",
   "newdepositscapitalize.bpl": "P_NewDepositsCapitalize",
-  "newdepositscontract.bpl": "P_NewDepositsContract_2",
+  "newdepositscontract.bpl": "P_NewDepositsContract",
   "newdepositscontrol.bpl": "P_NewDepositsControl",
   "newdepositsextractmoney.bpl": "P_NewDepositsExtractMoney",
   "newdepositsfilter.bpl": "P_NewDepositsFilter",

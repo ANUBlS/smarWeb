@@ -233,10 +233,11 @@ export function PopupLayer() {
   useEffect(() => {
     if (!p) return;
     const h = (e: MouseEvent) => { if (!ref.current?.contains(e.target as Node)) popupStore.close(); };
-    const k = (e: KeyboardEvent) => { if (e.key === 'Escape') popupStore.close(); };
+    const k = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); popupStore.close(); } };
     setTimeout(() => document.addEventListener('mousedown', h), 0);
-    document.addEventListener('keydown', k);
-    return () => { document.removeEventListener('mousedown', h); document.removeEventListener('keydown', k); };
+    // before the form sees it: Escape closes the menu only, not the window behind it
+    document.addEventListener('keydown', k, true);
+    return () => { document.removeEventListener('mousedown', h); document.removeEventListener('keydown', k, true); };
   }, [p]);
   if (!p) return null;
   const st = popupStore.get()!;

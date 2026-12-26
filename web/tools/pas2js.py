@@ -1753,7 +1753,9 @@ class Gen:
                 init.append('%s: $.asRef(%s)' % (js_str(prm['name'].lower()), pv))
             elif prm['default'] is not None:
                 init.append('%s: (%s === undefined ? %s : %s)' % (
-                    js_str(prm['name'].lower()), pv, self.const_expr(prm['default']), pv))
+                    js_str(prm['name'].lower()), pv,
+                    # a nested routine may name a constant of the routine around it
+                    self.expr(prm['default'], sc.parent) if sc.parent else self.const_expr(prm['default']), pv))
             elif self.is_open_array(prm['type']):
                 # open array parameter: indexed from 0 even when the argument is an array[1..n] constant
                 init.append('%s: $.openArr(%s)' % (js_str(prm['name'].lower()), pv))

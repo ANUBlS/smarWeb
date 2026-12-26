@@ -21,7 +21,7 @@ OUT, ONLY = sys.argv[1], sys.argv[2].split(',')
 BASE = sys.argv[3] if len(sys.argv) > 3 else 'http://localhost:5173/'
 MAX_ACTIONS = int(os.environ.get('MAX_ACTIONS', '25'))
 MAX_PARAMS = int(os.environ.get('MAX_PARAMS', '12'))
-HOSTS = os.environ.get('HOSTS', 'XCreditsMgrSB,XCreditArchive,PCustService,XCalcRateAccount').split(',')
+HOSTS = os.environ.get('HOSTS', 'XCreditsMgrSB,XCreditArchive,XDepositsMgr,XDepositsMgrNew,XNewDeposits,XNewDepositsArchive,PCustService,XCalcRateAccount').split(',')
 # {host: [package, param]}: fills the main grid of the host first (the user does it with a filter)
 FILL = {'XCreditsMgrSB': ['CMSYSTEM.bpl', 'REFRESHDATA']}
 SKIP = re.compile(r'çap|print|bağla|çıxış|exit|close|excel|export|word|sil\b|delete', re.I)
@@ -82,7 +82,7 @@ def params_of(name, bpl):
                     _calls.append((p.lower(), a))
     out = [a for p, a in _calls if p == bpl]
     for u in manifest(name)['units']:
-        m = re.search(r'(?is)procedure\s+initplugin\b[^;]*?(?:\(([^)]*)\))?\s*;\s*(?:stdcall;|export;|cdecl;)*\s*'
+        m = re.search(r'(?is)procedure\s+(?:initplugin|exportproc)\b[^;]*?(?:\(([^)]*)\))?\s*;\s*(?:stdcall;|export;|cdecl;)*\s*'
                       r'(?:var|const|type|procedure|function|begin|resourcestring)\b.*?\nend;', text(os.path.join(REPO, u['source'])))
         if m and m[1]:
             arg = re.split(r'[,:;]', re.sub(r'(?i)^\s*(const|var)\s+', '', m[1]))[0].strip()

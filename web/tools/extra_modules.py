@@ -142,3 +142,9 @@ PLUGIN_FAMILIES = {
     'XCreditsMgrSB': ['Packages/SB_Credit'],
     'XCreditArchive': ['Packages/ArCive_Credit'],
 }
+
+# Packages kept in several folders although the installation has one file: the folder of the current source.
+# Packages/SBDM_Contract_new holds the old contract form (the same file as NewDepositsManager/NewDepositsContractOld).
+PLUGIN_SOURCE = {
+    'newdepositscontract': 'NewDepositsManager/NewDepositsContract',
+}

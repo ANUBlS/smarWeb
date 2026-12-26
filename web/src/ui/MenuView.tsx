@@ -82,10 +82,11 @@ export function MenuBar({ items, className = 'win-menu' }: { items: MenuSpec[]; 
   useEffect(() => {
     if (open === null) return;
     const h = (e: MouseEvent) => { if (!ref.current?.contains(e.target as Node)) setOpen(null); };
-    const k = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(null); };
+    const k = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); setOpen(null); } };
     document.addEventListener('mousedown', h);
-    document.addEventListener('keydown', k);
-    return () => { document.removeEventListener('mousedown', h); document.removeEventListener('keydown', k); };
+    // before the form sees it: Escape closes the menu only, not the window behind it
+    document.addEventListener('keydown', k, true);
+    return () => { document.removeEventListener('mousedown', h); document.removeEventListener('keydown', k, true); };
   }, [open]);
   return (
     <div className={className} ref={ref} role="menubar">

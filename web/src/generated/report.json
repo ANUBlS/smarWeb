@@ -950,8 +950,8 @@
   },
   "P_NewDepositsContract": {
    "mainForm": null,
-   "units": 3,
-   "routines": 42,
+   "units": 5,
+   "routines": 56,
    "failed": 0
   },
   "P_NewDepositsExtractMoney": {
@@ -1234,12 +1234,6 @@
    "mainForm": null,
    "units": 2,
    "routines": 17,
-   "failed": 0
-  },
-  "P_NewDepositsContract_2": {
-   "mainForm": null,
-   "units": 5,
-   "routines": 56,
    "failed": 0
   },
   "P_NewDepositsControl": {
@@ -2184,7 +2178,7 @@
   "P_CU_Paymentcompany": "Packages/SB_Credit/CU_Paymentcompany",
   "P_FileReport": "Packages/Cards_New/FileReprt",
   "P_NewDepositsApplyMoney": "NewDepositsManager/NewDepositsApplyMoney",
-  "P_NewDepositsContract": "Packages/SBDM_Contract_new",
+  "P_NewDepositsContract": "NewDepositsManager/NewDepositsContract",
   "P_NewDepositsExtractMoney": "NewDepositsManager/NewDepositsExtractMoney",
   "P_NewDepositsWReport": "NewDepositsManager/NewDepositsWReport",
   "P_NominalCustomers": "Packages/Nominal_Customer",
@@ -2232,7 +2226,6 @@
   "P_NewDepositsExtractMoneyArchive": "NewDepositsManager/NewDepositsExtractMoneyArchive",
   "P_NewDepositsBalanceSettings": "NewDepositsManager/NewDepositsBalanceSettings",
   "P_NewDepositsCapitalize": "NewDepositsManager/NewDepositsCapitalize",
-  "P_NewDepositsContract_2": "NewDepositsManager/NewDepositsContract",
   "P_NewDepositsControl": "NewDepositsManager/NewDepositsControl",
   "P_NewDepositsFilter": "NewDepositsManager/NewDepositsFilter",
   "P_NewDepositsLogs": "NewDepositsManager/NewDepositsLogs",

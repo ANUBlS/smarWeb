@@ -1299,14 +1299,6 @@
   "name": "P_NewDepositsContract",
   "caption": "",
   "plugin": true,
-  "datasets": 17,
-  "packages": 1,
-  "sql": 0
- },
- {
-  "name": "P_NewDepositsContract_2",
-  "caption": "",
-  "plugin": true,
   "datasets": 15,
   "packages": 1,
   "sql": 0

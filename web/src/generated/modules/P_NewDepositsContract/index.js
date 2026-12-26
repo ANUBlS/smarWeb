@@ -1,7 +1,7 @@
 // Generated module manifest
 export default {
  "name": "P_NewDepositsContract",
- "dir": "Packages/SBDM_Contract_new",
+ "dir": "NewDepositsManager/NewDepositsContract",
  "mainForm": null,
  "units": [
   {
@@ -12,7 +12,7 @@ export default {
    "fail": 0,
    "activeForm": null,
    "classes": [],
-   "source": "Packages/SBDM_Contract_new/NewContractCommonDecls.pas"
+   "source": "NewDepositsManager/NewDepositsContract/NewContractCommonDecls.pas"
   },
   {
    "unit": "NewDepositsContractImpl",
@@ -24,19 +24,43 @@ export default {
    "classes": [
     "TNewDataModDepositsContract"
    ],
-   "source": "Packages/SBDM_Contract_new/NewDepositsContractImpl.pas"
+   "source": "NewDepositsManager/NewDepositsContract/NewDepositsContractImpl.pas"
+  },
+  {
+   "unit": "NewDepozitAccno",
+   "file": "NewDepozitAccno",
+   "form": "TFormDepositAccount",
+   "ok": 5,
+   "fail": 0,
+   "activeForm": null,
+   "classes": [
+    "TFormDepositAccount"
+   ],
+   "source": "NewDepositsManager/NewDepositsContract/NewDepozitAccno.pas"
+  },
+  {
+   "unit": "NewFormCreditImpl",
+   "file": "NewFormCreditImpl",
+   "form": "TFormCredit",
+   "ok": 2,
+   "fail": 0,
+   "activeForm": null,
+   "classes": [
+    "TFormCredit"
+   ],
+   "source": "NewDepositsManager/NewDepositsContract/NewFormCreditImpl.pas"
   },
   {
    "unit": "NewFormDepositContractImpl",
    "file": "NewFormDepositContractImpl",
    "form": "TNewFormDepositContract",
-   "ok": 36,
+   "ok": 43,
    "fail": 0,
    "activeForm": null,
    "classes": [
     "TNewFormDepositContract"
    ],
-   "source": "Packages/SBDM_Contract_new/NewFormDepositContractImpl.pas"
+   "source": "NewDepositsManager/NewDepositsContract/NewFormDepositContractImpl.pas"
   }
  ],
  "lib": [
