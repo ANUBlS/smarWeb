@@ -79,7 +79,7 @@ export default function define($) {
       if (!$t6) { L0["index"] = $.succ(L0["index"], 1); }
       $t6 = false;
       if (!($.ord(L0["index"]) <= $.ord($t5))) break;
-      await $.stmt((await $.mcall((await $.v(C, "Translators")), "Delete", [$.ref(async () => L0["index"], async ($t7) => { L0["index"] = $t7; })])));
+      await $.stmt((await $.mcall((await $.v(C, "Translators")), "Delete", [L0["index"]])));
       await $.tick();
     }
   }

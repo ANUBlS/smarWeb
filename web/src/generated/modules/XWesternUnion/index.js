@@ -29,18 +29,6 @@ export default {
    "source": "Packages/WesterUnion/DataModuleUnit.pas"
   },
   {
-   "unit": "ReportsUnit",
-   "file": "ReportsUnit",
-   "form": "TForm1",
-   "ok": 0,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TForm1"
-   ],
-   "source": "Packages/WesterUnion/ReportsUnit.pas"
-  },
-  {
    "unit": "WesternUnionImpl",
    "file": "WesternUnionImpl",
    "form": "TWesternUnionForm",

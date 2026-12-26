@@ -206,6 +206,8 @@ select.v-input { padding: 0 2px; }
 .v-grid { border: 1px solid var(--rule-strong); background: var(--surface); overflow: auto; border-radius: var(--radius); outline: none; }
 .v-grid:focus-within { border-color: var(--accent); }
 .v-grid table { border-collapse: separate; border-spacing: 0; table-layout: fixed; min-width: 100%; }
+/* the sticky header (z-index) stays inside its grid: a grid hidden behind another control must not show through */
+.v-grid { isolation: isolate; }
 .v-grid th { position: sticky; top: 0; z-index: 1; background: var(--sunken); text-align: left; font-weight: 500; padding: 3px 6px; border-bottom: 1px solid var(--rule-strong); border-right: 1px solid var(--rule); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; height: 22px; color: var(--ink-2); }
 .v-grid td { padding: 0 6px; height: 21px; border-bottom: 1px solid var(--rule); border-right: 1px solid var(--rule); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .v-grid.nolines td { border-right: 0; }

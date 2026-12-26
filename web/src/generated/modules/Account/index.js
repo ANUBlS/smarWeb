@@ -87,22 +87,9 @@ export default {
     "TFormInterval"
    ],
    "source": "Packages/Account/IntervalImpl.pas"
-  },
-  {
-   "unit": "UnitAccount_Search",
-   "file": "UnitAccount_Search",
-   "form": "TForm7",
-   "ok": 0,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TForm7"
-   ],
-   "source": "Packages/Account/UnitAccount_Search.pas"
   }
  ],
  "lib": [
-  "AccountDataModuleImpl",
   "OraVariables",
   "SBAccount",
   "SBAlert",

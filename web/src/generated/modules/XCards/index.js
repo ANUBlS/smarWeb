@@ -5,18 +5,6 @@ export default {
  "mainForm": "TMAINFORM",
  "units": [
   {
-   "unit": "BalansViewForm",
-   "file": "BalansViewForm",
-   "form": "TForm1",
-   "ok": 0,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TForm1"
-   ],
-   "source": "Packages/Cards_New/cards_azericard/BalansViewForm.pas"
-  },
-  {
    "unit": "EXCELNEWCARD",
    "file": "EXCELNEWCARD",
    "form": "TNEWCARDEX",
@@ -39,18 +27,6 @@ export default {
     "TMAINFORM"
    ],
    "source": "Packages/Cards_New/cards_azericard/MAINFORMImpl1.pas"
-  },
-  {
-   "unit": "MohUnit",
-   "file": "MohUnit",
-   "form": "TKorrMoh",
-   "ok": 4,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TKorrMoh"
-   ],
-   "source": "Packages/Cards_New/cards_azericard/MohUnit.pas"
   },
   {
    "unit": "PROLONGATIONUNIT",
@@ -125,90 +101,6 @@ export default {
    "source": "Packages/Cards_New/cards_azericard/U9.pas"
   },
   {
-   "unit": "Unit1",
-   "file": "Unit1",
-   "form": "TBalansViewForm",
-   "ok": 0,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TBalansViewForm"
-   ],
-   "source": "Packages/Cards_New/cards_azericard/Unit1.pas"
-  },
-  {
-   "unit": "Unit10",
-   "file": "Unit10",
-   "form": "TNewCardForm",
-   "ok": 0,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TNewCardForm"
-   ],
-   "source": "Packages/Cards_New/cards_azericard/Unit10.pas"
-  },
-  {
-   "unit": "Unit11",
-   "file": "Unit11",
-   "form": "TReport_form",
-   "ok": 0,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TReport_form"
-   ],
-   "source": "Packages/Cards_New/cards_azericard/Unit11.pas"
-  },
-  {
-   "unit": "Unit12",
-   "file": "Unit12",
-   "form": "TValidityCardForm",
-   "ok": 0,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TValidityCardForm"
-   ],
-   "source": "Packages/Cards_New/cards_azericard/Unit12.pas"
-  },
-  {
-   "unit": "Unit13",
-   "file": "Unit13",
-   "form": "TViewClientForm",
-   "ok": 0,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TViewClientForm"
-   ],
-   "source": "Packages/Cards_New/cards_azericard/Unit13.pas"
-  },
-  {
-   "unit": "Unit14",
-   "file": "Unit14",
-   "form": "TViewForm",
-   "ok": 0,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TViewForm"
-   ],
-   "source": "Packages/Cards_New/cards_azericard/Unit14.pas"
-  },
-  {
-   "unit": "Unit15",
-   "file": "Unit15",
-   "form": "TZip_Form",
-   "ok": 0,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TZip_Form"
-   ],
-   "source": "Packages/Cards_New/cards_azericard/Unit15.pas"
-  },
-  {
    "unit": "Unit155",
    "file": "Unit155",
    "form": "TPROVS",
@@ -219,30 +111,6 @@ export default {
     "TPROVS"
    ],
    "source": "Packages/Cards_New/cards_azericard/Unit155.pas"
-  },
-  {
-   "unit": "Unit16",
-   "file": "Unit16",
-   "form": "TCustomerData",
-   "ok": 1,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TCustomerData"
-   ],
-   "source": "Packages/Cards_New/cards_azericard/Unit16.pas"
-  },
-  {
-   "unit": "Unit17",
-   "file": "Unit17",
-   "form": "TForm17",
-   "ok": 0,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TForm17"
-   ],
-   "source": "Packages/Cards_New/cards_azericard/Unit17.pas"
   },
   {
    "unit": "Unit18",
@@ -257,66 +125,6 @@ export default {
    "source": "Packages/Cards_New/cards_azericard/Unit18.pas"
   },
   {
-   "unit": "Unit2",
-   "file": "Unit2",
-   "form": "TForm_New_Banks_DXX",
-   "ok": 0,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TForm_New_Banks_DXX"
-   ],
-   "source": "Packages/Cards_New/cards_azericard/Unit2.pas"
-  },
-  {
-   "unit": "Unit3",
-   "file": "Unit3",
-   "form": "TFormAbout",
-   "ok": 0,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TFormAbout"
-   ],
-   "source": "Packages/Cards_New/cards_azericard/Unit3.pas"
-  },
-  {
-   "unit": "Unit4",
-   "file": "Unit4",
-   "form": "TFormClientAC",
-   "ok": 0,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TFormClientAC"
-   ],
-   "source": "Packages/Cards_New/cards_azericard/Unit4.pas"
-  },
-  {
-   "unit": "Unit5",
-   "file": "Unit5",
-   "form": "TFormErrors",
-   "ok": 0,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TFormErrors"
-   ],
-   "source": "Packages/Cards_New/cards_azericard/Unit5.pas"
-  },
-  {
-   "unit": "Unit6",
-   "file": "Unit6",
-   "form": "TFormPayment",
-   "ok": 0,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TFormPayment"
-   ],
-   "source": "Packages/Cards_New/cards_azericard/Unit6.pas"
-  },
-  {
    "unit": "Unit7",
    "file": "Unit7",
    "form": "TFormSearch",
@@ -327,18 +135,6 @@ export default {
     "TFormSearch"
    ],
    "source": "Packages/Cards_New/cards_azericard/Unit7.pas"
-  },
-  {
-   "unit": "Unit8",
-   "file": "Unit8",
-   "form": "TFrmNewInstitution",
-   "ok": 0,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TFrmNewInstitution"
-   ],
-   "source": "Packages/Cards_New/cards_azericard/Unit8.pas"
   },
   {
    "unit": "Unit9",
@@ -593,18 +389,6 @@ export default {
    "source": "Packages/Cards_New/cards_azericard/cardnumbersource.pas"
   },
   {
-   "unit": "ceskin",
-   "file": "ceskin",
-   "form": "TCeskform",
-   "ok": 1,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TCeskform"
-   ],
-   "source": "Packages/Cards_New/cards_azericard/ceskin.pas"
-  },
-  {
    "unit": "cfile_addi",
    "file": "cfile_addi",
    "form": "TAdditional_cfile",
@@ -761,18 +545,6 @@ export default {
    "source": "Packages/Cards_New/cards_azericard/filialaccounts.pas"
   },
   {
-   "unit": "frmExcelExportImpl",
-   "file": "frmExcelExportImpl",
-   "form": "TfrmExcelExport",
-   "ok": 7,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TfrmExcelExport"
-   ],
-   "source": "Packages/Cards_New/cards_azericard/frmExcelExportImpl.pas"
-  },
-  {
    "unit": "klirinqUnit",
    "file": "klirinqUnit",
    "form": "TKlirinq_form",
@@ -819,18 +591,6 @@ export default {
     "TCustomer_new"
    ],
    "source": "Packages/Cards_New/cards_azericard/newcard.pas"
-  },
-  {
-   "unit": "newcard",
-   "file": "newcard1",
-   "form": "TCustomer_new",
-   "ok": 46,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TCustomer_new"
-   ],
-   "source": "Packages/Cards_New/cards_azericard/newcard1.pas"
   },
   {
    "unit": "onlinec",
@@ -954,30 +714,7 @@ export default {
   }
  ],
  "lib": [
-  "CC_ACCInUnit",
-  "CC_AccInForm_Unit",
-  "CC_AccOutForm_Unit",
-  "CC_AccState_Unit",
-  "CC_AccTransact_Unit",
-  "CC_AccTransaction_Unit",
-  "CC_Commision_Trans_Unit",
-  "CC_Country_Unit",
-  "CC_FormInterval_Unit",
-  "CC_Repairing_Unit",
-  "CC_Settings_Unit",
-  "CMHintBox",
-  "Contractimpl",
-  "CustomersordersImpl1",
-  "DBSumLst",
-  "DatModConstimpl",
-  "FlatsMgrIMPL",
-  "MAINFORMImpl1",
-  "MainResourceImpl",
   "OraVariables",
-  "PaymentsImpl1",
-  "PostCommisionOnusImpl",
-  "Rbsdofiles",
-  "RepContImpl",
   "SBAccount",
   "SBAlert",
   "SBAppInfo",
@@ -1001,117 +738,9 @@ export default {
   "SBSystem",
   "SBTransaction",
   "SBUtils",
-  "StatementFrmImpl",
-  "Taxfilessettings",
-  "Taxrbs",
-  "TaxsUnit",
-  "U9",
-  "Uninfo",
-  "Unit1",
-  "Unit10",
-  "Unit11",
-  "Unit12",
-  "Unit155",
-  "Unit18",
-  "Unit2",
-  "Unit22",
-  "Unit3",
-  "Unit4",
-  "Unit5",
-  "Unit6",
-  "Unit7",
-  "Unit8",
-  "Unit9",
-  "UnitAccBuyers",
-  "UnitAddBuyers",
-  "UnitAddGroups",
-  "UnitArWaresSRep",
-  "UnitArchiveWares",
-  "UnitCalcWares",
   "UnitChangePasswordForm",
-  "UnitChoice",
-  "UnitCurrentRep",
-  "UnitCurrentRepNL",
-  "UnitDat",
-  "UnitData",
-  "UnitDfile",
-  "UnitDxxx",
-  "UnitExcel",
-  "UnitGroupDat",
-  "UnitHesab",
-  "UnitImpXLS",
-  "UnitInsWares",
-  "UnitInsert_t",
-  "UnitPaymentsProperties",
-  "UnitPreview",
-  "UnitRep",
-  "UnitRepGroupNB",
-  "UnitRepGroupNL",
-  "UnitReport",
-  "UnitReportR",
-  "UnitRvisa",
   "UnitSBOraLogOn",
-  "UnitShowTrans",
-  "UnitTraffics",
-  "UnitTrafficsNL",
-  "UnitTransOut",
-  "UnitTransView",
-  "UnitUpdBuyers",
-  "UnitUpdGroups",
-  "UnitUpdTrans",
-  "UnitViewTurn",
-  "UnitWares",
-  "UnitWaresArSent",
-  "Unitcardarxiv",
-  "Unitclient2",
-  "Unitintfile",
-  "Uniybuysellwares",
-  "Unthsd",
-  "ZamirImpl1",
-  "accountcloseunit",
-  "applicationpas",
-  "arxivufx",
-  "atmendpos",
-  "balans",
-  "balhs",
-  "banksettings",
-  "card_Exchange_file",
-  "card_states",
-  "card_ufx",
-  "cardbranch",
-  "cardnumbersource",
-  "cc_BuyersImpl",
-  "cfile_addi",
-  "cfilepas",
-  "closecardunit",
-  "comp",
-  "crdtype",
-  "creditinfopas",
-  "customers",
-  "datamod1",
-  "datclose",
-  "dilingUnit",
-  "domesticbank",
-  "dpforms",
-  "excsett",
-  "filialaccounts",
-  "klirinqUnit",
-  "limittur",
-  "multiform",
-  "newcard",
-  "onlinec",
-  "opencardunit",
-  "payment",
-  "paymentsett",
-  "poscomission",
-  "quickrep",
-  "rbsstate",
-  "rezform",
-  "sboapiDataModuleImpl",
-  "setac",
-  "sms",
-  "unitfilter",
-  "unitverification"
+  "sboapiDataModuleImpl"
  ],
  "plugins": {
   "filereport.bpl": "P_FileReport"

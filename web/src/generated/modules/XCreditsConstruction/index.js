@@ -233,18 +233,6 @@ export default {
    "source": "Packages/CreditsManagerConstruction/PaymentPlaneMgrUnit.pas"
   },
   {
-   "unit": "PrnDgDlg",
-   "file": "PrnDgDlg",
-   "form": "TfPrnDBGridEHSetupDialog",
-   "ok": 5,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TfPrnDBGridEhSetupDialog"
-   ],
-   "source": "Packages/CreditsManagerConstruction/PrnDgDlg.pas"
-  },
-  {
    "unit": "QuickAccRepImpl",
    "file": "QuickAccRepImpl",
    "form": "TQuickAccRep",

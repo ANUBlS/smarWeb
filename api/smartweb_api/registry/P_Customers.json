@@ -5,63 +5,12 @@
  "mainForm": "TP_Customers_Form",
  "plugin": true,
  "plugins": {
-  "cm_conclusion.bpl": "P_CM_Conclusion",
-  "cu_conclusion.bpl": "P_CU_Conclusion",
-  "cu_payment.bpl": "P_CU_Payment",
-  "cu_schedule.bpl": "P_CU_Schedule",
-  "cu_statement.bpl": "P_cu_Statement",
-  "cu_wreport.bpl": "P_cu_WReport",
-  "sb_general.bpl": "P_Sb_General",
-  "sbdm_applymoney.bpl": "P_SBDM_ApplyMoney",
-  "sbdm_contract.bpl": "P_SBDM_Contract",
-  "sbdm_extractmoney.bpl": "P_SBDM_ExtractMoney",
-  "sbdm_wreport.bpl": "P_SBDM_WReport",
-  "transinfopack.bpl": "P_TransInfoPack"
+  "sb_general.bpl": "P_Sb_General"
  },
  "lib": [
-  "AccounFlagsLmpl",
-  "Account_edit_Unit",
-  "BProc_Trans",
-  "CO_Choose_unit",
-  "CO_In_Unit",
-  "CO_Interval_unit",
-  "CO_MemorialRep1_unit",
-  "CO_Out_Unit",
-  "CO_Statement_impl",
-  "CO_TransactionPropertiesImpl",
-  "CO_datamod_impl",
-  "CO_reportUnit",
-  "CO_transact_unit",
-  "CULogoutputImpl",
-  "CommanParametrs",
-  "CommonDeclsImpl",
-  "Creditİmpl",
   "CurrencyToHRImpl",
   "CurrencyToHR_Azeri_Impl",
-  "Cust_contactUnit",
-  "CustomersImpl",
-  "DataCustNomImpl",
-  "DataModTM",
-  "DepozLmpl",
-  "Form1_BalCnImpl",
-  "FormBalCnImpl",
-  "FormCustNomImpl",
-  "FormCustNom_GridImpl",
-  "FormOperationShow1Lmpl",
-  "FormOperationShowLmpl",
-  "FormOperationbplLmpl",
-  "FormTransaction1Lmpl",
-  "FormTransaction2Lmpl",
-  "FormTransaction3Lmpl",
-  "Form_AccountsImpl",
-  "Form_BalCnImpl",
-  "Form_Statmentlmpl",
-  "OpenAccdataImpl",
-  "OpenAccountImpl",
   "OraVariables",
-  "PaymentDataModul",
-  "PaymentDecreeImpl",
-  "Payment_DataModul",
   "SBAccount",
   "SBAlert",
   "SBAppInfo",
@@ -85,45 +34,8 @@
   "SBSystem",
   "SBTransaction",
   "SBUtils",
-  "SMSUnit",
-  "StatementDataModule",
-  "StatementImpl",
-  "StatementReportUnit",
-  "TemporaryTransactionsFormImpl",
-  "Transaction_DataModuleUnit",
-  "Transaction_DestinationImpl",
-  "Transaction_PropertiesImpl",
   "UnitChangePasswordForm",
-  "UnitDataBussProc",
-  "UnitNote",
-  "UnitPayment_order",
-  "UnitProc_type",
   "UnitSBOraLogOn",
-  "UnitTransaction",
-  "Unit_Archive",
-  "Unit_Rekvezit",
-  "Unit_Report",
-  "Unit_ReportR",
-  "Unit_TransView",
-  "UnitbussProc",
-  "UntArchive",
-  "UntIntervalRpt",
-  "UntMainReport",
-  "UntMain_Report",
-  "UntSecondReport",
-  "UntSecond_Report",
-  "accserch",
-  "addcombobox1",
-  "cap_UntMainReport",
-  "cap_UntSecondReport",
-  "co_commission_unit",
-  "co_info_unit",
-  "co_memorial",
-  "co_properties_unit",
-  "co_st_check",
-  "cuCommonDecls",
-  "cuTemporaryTransactionsViewFormImpl",
-  "inv_ArchiveImpl",
   "sboapiDataModuleImpl",
   "uAccViewFormImpl",
   "uTrViewFormImpl"
@@ -162,38 +74,6 @@
    "sql": "select * from passdeps\norder by 2",
    "variables": [],
    "unit": "FSCustInfoFormImpl"
-  },
-  {
-   "name": "Currency",
-   "source": "TFormAccount.Currency",
-   "kind": "TOracleDataSet",
-   "sql": "select -1 as Valute, 'Bütün valyutalar' as Valu_Name from Dual\nUnion All\nselect Valute, Valu_Name from Avalute\nOrder by valute",
-   "variables": [],
-   "unit": "FormAcc_Unit"
-  },
-  {
-   "name": "BalAcc",
-   "source": "TFormAccount.BalAcc",
-   "kind": "TOracleDataSet",
-   "sql": "select 'Bütün balans hesabları' as Bal_cn,'Bütün balans hesabları' as BalName from dual\nUnion All\nselect * from \n(\nselect to_char(bal_cn), BalName from bal_spr1\norder by bal_cn\n)",
-   "variables": [],
-   "unit": "FormAcc_Unit"
-  },
-  {
-   "name": "Customers",
-   "source": "TFormAccount.Customers",
-   "kind": "TOracleDataSet",
-   "sql": "select * from customers_physical\n\n\norder by ID",
-   "variables": [],
-   "unit": "FormAcc_Unit"
-  },
-  {
-   "name": "Branches",
-   "source": "TFormAccount.Branches",
-   "kind": "TOracleDataSet",
-   "sql": "select -1 as ID, 'Bütün filiallar' as name from Dual\nUnion All\nselect ID, name from filial \norder by ID",
-   "variables": [],
-   "unit": "FormAcc_Unit"
   },
   {
    "name": "Currency",
@@ -1443,173 +1323,6 @@
    "unit": "P_Transaction_Unit"
   },
   {
-   "name": "Sysdat",
-   "source": "TTransactionDataModule.Sysdat",
-   "kind": "TOracleDataSet",
-   "sql": "select tek_dat from sysdat",
-   "variables": [],
-   "unit": "TransactionDataModuleUnit"
-  },
-  {
-   "name": "DebitCurrencyData",
-   "source": "TTransactionDataModule.DebitCurrencyData",
-   "kind": "TOracleDataSet",
-   "sql": "select\n  currency.valute as ID,\n  currency.val_name as SName,\n  currency.valu_name as Name,\n  rates.OSTAT as Rate\nfrom\n  avalute currency,\n  TEMPRATE rates\nwhere\n  rates.VAL_KOD = currency.VALUTE\norder by currency.valute",
-   "variables": [],
-   "unit": "TransactionDataModuleUnit"
-  },
-  {
-   "name": "CreditCurrencyData",
-   "source": "TTransactionDataModule.CreditCurrencyData",
-   "kind": "TOracleDataSet",
-   "sql": "select\n  currency.valute as ID,\n  currency.val_name as SName,\n  currency.valu_name as Name,\n  rates.OSTAT as Rate\nfrom\n  avalute currency,\n  TEMPRATE rates\nwhere\n  rates.VAL_KOD = currency.VALUTE\norder by currency.valute",
-   "variables": [],
-   "unit": "TransactionDataModuleUnit"
-  },
-  {
-   "name": "DebitAccData",
-   "source": "TTransactionDataModule.DebitAccData",
-   "kind": "TOracleDataSet",
-   "sql": "SELECT\n  ID,\n  ACC_NO,\n  VAL_ACC,\n  NAME,\n  ISCASHBALANCE(BAL_CN1) AS ISCACHEACCOUNT\nFROM\n  ACCOUNT PARTITION ( ACTIVACC ) \nORDER BY ACC_NO\n\n/*\nCREATE OR REPLACE\nFUNCTION iscashbalance( BALANCE BAL_SPR1.BAL_CN%TYPE ) RETURN  BAL_SPR1.CASHINCOMING%TYPE\nIS\n  RESULT BAL_SPR1.CASHINCOMING%TYPE;\nBEGIN\n  SELECT CASHINCOMING INTO RESULT FROM BAL_SPR1 WHERE BAL_CN = BALANCE;\n  RETURN RESULT;\nEND;\n*/",
-   "variables": [],
-   "unit": "TransactionDataModuleUnit"
-  },
-  {
-   "name": "CreditAccData",
-   "source": "TTransactionDataModule.CreditAccData",
-   "kind": "TOracleDataSet",
-   "sql": "SELECT\n  ID,\n  ACC_NO,\n  VAL_ACC,\n  NAME,\n  ISCASHBALANCE(BAL_CN1) AS ISCACHEACCOUNT\nFROM\n  ACCOUNT PARTITION ( ACTIVACC ) \nORDER BY ACC_NO\n",
-   "variables": [],
-   "unit": "TransactionDataModuleUnit"
-  },
-  {
-   "name": "ConvertationSymbols",
-   "source": "TTransactionDataModule.ConvertationSymbols",
-   "kind": "TOracleDataSet",
-   "sql": "select * from CONVERT_ASSIGNMENTS\norder by ID\n",
-   "variables": [],
-   "unit": "TransactionDataModuleUnit"
-  },
-  {
-   "name": "CashSymbols",
-   "source": "TTransactionDataModule.CashSymbols",
-   "kind": "TOracleDataSet",
-   "sql": "SELECT\n  symbol,\n  name,\n  mediocrity\nFROM\n  kassa_b\norder by symbol ",
-   "variables": [],
-   "unit": "TransactionDataModuleUnit"
-  },
-  {
-   "name": "Currency",
-   "source": "TTransactionDataModule.Currency",
-   "kind": "TOracleDataSet",
-   "sql": "Select valute from Avalute",
-   "variables": [],
-   "unit": "TransactionDataModuleUnit"
-  },
-  {
-   "name": "OperationTypes",
-   "source": "TTransactionDataModule.OperationTypes",
-   "kind": "TOracleDataSet",
-   "sql": "select\n  *\nfrom\n  vid_op\nwhere\n  id>=0\norder by id",
-   "variables": [],
-   "unit": "TransactionDataModuleUnit"
-  },
-  {
-   "name": "Transactions",
-   "source": "TTransactionDataModule.Transactions",
-   "kind": "TOracleDataSet",
-   "sql": "SELECT\n  p.ID,\n  P.rowid,\n  p.OP_ID as OperatorID,\n  p.no_prov as OperationNo,\n  p.dat as TransactionDate,\n  p.DEBT as DebitID,\n  ad.ACC_NO as DebitAccNo,\n  p.VAL_ACC as DebitCurrencyID,\n  dc.val_name as DebitCurrencySName,\n  ad.filial as DebitBranch,\n  p.KREDIT as CreditID,\n  ac.ACC_NO as CreditAccNo,\n  p.CurrencyID_C as CreditCurrencyID,\n  cc.val_name as CreditCurrencySName,\n  ac.filial as CreditBranch,\n  p.ammount as DebitAmount,\n  p.Ammount_C as CreditAmount,\n  p.LAmmount as LAmount,\n  p.Rate_D as DebitRate,\n  p.Rate_C as CreditRate,\n  p.Bank_D as DebitBank,\n  p.Bank_K as CreditBank,\n  p.NO_PACK as PackageNumber,\n  p.SHIFR as CYPHERCODE,\n  sb_expertanalyse.getoperationtype(p.vid_op, p.val_acc, p.currencyID_c) as OPERATIONCODE,\n  p.Kassa_B as INBALANCECHAR,\n  p.Kassa_Z as OUTBALANCECHAR,\n  p.NO_FILIAL as FilialID,\n  ad.bal_cn1 as DebitBalance,\n  p.Name,\n  0 as Flags,\n  2 as status,\n  '' as REJECT_REASON\nFROM\n    account ad,\n    account ac,\n    avalute dc,\n    avalute cc,\n    provarch p\nwhere\n    p.dat =:TransactionDate\n    and (ad.ID = p.DEBT)\n    and (ac.ID = p.KREDIT)\n    and (ad.val_acc = p.val_acc)\n    and (ac.val_acc = p.CurrencyID_C)\n    and (dc.VALUTE = p.val_acc)\n    and (cc.VALUTE = p.CurrencyID_C)\n--    and ((P.OP_ID<>-1 and\n  --        not EXISTS(select SUSER from sba_userman where MUSER=uid and (type#=1 or type#=0)))\n    --      or\n      --    (P.OP_ID in(select SUSER from sba_userman where MUSER=uid and (type#=1 or type#=0))))\n\nunion all\n\nSELECT\n  p.ID,\n  P.rowid,\n  p.OP_ID as OperatorID,\n  p.no_prov as OperationNo,\n  p.dat as TransactionDate,\n  p.DEBT as DebitID,\n  ad.ACC_NO as DebitAccNo,\n  p.VAL_ACC as DebitCurrencyID,\n  dc.val_name as DebitCurrencySName,\n  ad.filial as DebitBranch,\n  p.KREDIT as CreditID,\n  ac.ACC_NO as CreditAccNo,\n  p.CurrencyID_C as CreditCurrencyID,\n  cc.val_name as CreditCurrencySName,\n  ac.filial as CreditBranch,\n  p.ammount as DebitAmount,\n  p.Ammount_C as CreditAmount,\n  p.LAmmount as LAmount,\n  p.Rate_D as DebitRate,\n  p.Rate_C as CreditRate,\n  p.Bank_D as DebitBank,\n  p.Bank_K as CreditBank,\n  p.NO_PACK as PackageNumber,\n  p.SHIFR as CYPHERCODE,\n  sb_expertanalyse.getoperationtype(p.vid_op, p.val_acc, p.currencyID_c) as OPERATIONCODE,\n  p.Kassa_B as INBALANCECHAR,\n  p.Kassa_Z as OUTBALANCECHAR,\n  p.NO_FILIAL as FilialID,\n  ad.bal_cn1 as DebitBalance,\n  p.Name,\n  0 as Flags,\n  decode(Rejected, 0, 1, 3) as status,\n  RejectReason as REJECT_REASON\nFROM\n    account ad,\n    account ac,\n    avalute dc,\n    avalute cc,\n    LAZYTRANSACTION p\nwhere\n    p.dat =:TransactionDate\n    and (ad.ID = p.DEBT)\n    and (ac.ID = p.KREDIT)\n    and (dc.VALUTE = p.val_acc)\n    and (cc.VALUTE = p.CurrencyID_C)\n  --  and ((P.OP_ID<>-1 and\n    --      not EXISTS(select SUSER from sba_userman where MUSER=uid and (type#=1 or type#=0)))\n      --    or\n        --  (P.OP_ID in(select SUSER from sba_userman where MUSER=uid and (type#=1 or type#=0))))\n\n--Order by :Title\n\n\n\n\n\n\n\n\n\n\n \n \n \n \n ",
-   "variables": [
-    {
-     "name": "TRANSACTIONDATE",
-     "type": "date"
-    }
-   ],
-   "unit": "TransactionDataModuleUnit"
-  },
-  {
-   "name": "DebitBranch",
-   "source": "TTransactionDataModule.DebitBranch",
-   "kind": "TOracleDataSet",
-   "sql": "select * from filial order by ID",
-   "variables": [],
-   "unit": "TransactionDataModuleUnit"
-  },
-  {
-   "name": "CreditBranch",
-   "source": "TTransactionDataModule.CreditBranch",
-   "kind": "TOracleDataSet",
-   "sql": "select * from filial order by ID",
-   "variables": [],
-   "unit": "TransactionDataModuleUnit"
-  },
-  {
-   "name": "Users",
-   "source": "TTransactionDataModule.Users",
-   "kind": "TOracleDataSet",
-   "sql": "select * from user$",
-   "variables": [],
-   "unit": "TransactionDataModuleUnit"
-  },
-  {
-   "name": "Operations",
-   "source": "TTransactionDataModule.Operations",
-   "kind": "TOracleQuery",
-   "sql": "SELECT \n   id, name\nFROM \n   vid_op\nOrder by\n   ID\n",
-   "variables": [],
-   "unit": "TransactionDataModuleUnit"
-  },
-  {
-   "name": "Valute",
-   "source": "TTransactionDataModule.Valute",
-   "kind": "TOracleQuery",
-   "sql": "select valute,valu_name from avalute order by valute",
-   "variables": [],
-   "unit": "TransactionDataModuleUnit"
-  },
-  {
-   "name": "Commission",
-   "source": "TTransactionDataModule.Commission",
-   "kind": "TOracleDataSet",
-   "sql": "select\n    id\n   ,name\n   ,debt\n   ,sb_complex_transactions.getaccountnumber(debt) as DebitAccount\n   ,sb_complex_transactions.GetAccountCurrency(debt) as DebitCurrency\n   ,sb_complex_transactions.getaccountcurrencyid(debt) as DebitCurrencyID\n   ,credit\n   ,sb_complex_transactions.getaccountnumber(credit) as CreditAccount\n   ,sb_complex_transactions.GetAccountCurrency(credit) as CreditCurrency\n   ,sb_complex_transactions.getaccountcurrencyid(credit) as CreditCurrencyID   \n   ,additionalDebt\n   ,sb_complex_transactions.getaccountnumber(additionalDebt) as ADebitAccount\n   ,sb_complex_transactions.GetAccountCurrency(additionalDebt) as ADebitCurrency\n   ,sb_complex_transactions.getaccountcurrencyid(additionalDebt) as AddDebitCurrencyID      \n   ,additionalCredit\n   ,sb_complex_transactions.getaccountnumber(additionalCredit) as ACreditAccount\n   ,sb_complex_transactions.GetAccountCurrency(additionalCredit) as ACreditCurrency\n   ,sb_complex_transactions.getaccountcurrencyid(additionalCredit) as AddCreditCurrencyID         \n   ,assignment\n   ,commisionassignment\n   ,UserID   \nfrom\n    commision_trans\nwhere\n   UserID = 0 or\n    UserID = (SBLogin.UserID)\norder by\n    name  ",
-   "variables": [],
-   "unit": "TransactionDataModuleUnit"
-  },
-  {
-   "name": "Destinations",
-   "source": "TTransactionDataModule.Destinations",
-   "kind": "TOracleDataSet",
-   "sql": "select d.*, d.rowid from TRDESTINATION d\norder by name",
-   "variables": [],
-   "unit": "TransactionDataModuleUnit"
-  },
-  {
-   "name": "DebitAccRestData",
-   "source": "TTransactionDataModule.DebitAccRestData",
-   "kind": "TOracleDataSet",
-   "sql": "Select\n  ACC_ID\n ,Ostat\n ,Pok_ostat\nfrom\n  Tenostat\nwhere\n  acc_id =:acc_id\n \n ",
-   "variables": [
-    {
-     "name": "ACC_ID",
-     "type": "integer"
-    }
-   ],
-   "unit": "TransactionDataModuleUnit"
-  },
-  {
-   "name": "CreditAccRestData",
-   "source": "TTransactionDataModule.CreditAccRestData",
-   "kind": "TOracleDataSet",
-   "sql": "Select\n  ACC_ID\n ,Ostat\n ,Pok_ostat\nfrom\n  Tenostat\nwhere\n  acc_id =:acc_id\n \n ",
-   "variables": [
-    {
-     "name": "ACC_ID",
-     "type": "integer"
-    }
-   ],
-   "unit": "TransactionDataModuleUnit"
-  },
-  {
    "name": "OracleDataSet2",
    "source": "TFormcust_other.OracleDataSet2",
    "kind": "TOracleDataSet",
@@ -1717,22 +1430,6 @@
  ],
  "packages": [
   {
-   "component": "?",
-   "package": "",
-   "mode": "positional",
-   "source": "*.?",
-   "routines": [
-    {
-     "name": "open_Account",
-     "call": "CallIntegerFunction"
-    },
-    {
-     "name": "upd_customers",
-     "call": "CallProcedure"
-    }
-   ]
-  },
-  {
    "component": "convertpack",
    "package": "convertpack",
    "mode": "positional",
@@ -1792,30 +1489,6 @@
     {
      "name": "update_CashInfo",
      "call": "CallProcedure"
-    }
-   ]
-  },
-  {
-   "component": "OraPackVExtraction",
-   "package": "V_Extraction",
-   "mode": "positional",
-   "source": "*.OraPackVExtraction",
-   "routines": [
-    {
-     "name": "check_account_number",
-     "call": "CallFloatFunction"
-    },
-    {
-     "name": "check_bal_number",
-     "call": "CallFloatFunction"
-    },
-    {
-     "name": "get_ostat",
-     "call": "CallProcedure"
-    },
-    {
-     "name": "get_rate",
-     "call": "CallFloatFunction"
     }
    ]
   },
@@ -1976,13 +1649,6 @@
    ]
   },
   {
-   "component": "SBComplexTrans",
-   "package": "SB_COMPLEX_TRANSACTIONS",
-   "mode": "named",
-   "source": "TTransactionDataModule.SBComplexTrans",
-   "routines": []
-  },
-  {
    "component": "SBOP",
    "package": "SBOP",
    "mode": "named",
@@ -1995,22 +1661,6 @@
     {
      "name": "close_customer",
      "call": "CallProcedure"
-    }
-   ]
-  },
-  {
-   "component": "SBTransaction",
-   "package": "SB_TRANSACTION",
-   "mode": "named",
-   "source": "TTransactionDataModule.SBTransaction",
-   "routines": [
-    {
-     "name": "transaction_commit",
-     "call": "CallIntegerFunction"
-    },
-    {
-     "name": "transactions_delayed_commit",
-     "call": "CallIntegerFunction"
     }
    ]
   },
@@ -2030,7 +1680,6 @@
  "sql": [
   "Select * from countries",
   "Select c.* from countries c where lower(c.cntr_name)<>lower('yox') and c.cntr_name<>'Azərbaycan' order by c.cntr_name",
-  "Select c.rowid ,c.* from countries c",
   "select c.rowid,c.* from countries c where lower(c.cntr_name)<>lower('yox') order by c.cntr_name",
   "select valu_name from avalute"
  ]

@@ -3,12 +3,25 @@ import datetime as dt
 import re
 
 import pytest
+from fastapi.testclient import TestClient
 
 from smartweb_api import registry
+from smartweb_api.main import create_app
 from smartweb_api.routes.modules import dataset_keys, ready_modules
 
 SAMPLE = {'integer': 7, 'float': 1.5, 'string': 'X', 'date': '2026-10-29T00:00:00', 'boolean': True}
 EXPECT = {'integer': 7, 'float': 1.5, 'string': 'X', 'date': dt.datetime(2026, 10, 29), 'boolean': 1}
+
+
+@pytest.fixture(scope='module')
+def app():
+    return create_app()
+
+
+@pytest.fixture
+def client(app, conn):
+    """One app for the thousands of cases of this file; the database connection and the session stay per test."""
+    return TestClient(app)
 
 
 def _cases():

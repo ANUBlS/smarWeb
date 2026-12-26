@@ -1329,7 +1329,7 @@ for (const n of ['TOpenDialog', 'TSaveDialog', 'TOpenPictureDialog', 'TSavePictu
 /* Inert components: exist in forms but have no browser behaviour. */
 for (const n of ['TNLSLocalizer', 'TEvanescence', 'THintBoxHelper', 'TApplicationEvents', 'TXPManifest',
   'TOleContainer', 'TExcelWorkbook', 'TExcelWorksheet', 'TWordApplication', 'TWordDocument',
-  'TIdSSLIOHandlerSocketOpenSSL', 'THTTPRIO', 'TXMLDocument', 'TQuickRep', 'TQRBand', 'TQRDBText',
+  'TIdSSLIOHandlerSocketOpenSSL', 'THTTPRIO', 'TQuickRep', 'TQRBand', 'TQRDBText',
   'TQRExpr', 'TQRShape', 'TQRSubDetail', 'TQRImage', 'TQRDBImage', 'TQRSysData', 'TQRMemo', 'TQRRichText',
   'TQRPDFFilter', 'TQRExcelFilter', 'TQRTextFilter', 'TQRCSVFilter', 'TQRHTMLFilter', 'TQRCompositeReport',
   'TQRGroup', 'TQRChildBand', 'TQRStringsBand', 'TQRPreview', 'TOracleEvent', 'TOracleLogon', 'TOracleNavigator',
@@ -1464,37 +1464,3 @@ export class TPluginToolBar extends TToolBar {
 }
 registerBuiltin('TPluginToolBar', TPluginToolBar);
 
-/*
- * Indy TIdHTTP. Request/Response carry their usual properties; the transfer itself is not done from
- * the browser (bank-internal and cross-origin hosts): Get/Post raise the connection error Indy
- * raises when the host cannot be reached, which the forms already handle in try/except.
- */
-class TIdHttpMessage extends TObject {
-  CustomHeaders = new TStrings();
-  ContentType = ''; Accept = ''; AcceptCharSet = ''; UserAgent = ''; BasicAuthentication = false;
-  Username = ''; Password = ''; ContentLength = 0; CharSet = ''; ResponseCode = 0; ResponseText = '';
-  RawHeaders = new TStrings();
-}
-export class TIdHTTP extends TComponent {
-  Request = new TIdHttpMessage();
-  Response = new TIdHttpMessage();
-  ResponseCode = 0;
-  ResponseText = '';
-  IOHandler: unknown = null;
-  HandleRedirects = false;
-  ConnectTimeout = 0;
-  ReadTimeout = 0;
-  ProxyParams = new TIdHttpMessage();
-  private fail(verb: string, url: unknown): never {
-    logger.warn(`TIdHTTP.${verb} ${String(url ?? '')} — HTTP requests are made by the server API, not from the browser`);
-    throw new PasException('EIdSocketError', `Socket Error # 10061\nConnection refused (${String(url ?? '')})`, ['exception']);
-  }
-  Get(url: unknown) { return this.fail('Get', url); }
-  Post(url: unknown) { return this.fail('Post', url); }
-  Put(url: unknown) { return this.fail('Put', url); }
-  Delete(url: unknown) { return this.fail('Delete', url); }
-  Head(url: unknown) { return this.fail('Head', url); }
-  Disconnect() { /* */ }
-  get Connected() { return false; }
-}
-registerBuiltin('TIdHTTP', TIdHTTP);

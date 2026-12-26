@@ -3,9 +3,9 @@
   "name": "Common",
   "caption": "Ümumi (sboapi və paylaşılan modullar)",
   "plugin": false,
-  "datasets": 717,
-  "packages": 77,
-  "sql": 25
+  "datasets": 309,
+  "packages": 54,
+  "sql": 6
  },
  {
   "name": "AboutBanks",
@@ -37,7 +37,7 @@
   "plugin": false,
   "datasets": 44,
   "packages": 2,
-  "sql": 2
+  "sql": 1
  },
  {
   "name": "Avalute",
@@ -115,8 +115,8 @@
   "name": "CustomerOperations",
   "caption": "Balans / Müştərilər / Müştəri üzrə əməliyyatlar",
   "plugin": false,
-  "datasets": 160,
-  "packages": 14,
+  "datasets": 155,
+  "packages": 13,
   "sql": 2
  },
  {
@@ -203,8 +203,8 @@
   "name": "OutAccount",
   "caption": "Balansdan kənar / Əməliyyat günü / Hesablar",
   "plugin": false,
-  "datasets": 32,
-  "packages": 4,
+  "datasets": 17,
+  "packages": 3,
   "sql": 0
  },
  {
@@ -1155,9 +1155,9 @@
   "name": "P_Customers",
   "caption": "Balans / Müştərilər / Fiziki şəxslər üzrə əməliyyatlar",
   "plugin": true,
-  "datasets": 149,
-  "packages": 16,
-  "sql": 5
+  "datasets": 126,
+  "packages": 12,
+  "sql": 4
  },
  {
   "name": "P_Ferid",
@@ -2187,8 +2187,8 @@
   "name": "XCards",
   "caption": "Əlavə modullar / Kartlar / Plastik kartlar (AzeriCard)",
   "plugin": false,
-  "datasets": 129,
-  "packages": 4,
+  "datasets": 128,
+  "packages": 3,
   "sql": 6
  },
  {
@@ -2211,7 +2211,7 @@
   "name": "XCcBuyers",
   "caption": "Əlavə modullar / Tikinti və kommunal / Alıcılar",
   "plugin": false,
-  "datasets": 65,
+  "datasets": 54,
   "packages": 4,
   "sql": 2
  },
@@ -2371,7 +2371,7 @@
   "name": "XFixedAssets",
   "caption": "Əlavə modullar / Mühasibat və balans / Əsas vəsaitlər",
   "plugin": false,
-  "datasets": 1,
+  "datasets": 0,
   "packages": 0,
   "sql": 0
  },
@@ -2395,7 +2395,7 @@
   "name": "XGuarantee",
   "caption": "Əlavə modullar / Kreditlər / Bank zəmanətlərinin idarə olunması",
   "plugin": false,
-  "datasets": 34,
+  "datasets": 29,
   "packages": 3,
   "sql": 0
  },
@@ -2435,9 +2435,9 @@
   "name": "XMainResource",
   "caption": "Əlavə modullar / Mühasibat və balans / Əsas vəsaitlər və resurslar",
   "plugin": false,
-  "datasets": 42,
+  "datasets": 41,
   "packages": 4,
-  "sql": 3
+  "sql": 2
  },
  {
   "name": "XMasterBook",
@@ -2684,7 +2684,7 @@
   "caption": "Əlavə modullar / Ödənişlər və köçürmələr / SWIFT menecer (IBAN)",
   "plugin": false,
   "datasets": 111,
-  "packages": 6,
+  "packages": 5,
   "sql": 0
  },
  {

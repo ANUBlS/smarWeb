@@ -4,9 +4,10 @@ from __future__ import annotations
 from fastapi.responses import JSONResponse
 from fastapi import APIRouter, Depends, Header
 
-from .. import gateway, registry
+from .. import gateway, outbound, registry
 from ..config import settings
-from ..schemas import (ApplyRecordRequest, ApplyRecordResult, CursorRequest, ErrorBody, ExecuteRequest, ExecuteResult, FetchRequest, FetchResult, LogonRequest,
+from ..schemas import (ApplyRecordRequest, ApplyRecordResult, CursorRequest, ErrorBody, ExecuteRequest, ExecuteResult, FetchRequest, FetchResult, HttpRequest, HttpResult,
+                       LogonRequest,
                        LogonResult, OkResult, PackageCallRequest, PackageCallResult, QueryRequest, QueryResult,
                        SavepointRequest, SessionResult)
 from ..sessions import Session, store
@@ -58,6 +59,11 @@ def session(x_sb_session: str | None = Header(None)):
     if not s:
         raise gateway.GatewayError(401, 'Session expired or not logged on', status=401)
     return SessionResult(username=s.username, database=s.database)
+
+
+@router.post('/http', response_model=HttpResult, summary='HTTP request of a form (TIdHTTP), to the hosts of SB_HTTP_HOSTS')
+def http(r: HttpRequest, s: Session = Depends(current)):
+    return outbound.request(r.method, r.url, r.headers, r.body, r.redirects, (r.timeoutMs or 30000) / 1000)
 
 
 @router.post('/query', response_model=QueryResult, summary='Open a dataset (TOracleDataSet.Open)')

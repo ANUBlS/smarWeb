@@ -13,6 +13,7 @@
  *   POST /api/execute        ExecuteRequest      -> ExecuteResult
  *   POST /api/package        PackageCallRequest  -> PackageCallResult
  *   POST /api/apply-record   ApplyRecordRequest  -> ApplyRecordResult
+ *   POST /api/http           HttpRequest         -> HttpResult (TIdHTTP; hosts of SB_HTTP_HOSTS)
  *   POST /api/commit | /api/rollback | /api/savepoint
  *
  * All requests carry the session id returned by logon (header X-SB-Session).
@@ -102,6 +103,18 @@ export interface ApplyRecordRequest {
 }
 export interface ApplyRecordResult { rowid?: string | null; values?: Record<string, unknown> }
 
+export interface HttpRequest {
+  source: string;
+  method: 'GET' | 'POST' | 'PUT' | 'DELETE' | 'HEAD';
+  url: string;
+  headers: [string, string][];
+  /** base64 */
+  body: string;
+  redirects: boolean;
+  timeoutMs: number;
+}
+export interface HttpResult { status: number; reason: string; headers: [string, string][]; body: string }
+
 export interface OracleApi {
   readonly name: string;
   /** Database aliases offered on the logon screen (real API only). */
@@ -119,6 +132,8 @@ export interface OracleApi {
   execute(r: ExecuteRequest): Promise<ExecuteResult>;
   callPackage(r: PackageCallRequest): Promise<PackageCallResult>;
   applyRecord(r: ApplyRecordRequest): Promise<ApplyRecordResult>;
+  /** HTTP request to another server, made by the API (real API only). */
+  http?(r: HttpRequest): Promise<HttpResult>;
   commit(): Promise<void>;
   rollback(): Promise<void>;
   savepoint(name: string): Promise<void>;

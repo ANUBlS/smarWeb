@@ -99,18 +99,6 @@ export default {
    "source": "Packages/TicketsMan/TicketsReportSettings.pas"
   },
   {
-   "unit": "Unit1",
-   "file": "Unit1",
-   "form": "TQuickReport1",
-   "ok": 0,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TQuickReport1"
-   ],
-   "source": "Packages/TicketsMan/Unit1.pas"
-  },
-  {
    "unit": "UntMainReport",
    "file": "UntMainReport",
    "form": "TQRMainReport",
@@ -160,7 +148,6 @@ export default {
  "lib": [
   "CurrencyToHRImpl",
   "CurrencyToHR_Azeri_Impl",
-  "DataModTM",
   "OraVariables",
   "SBAccount",
   "SBAlert",
@@ -187,8 +174,6 @@ export default {
   "SBUtils",
   "UnitChangePasswordForm",
   "UnitSBOraLogOn",
-  "UntMainReport",
-  "UntSecondReport",
   "sboapiDataModuleImpl"
  ],
  "plugins": {}

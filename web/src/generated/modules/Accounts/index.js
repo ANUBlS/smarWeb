@@ -103,7 +103,6 @@ export default {
  ],
  "lib": [
   "AccessSelectFormImpl",
-  "AccountDataModuleImpl",
   "OraVariables",
   "SBAccount",
   "SBAlert",

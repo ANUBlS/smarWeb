@@ -27,18 +27,6 @@ export default {
     "TFixedAssetsImpl"
    ],
    "source": "Packages/FixedAssetsManager/FixedAssetsManager.pas"
-  },
-  {
-   "unit": "FixedDataModule",
-   "file": "FixedDataModule",
-   "form": "TDataModuleFixed",
-   "ok": 0,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TDataModuleFixed"
-   ],
-   "source": "Packages/FixedAssetsManager/FixedDataModule.pas"
   }
  ],
  "lib": [

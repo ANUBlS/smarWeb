@@ -837,7 +837,8 @@ function GridView({ g, p, r }: { g: TDBGrid; p: Common; r: Rect }) {
       })(), g.Name);
     };
     if ((e.key === 'F2' || e.key === 'Enter') && openEd()) { e.preventDefault(); return; }
-    if (ch && !e.ctrlKey && !e.altKey && !e.metaKey && openEd(ch)) { e.preventDefault(); return; }
+    // Escape, Enter and Backspace are characters for OnKeyPress, but no cell text (Backspace starts with an empty cell)
+    if (ch && (ch >= ' ' || ch === '\b') && !e.ctrlKey && !e.altKey && !e.metaKey && openEd(ch === '\b' ? '' : ch)) { e.preventDefault(); return; }
     switch (e.key) {
       case 'ArrowDown': go(cur + 1); break;
       case 'ArrowUp': go(cur - 1); break;

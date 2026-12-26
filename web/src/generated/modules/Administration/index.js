@@ -273,18 +273,6 @@ export default {
     "Tfingers"
    ],
    "source": "Packages/Administration/finger.pas"
-  },
-  {
-   "unit": "uBalAccs",
-   "file": "uBalAccs",
-   "form": "TfrmBalAccs",
-   "ok": 5,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TfrmBalAccs"
-   ],
-   "source": "Packages/Administration/uBalAccs.pas"
   }
  ],
  "lib": [

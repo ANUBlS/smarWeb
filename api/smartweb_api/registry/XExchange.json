@@ -32,7 +32,6 @@
   "SBTransaction",
   "SBUtils",
   "UnitChangePasswordForm",
-  "UnitRep",
   "UnitSBOraLogOn",
   "sboapiDataModuleImpl"
  ],

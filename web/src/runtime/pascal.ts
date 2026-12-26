@@ -73,6 +73,7 @@ function excMember(e: PasException, lname: string): Found {
   if (lname === 'message') return e.message;
   if (lname === 'classname') return e.className;
   if (lname === 'errorcode') return (e as any).errorCode ?? 0;
+  if (lname === 'errormessage') return (e as any).errorMessage ?? '';
   if (e.obj) return reflectGet(e.obj, lname);
   return NOTFOUND;
 }
@@ -283,14 +284,14 @@ export function makeDollar(env: Env) {
         if (s != null && !(s instanceof UnitObj) && (await hasMember(s, l))) return v;
       }
       const type = envOf(C).declaredType(C[C.length - 1] as UnitObj, name.toLowerCase());
-      return type ? { __nilOf: type, __env: envOf(C) } : v;
+      return type ? { __nilOf: type, __env: envOf(C), __read: () => $.v(C, name) } : v;
     },
 
     /* with-blocks: W = with objects (outer→inner), fb = local accessor or scope chain */
     async wv(W: unknown[], name: string, fb: Accessor | Chain, nocall: boolean) {
       const l = name.toLowerCase();
       for (let i = W.length - 1; i >= 0; i--) {
-        const o = W[i];
+        const o = await liveWith(W[i]);
         if (o == null) continue;
         if (nilWith(o, l)) throw accessViolation(name);
         const r = await getMember(o, l);
@@ -304,7 +305,7 @@ export function makeDollar(env: Env) {
     async wset(W: unknown[], name: string, v: unknown, fb: Accessor | Chain) {
       const l = name.toLowerCase();
       for (let i = W.length - 1; i >= 0; i--) {
-        const o = W[i];
+        const o = await liveWith(W[i]);
         if (o == null) continue;
         if (nilWith(o, l)) throw accessViolation(name);
         if (await hasMember(o, l)) { if (await setMember(o, l, v)) return; }
@@ -316,7 +317,7 @@ export function makeDollar(env: Env) {
     async wcall(W: unknown[], name: string, args: unknown[], fb: Accessor | Chain) {
       const l = name.toLowerCase();
       for (let i = W.length - 1; i >= 0; i--) {
-        const o = W[i];
+        const o = await liveWith(W[i]);
         if (o == null) continue;
         if (nilWith(o, l)) throw accessViolation(name);
         const r = await getMember(o, l);
@@ -549,6 +550,12 @@ function classHasMember(env: Env, type: string, l: string): boolean {
     builtinMembers.set(root.toLowerCase(), names);
   }
   return names.has(l);
+}
+/** `with Form2 do begin if not Assigned(Form2) then Form2 := TForm2.Create(Self); ShowModal …`: the variable was nil
+ *  at `with`; once the block has created the object, its members are that object's. */
+async function liveWith(o: unknown): Promise<unknown> {
+  const read = (o as { __read?: () => Promise<unknown> } | null)?.__read;
+  return read ? (await read()) ?? o : o;
 }
 function nilWith(o: unknown, l: string): boolean {
   const m = o as { __nilOf?: string; __env?: Env };

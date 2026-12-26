@@ -5,28 +5,6 @@ export default {
  "mainForm": "TP_Customers_Form",
  "units": [
   {
-   "unit": "AccGetReport",
-   "file": "AccGetReport",
-   "form": null,
-   "ok": 9,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [],
-   "source": "Packages/P_Customers/AccGetReport.pas"
-  },
-  {
-   "unit": "CO_Upd_Cust_Unit",
-   "file": "CO_Upd_Cust_Unit",
-   "form": null,
-   "ok": 24,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TCO_Upd_Cust"
-   ],
-   "source": "Packages/P_Customers/CO_Upd_Cust_Unit.pas"
-  },
-  {
    "unit": "CurrencyToHR_Azeri_Impl",
    "file": "CurrencyToHR_Azeri_Impl",
    "form": null,
@@ -47,54 +25,6 @@ export default {
     "TCustomerInfoForm"
    ],
    "source": "Packages/P_Customers/FSCustInfoFormImpl.pas"
-  },
-  {
-   "unit": "FormAcc_Unit",
-   "file": "FormAcc_Unit",
-   "form": "TFormAccount",
-   "ok": 12,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TFormAccount"
-   ],
-   "source": "Packages/P_Customers/FormAcc_Unit.pas"
-  },
-  {
-   "unit": "InFormUnit",
-   "file": "InFormUnit",
-   "form": "TInForm",
-   "ok": 30,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TInForm"
-   ],
-   "source": "Packages/P_Customers/InFormUnit.pas"
-  },
-  {
-   "unit": "MemorialRep",
-   "file": "MemorialRep",
-   "form": "TCO_MemorialRep",
-   "ok": 1,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TCO_MemorialRep"
-   ],
-   "source": "Packages/P_Customers/MemorialRep.pas"
-  },
-  {
-   "unit": "OutForm_Unit",
-   "file": "OutForm_Unit",
-   "form": "TOutForm",
-   "ok": 23,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TOutForm"
-   ],
-   "source": "Packages/P_Customers/OutForm_Unit.pas"
   },
   {
    "unit": "PEPUnit9",
@@ -433,18 +363,6 @@ export default {
    "source": "Packages/P_Customers/P_Transaction_Unit.pas"
   },
   {
-   "unit": "P_UNITORDER",
-   "file": "P_UNITORDER",
-   "form": "TFORM_ORDERREP",
-   "ok": 0,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TFORM_ORDERREP"
-   ],
-   "source": "Packages/P_Customers/P_UNITORDER.pas"
-  },
-  {
    "unit": "P_Upd_Cust_Form",
    "file": "P_Upd_Cust_Form",
    "form": "TP_Upd_Cust",
@@ -505,78 +423,6 @@ export default {
    "source": "Packages/P_Customers/Ph_CO_TemplAddEditUnit.pas"
   },
   {
-   "unit": "Ph_CO_frmWReportUnit",
-   "file": "Ph_CO_frmWReportUnit",
-   "form": null,
-   "ok": 2,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TPh_CO_frmWReport"
-   ],
-   "source": "Packages/P_Customers/Ph_CO_frmWReportUnit.pas"
-  },
-  {
-   "unit": "QUNITORDER",
-   "file": "QUNITORDER",
-   "form": "TQuickReport1",
-   "ok": 0,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TQuickReport1"
-   ],
-   "source": "Packages/P_Customers/QUNITORDER.pas"
-  },
-  {
-   "unit": "RepR_unit",
-   "file": "RepR_unit",
-   "form": "TFormRepR",
-   "ok": 2,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TFormRepR"
-   ],
-   "source": "Packages/P_Customers/RepR_unit.pas"
-  },
-  {
-   "unit": "Rep_unit",
-   "file": "Rep_unit",
-   "form": "TFormRep",
-   "ok": 2,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TFormRep"
-   ],
-   "source": "Packages/P_Customers/Rep_unit.pas"
-  },
-  {
-   "unit": "TransactionDataModuleUnit",
-   "file": "TransactionDataModuleUnit",
-   "form": "TTransactionDataModule",
-   "ok": 0,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TTransactionDataModule"
-   ],
-   "source": "Packages/P_Customers/TransactionDataModuleUnit.pas"
-  },
-  {
-   "unit": "UNITORDER",
-   "file": "UNITORDER",
-   "form": "TForm2",
-   "ok": 0,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TForm2"
-   ],
-   "source": "Packages/P_Customers/UNITORDER.pas"
-  },
-  {
    "unit": "Unit9Form_other",
    "file": "Unit9Form_other",
    "form": "TFormcust_other",
@@ -613,18 +459,6 @@ export default {
    "source": "Packages/P_Customers/UnitFrmZoom.pas"
   },
   {
-   "unit": "Unit_ORDER_REP",
-   "file": "Unit_ORDER_REP",
-   "form": "TQuickReport1",
-   "ok": 0,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TQuickReport1"
-   ],
-   "source": "Packages/P_Customers/Unit_ORDER_REP.pas"
-  },
-  {
    "unit": "Unit_description",
    "file": "Unit_description",
    "form": "TForm_description",
@@ -635,18 +469,6 @@ export default {
     "TForm_description"
    ],
    "source": "Packages/P_Customers/Unit_description.pas"
-  },
-  {
-   "unit": "Unit_form_other",
-   "file": "Unit_form_other",
-   "form": "TForm9",
-   "ok": 0,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TForm9"
-   ],
-   "source": "Packages/P_Customers/Unit_form_other.pas"
   },
   {
    "unit": "Unit_id_quality",
@@ -661,18 +483,6 @@ export default {
    "source": "Packages/P_Customers/Unit_id_quality.pas"
   },
   {
-   "unit": "accserch",
-   "file": "accserch",
-   "form": "TFormAccounts_PaymetOreder",
-   "ok": 9,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TFormAccounts_PaymetOreder"
-   ],
-   "source": "Packages/P_Customers/accserch.pas"
-  },
-  {
    "unit": "addcombobox",
    "file": "addcombobox",
    "form": null,
@@ -681,18 +491,6 @@ export default {
    "activeForm": null,
    "classes": [],
    "source": "Packages/P_Customers/addcombobox.pas"
-  },
-  {
-   "unit": "customers_operation_impl",
-   "file": "customers_operation_impl",
-   "form": null,
-   "ok": 103,
-   "fail": 0,
-   "activeForm": "TCO_Main",
-   "classes": [
-    "TCO_Main"
-   ],
-   "source": "Packages/P_Customers/customers_operation_impl.pas"
   },
   {
    "unit": "p_CO_Statement_Unit",
@@ -741,64 +539,12 @@ export default {
     "TP_Customers_Form"
    ],
    "source": "Packages/P_Customers/phy_cust_Unit.pas"
-  },
-  {
-   "unit": "transview_unit",
-   "file": "transview_unit",
-   "form": "TFormTransView",
-   "ok": 0,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TFormTransView"
-   ],
-   "source": "Packages/P_Customers/transview_unit.pas"
   }
  ],
  "lib": [
-  "AccounFlagsLmpl",
-  "Account_edit_Unit",
-  "BProc_Trans",
-  "CO_Choose_unit",
-  "CO_In_Unit",
-  "CO_Interval_unit",
-  "CO_MemorialRep1_unit",
-  "CO_Out_Unit",
-  "CO_Statement_impl",
-  "CO_TransactionPropertiesImpl",
-  "CO_datamod_impl",
-  "CO_reportUnit",
-  "CO_transact_unit",
-  "CULogoutputImpl",
-  "CommanParametrs",
-  "CommonDeclsImpl",
-  "Creditİmpl",
   "CurrencyToHRImpl",
   "CurrencyToHR_Azeri_Impl",
-  "Cust_contactUnit",
-  "CustomersImpl",
-  "DataCustNomImpl",
-  "DataModTM",
-  "DepozLmpl",
-  "Form1_BalCnImpl",
-  "FormBalCnImpl",
-  "FormCustNomImpl",
-  "FormCustNom_GridImpl",
-  "FormOperationShow1Lmpl",
-  "FormOperationShowLmpl",
-  "FormOperationbplLmpl",
-  "FormTransaction1Lmpl",
-  "FormTransaction2Lmpl",
-  "FormTransaction3Lmpl",
-  "Form_AccountsImpl",
-  "Form_BalCnImpl",
-  "Form_Statmentlmpl",
-  "OpenAccdataImpl",
-  "OpenAccountImpl",
   "OraVariables",
-  "PaymentDataModul",
-  "PaymentDecreeImpl",
-  "Payment_DataModul",
   "SBAccount",
   "SBAlert",
   "SBAppInfo",
@@ -822,61 +568,13 @@ export default {
   "SBSystem",
   "SBTransaction",
   "SBUtils",
-  "SMSUnit",
-  "StatementDataModule",
-  "StatementImpl",
-  "StatementReportUnit",
-  "TemporaryTransactionsFormImpl",
-  "Transaction_DataModuleUnit",
-  "Transaction_DestinationImpl",
-  "Transaction_PropertiesImpl",
   "UnitChangePasswordForm",
-  "UnitDataBussProc",
-  "UnitNote",
-  "UnitPayment_order",
-  "UnitProc_type",
   "UnitSBOraLogOn",
-  "UnitTransaction",
-  "Unit_Archive",
-  "Unit_Rekvezit",
-  "Unit_Report",
-  "Unit_ReportR",
-  "Unit_TransView",
-  "UnitbussProc",
-  "UntArchive",
-  "UntIntervalRpt",
-  "UntMainReport",
-  "UntMain_Report",
-  "UntSecondReport",
-  "UntSecond_Report",
-  "accserch",
-  "addcombobox1",
-  "cap_UntMainReport",
-  "cap_UntSecondReport",
-  "co_commission_unit",
-  "co_info_unit",
-  "co_memorial",
-  "co_properties_unit",
-  "co_st_check",
-  "cuCommonDecls",
-  "cuTemporaryTransactionsViewFormImpl",
-  "inv_ArchiveImpl",
   "sboapiDataModuleImpl",
   "uAccViewFormImpl",
   "uTrViewFormImpl"
  ],
  "plugins": {
-  "cm_conclusion.bpl": "P_CM_Conclusion",
-  "cu_conclusion.bpl": "P_CU_Conclusion",
-  "cu_payment.bpl": "P_CU_Payment",
-  "cu_schedule.bpl": "P_CU_Schedule",
-  "cu_statement.bpl": "P_cu_Statement",
-  "cu_wreport.bpl": "P_cu_WReport",
-  "sb_general.bpl": "P_Sb_General",
-  "sbdm_applymoney.bpl": "P_SBDM_ApplyMoney",
-  "sbdm_contract.bpl": "P_SBDM_Contract",
-  "sbdm_extractmoney.bpl": "P_SBDM_ExtractMoney",
-  "sbdm_wreport.bpl": "P_SBDM_WReport",
-  "transinfopack.bpl": "P_TransInfoPack"
+  "sb_general.bpl": "P_Sb_General"
  }
 };

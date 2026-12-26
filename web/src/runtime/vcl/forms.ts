@@ -8,7 +8,7 @@ import type { DfmNode } from '../dfm';
 import { mergeInherited } from '../dfm';
 import { TComponent, REF_PROPS, runGuarded, setRefResolver, whileLoading, whileStreaming, eventDepth, onEventEnd } from './component';
 import { TControl, TWinControl, TTabSheet, TPageControl, TStatusPanel, THeaderSection, TListColumn, TTimer, TTreeView } from './controls';
-import { TStrings, TCollection, TFont } from './classes';
+import { Indexed, TStrings, TCollection, TFont } from './classes';
 import { colorValue } from './colors';
 import { TAction, TActionList, TMenuItem, TMenu, TMainMenu } from './actions';
 import { TColumn, TDBGrid } from './dbcontrols';
@@ -192,7 +192,14 @@ export class TCustomForm extends TWinControl {
     void w;
     return r;
   }
+  /** OnCloseQuery / OnClose are running: a Close in them (`FormClose: ExpFormNew.Close`) does not start again. */
+  private closing = false;
   private async tryCloseModal() {
+    if (this.closing) return;
+    this.closing = true;
+    try { await this.closeModal(); } finally { this.closing = false; }
+  }
+  private async closeModal() {
     const can = new ValueRef(true);
     if (this.hasHandler('OnCloseQuery')) await this.fire('OnCloseQuery', this, can);
     if (!can.value) { this._modalResult = 0; return; }
@@ -272,6 +279,11 @@ export class TCustomForm extends TWinControl {
       await this.tryCloseModal();
       return;
     }
+    if (this.closing) return;
+    this.closing = true;
+    try { await this.closeWindow(); } finally { this.closing = false; }
+  }
+  private async closeWindow() {
     const can = new ValueRef(true);
     if (this.hasHandler('OnCloseQuery')) await this.fire('OnCloseQuery', this, can);
     if (!can.value) return;
@@ -755,7 +767,7 @@ export class TScreen extends TComponent {
   get ActiveForm() { return windows.list.find((w) => w.id === windows.activeId)?.form ?? null; }
   get ActiveControl() { return null; }
   get FormCount() { return windows.list.length; }
-  get Forms() { return { pindex: (i: unknown[]) => windows.list[num(i[0])]?.form ?? null } as unknown; }
+  get Forms() { return new Indexed((i) => windows.list[num(i[0])]?.form ?? null); }
   get CustomFormCount() { return windows.list.length; }
   get DataModuleCount() { return 0; }
   get MonitorCount() { return 1; }

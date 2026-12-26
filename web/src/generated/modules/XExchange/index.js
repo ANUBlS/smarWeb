@@ -325,18 +325,6 @@ export default {
     "TExchangeMGR_X"
    ],
    "source": "Packages/ExchangeMGR-NBC/Unit_ExchangeMGR.pas"
-  },
-  {
-   "unit": "UnitRepX",
-   "file": "Unit_Rep",
-   "form": "TFormRepX",
-   "ok": 1,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TFormRepX"
-   ],
-   "source": "Packages/ExchangeMGR-NBC/Unit_Rep.pas"
   }
  ],
  "lib": [
@@ -366,7 +354,6 @@ export default {
   "SBTransaction",
   "SBUtils",
   "UnitChangePasswordForm",
-  "UnitRep",
   "UnitSBOraLogOn",
   "sboapiDataModuleImpl"
  ],

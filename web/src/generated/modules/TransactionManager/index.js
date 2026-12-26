@@ -195,18 +195,6 @@ export default {
     "TFormtrid"
    ],
    "source": "Packages/TransactionManager_Mahmud_GoAm/Unittrid.pas"
-  },
-  {
-   "unit": "cust_Unit",
-   "file": "cust_Unit",
-   "form": "TForm7",
-   "ok": 0,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TForm7"
-   ],
-   "source": "Packages/TransactionManager_Mahmud_GoAm/cust_Unit.pas"
   }
  ],
  "lib": [

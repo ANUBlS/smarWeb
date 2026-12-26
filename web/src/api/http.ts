@@ -4,7 +4,7 @@
  */
 import type {
   OracleApi, LogonRequest, LogonResult, QueryRequest, QueryResult, ExecuteRequest, ExecuteResult,
-  PackageCallRequest, PackageCallResult, ApplyRecordRequest, ApplyRecordResult,
+  PackageCallRequest, PackageCallResult, ApplyRecordRequest, ApplyRecordResult, HttpRequest, HttpResult,
 } from './types';
 import { OracleError } from './types';
 import { logger } from '../runtime/log';
@@ -71,6 +71,9 @@ export class HttpOracleApi implements OracleApi {
       if (sql) logger.debug(sql.trim().replace(/\s+/g, ' ').slice(0, 1000));
       throw e;
     }
+  }
+  http(r: HttpRequest) {
+    return this.traced('http', `${r.method} ${r.url.split('?')[0]}`, undefined, () => this.post<HttpResult>('/http', r), (x) => `${x.status}`);
   }
   query(r: QueryRequest) {
     return this.traced('query', r.source, r.sql, () => this.post<QueryResult>('/query', { ...r, fieldHints: undefined }),

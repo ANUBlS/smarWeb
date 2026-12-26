@@ -32,8 +32,8 @@
   },
   "ProfitClosing": {
    "mainForm": "TSBProfitClosingMainForm",
-   "units": 2,
-   "routines": 102,
+   "units": 1,
+   "routines": 56,
    "failed": 0
   },
   "RefEdit": {
@@ -92,14 +92,14 @@
   },
   "ContractCorrection": {
    "mainForm": "TFrmContractCorrection",
-   "units": 2,
+   "units": 1,
    "routines": 61,
    "failed": 0
   },
   "MainFacilities": {
    "mainForm": "TMainFacilities",
-   "units": 14,
-   "routines": 175,
+   "units": 13,
+   "routines": 166,
    "failed": 0
   },
   "DepositManager": {
@@ -158,7 +158,7 @@
   },
   "LVPCSSManager": {
    "mainForm": "TLVPCSSForm",
-   "units": 23,
+   "units": 21,
    "routines": 291,
    "failed": 0
   },
@@ -194,8 +194,8 @@
   },
   "Administration": {
    "mainForm": "TAdministrationForm",
-   "units": 23,
-   "routines": 345,
+   "units": 22,
+   "routines": 340,
    "failed": 1
   },
   "RollbackDay": {
@@ -206,13 +206,13 @@
   },
   "TransactionManager": {
    "mainForm": "TTransactionManagerForm",
-   "units": 17,
+   "units": 16,
    "routines": 291,
    "failed": 0
   },
   "Account": {
    "mainForm": "TAccountForm",
-   "units": 8,
+   "units": 7,
    "routines": 131,
    "failed": 0
   },
@@ -224,8 +224,8 @@
   },
   "OutAccount": {
    "mainForm": "TAccountForm",
-   "units": 14,
-   "routines": 270,
+   "units": 7,
+   "routines": 144,
    "failed": 0
   },
   "OutBalanceRefEdit": {
@@ -236,8 +236,8 @@
   },
   "OutTransactionManager": {
    "mainForm": "TTransactionManagerForm",
-   "units": 7,
-   "routines": 249,
+   "units": 5,
+   "routines": 235,
    "failed": 0
   },
   "OutTuningAccTypes": {
@@ -248,14 +248,14 @@
   },
   "CustomerOperations": {
    "mainForm": "TCO_Main",
-   "units": 55,
-   "routines": 667,
+   "units": 48,
+   "routines": 594,
    "failed": 0
   },
   "XCreditsConstruction": {
    "mainForm": "TCreditsManagerForConstruction",
-   "units": 28,
-   "routines": 237,
+   "units": 27,
+   "routines": 232,
    "failed": 0
   },
   "XCreditsMgr": {
@@ -266,7 +266,7 @@
   },
   "CreditManager": {
    "mainForm": "TFrmCreditManager",
-   "units": 6,
+   "units": 5,
    "routines": 106,
    "failed": 0
   },
@@ -284,8 +284,8 @@
   },
   "XGuarantee": {
    "mainForm": "TGuaranteeMgr",
-   "units": 12,
-   "routines": 141,
+   "units": 9,
+   "routines": 126,
    "failed": 0
   },
   "XProblemCredits": {
@@ -302,8 +302,8 @@
   },
   "XEnforcement": {
    "mainForm": "TEnforcementManager",
-   "units": 3,
-   "routines": 145,
+   "units": 2,
+   "routines": 75,
    "failed": 0
   },
   "XAcceptedPortfel": {
@@ -380,8 +380,8 @@
   },
   "XSwiftManager": {
    "mainForm": "TSWIFT_MAIN",
-   "units": 29,
-   "routines": 544,
+   "units": 28,
+   "routines": 530,
    "failed": 0
   },
   "XSwiftClearing": {
@@ -392,7 +392,7 @@
   },
   "XWesternUnion": {
    "mainForm": "TWesternUnionForm",
-   "units": 4,
+   "units": 3,
    "routines": 77,
    "failed": 0
   },
@@ -446,7 +446,7 @@
   },
   "XEmanet": {
    "mainForm": "TEmanet",
-   "units": 2,
+   "units": 1,
    "routines": 82,
    "failed": 0
   },
@@ -464,8 +464,8 @@
   },
   "XExchange": {
    "mainForm": "TExchangeMGR_X",
-   "units": 28,
-   "routines": 291,
+   "units": 27,
+   "routines": 290,
    "failed": 0
   },
   "XAsanFinance": {
@@ -500,8 +500,8 @@
   },
   "XCards": {
    "mainForm": "TMAINFORM",
-   "units": 79,
-   "routines": 664,
+   "units": 59,
+   "routines": 605,
    "failed": 0
   },
   "XCustomersOrders": {
@@ -524,8 +524,8 @@
   },
   "PCustService": {
    "mainForm": "TPCustServiceForm",
-   "units": 59,
-   "routines": 738,
+   "units": 55,
+   "routines": 735,
    "failed": 0
   },
   "XGoAml": {
@@ -572,8 +572,8 @@
   },
   "XSaldoEditor": {
    "mainForm": "TSaldoEditorForm",
-   "units": 2,
-   "routines": 93,
+   "units": 1,
+   "routines": 47,
    "failed": 0
   },
   "XMasterBook": {
@@ -608,14 +608,14 @@
   },
   "XFixedAssets": {
    "mainForm": "TFixedAssetsImpl",
-   "units": 3,
+   "units": 2,
    "routines": 74,
    "failed": 0
   },
   "XMainResource": {
    "mainForm": "TMainResource",
-   "units": 39,
-   "routines": 270,
+   "units": 38,
+   "routines": 269,
    "failed": 0
   },
   "XResource": {
@@ -632,8 +632,8 @@
   },
   "XBudget": {
    "mainForm": "TfrmBudgetMgr",
-   "units": 12,
-   "routines": 135,
+   "units": 9,
+   "routines": 131,
    "failed": 0
   },
   "XFinancePro": {
@@ -668,8 +668,8 @@
   },
   "XCcBuyers": {
    "mainForm": "Tcc_Buyers",
-   "units": 21,
-   "routines": 327,
+   "units": 20,
+   "routines": 324,
    "failed": 0
   },
   "XCcCashOp": {
@@ -704,8 +704,8 @@
   },
   "XCableManager": {
    "mainForm": "TCableMan",
-   "units": 9,
-   "routines": 81,
+   "units": 8,
+   "routines": 80,
    "failed": 0
   },
   "XCableSettings": {
@@ -728,14 +728,14 @@
   },
   "XFullImport": {
    "mainForm": "TFull_ImportImpl",
-   "units": 4,
+   "units": 3,
    "routines": 74,
    "failed": 0
   },
   "XImportService": {
    "mainForm": "TFormImportService",
-   "units": 2,
-   "routines": 53,
+   "units": 1,
+   "routines": 52,
    "failed": 0
   },
   "XQkImport": {
@@ -752,8 +752,8 @@
   },
   "XAdmLogs": {
    "mainForm": "TAdmLogs",
-   "units": 4,
-   "routines": 60,
+   "units": 3,
+   "routines": 57,
    "failed": 0
   },
   "XSbLogs": {
@@ -788,7 +788,7 @@
   },
   "XTickets": {
    "mainForm": "TTicketsManager",
-   "units": 13,
+   "units": 12,
    "routines": 81,
    "failed": 0
   },
@@ -800,8 +800,14 @@
   },
   "P_Customers": {
    "mainForm": "TP_Customers_Form",
-   "units": 63,
-   "routines": 781,
+   "units": 45,
+   "routines": 564,
+   "failed": 0
+  },
+  "P_Sb_General": {
+   "mainForm": null,
+   "units": 46,
+   "routines": 546,
    "failed": 0
   },
   "P_CM_Conclusion": {
@@ -838,12 +844,6 @@
    "mainForm": null,
    "units": 4,
    "routines": 11,
-   "failed": 0
-  },
-  "P_Sb_General": {
-   "mainForm": null,
-   "units": 46,
-   "routines": 546,
    "failed": 0
   },
   "P_SBDM_ApplyMoney": {
@@ -886,12 +886,6 @@
    "mainForm": null,
    "units": 2,
    "routines": 13,
-   "failed": 0
-  },
-  "P_FileReport": {
-   "mainForm": null,
-   "units": 18,
-   "routines": 176,
    "failed": 0
   },
   "P_Cm_Guarantee": {
@@ -940,6 +934,12 @@
    "mainForm": null,
    "units": 5,
    "routines": 39,
+   "failed": 0
+  },
+  "P_FileReport": {
+   "mainForm": null,
+   "units": 18,
+   "routines": 176,
    "failed": 0
   },
   "P_NewDepositsApplyMoney": {
@@ -1989,12 +1989,6 @@
  },
  "notPorted": [],
  "missingUnits": {
-  "co_customers": [
-   "P_Customers"
-  ],
-  "co_settings_unit": [
-   "P_Customers"
-  ],
   "xlsexportcomp": [
    "P_CM_AK_Reports"
   ],
@@ -2008,19 +2002,171 @@
    "P_Cm_AutoReserve_Settings"
   ]
  },
+ "unusedCopies": {
+  "ProfitClosing": [
+   "Packages/ProfitClosing/SBProfiClosingMainFormImplImpl.pas"
+  ],
+  "ContractCorrection": [
+   "Packages/SBCM_ContractCorrection/UntCorrectionDataModule.pas"
+  ],
+  "MainFacilities": [
+   "Packages/MainFacilities/UntInterChange.pas"
+  ],
+  "LVPCSSManager": [
+   "Packages/LVPCSSManager_Azer/Unit2.pas",
+   "Packages/LVPCSSManager_Azer/auth_check.pas"
+  ],
+  "Administration": [
+   "Packages/Administration/uBalAccs.pas"
+  ],
+  "TransactionManager": [
+   "Packages/TransactionManager_Mahmud_GoAm/cust_Unit.pas"
+  ],
+  "Account": [
+   "Packages/Account/UnitAccount_Search.pas"
+  ],
+  "OutAccount": [
+   "Packages/Out_account/ocx/out_AccountFlagsImpl.pas",
+   "Packages/Out_account/ocx/out_AccountImpl.pas",
+   "Packages/Out_account/ocx/out_AccountPropertiesImpl.pas",
+   "Packages/Out_account/ocx/out_AccountRestState.pas",
+   "Packages/Out_account/ocx/out_AccountTransactionsImpl.pas",
+   "Packages/Out_account/ocx/out_IntervalImpl.pas",
+   "Packages/Out_account/ocx/out_accdatamodule.pas"
+  ],
+  "OutTransactionManager": [
+   "Packages/Out_transaction_manager/ocx/ins_out_account.pas",
+   "Packages/Out_transaction_manager/ocx/transferimpl.pas"
+  ],
+  "CustomerOperations": [
+   "Packages/Customer_Operations/AccGetReport.pas",
+   "Packages/Customer_Operations/CO_Transact_Unitp111.pas",
+   "Packages/Customer_Operations/CO_transact_unit.pas",
+   "Packages/Customer_Operations/Unit3.pas",
+   "Packages/Customer_Operations/UnitCustPropspas.pas",
+   "Packages/Customer_Operations/co_AccGetReport.pas",
+   "Packages/Customer_Operations/co_Order_unit.pas"
+  ],
+  "XCreditsConstruction": [
+   "Packages/CreditsManagerConstruction/PrnDgDlg.pas"
+  ],
+  "CreditManager": [
+   "Packages/CreditManager/MuzaffarUnit.pas"
+  ],
+  "XGuarantee": [
+   "Packages/Guarantee/AftoInfiIpl.pas",
+   "Packages/Guarantee/FormGuaPldginfo.pas",
+   "Packages/Guarantee/FromGuapldginfo.pas"
+  ],
+  "XEnforcement": [
+   "Packages/SB_Credit/EnforcementManager/ExecutionManagers.pas"
+  ],
+  "XSwiftManager": [
+   "Packages/SWIFT_MANAGER_IBAN_NEW/Unitsalary.pas"
+  ],
+  "XWesternUnion": [
+   "Packages/WesterUnion/ReportsUnit.pas"
+  ],
+  "XEmanet": [
+   "Packages/Emanet/Unit_ReportX.pas"
+  ],
+  "XExchange": [
+   "Packages/ExchangeMGR-NBC/Unit_Rep.pas"
+  ],
+  "XCards": [
+   "Packages/Cards_New/cards_azericard/BalansViewForm.pas",
+   "Packages/Cards_New/cards_azericard/MohUnit.pas",
+   "Packages/Cards_New/cards_azericard/Unit1.pas",
+   "Packages/Cards_New/cards_azericard/Unit10.pas",
+   "Packages/Cards_New/cards_azericard/Unit11.pas",
+   "Packages/Cards_New/cards_azericard/Unit12.pas",
+   "Packages/Cards_New/cards_azericard/Unit13.pas",
+   "Packages/Cards_New/cards_azericard/Unit14.pas",
+   "Packages/Cards_New/cards_azericard/Unit15.pas",
+   "Packages/Cards_New/cards_azericard/Unit16.pas",
+   "Packages/Cards_New/cards_azericard/Unit17.pas",
+   "Packages/Cards_New/cards_azericard/Unit2.pas",
+   "Packages/Cards_New/cards_azericard/Unit3.pas",
+   "Packages/Cards_New/cards_azericard/Unit4.pas",
+   "Packages/Cards_New/cards_azericard/Unit5.pas",
+   "Packages/Cards_New/cards_azericard/Unit6.pas",
+   "Packages/Cards_New/cards_azericard/Unit8.pas",
+   "Packages/Cards_New/cards_azericard/ceskin.pas",
+   "Packages/Cards_New/cards_azericard/frmExcelExportImpl.pas",
+   "Packages/Cards_New/cards_azericard/newcard1.pas"
+  ],
+  "PCustService": [
+   "Packages/PCustService2026/FormOperationShowLmpl1.pas",
+   "Packages/PCustService2026/FormStatementLmpl.pas",
+   "Packages/PCustService2026/Unit4.pas",
+   "Packages/PCustService2026/UnitForm_founder.pas"
+  ],
+  "XSaldoEditor": [
+   "Packages/SaldoEditor/TSaldoEditorImpl.pas"
+  ],
+  "XFixedAssets": [
+   "Packages/FixedAssetsManager/FixedDataModule.pas"
+  ],
+  "XMainResource": [
+   "Packages/MainResource/UnitDovriyye.pas"
+  ],
+  "XBudget": [
+   "Packages/BudgetMgr/BudgetAddFrm.pas",
+   "Packages/BudgetMgr/FrmAddBuugcetimpl.pas",
+   "Packages/BudgetMgr/Fshowimpl.pas"
+  ],
+  "XCcBuyers": [
+   "Packages/CC_Buyers/DatModConstructionimpl.pas"
+  ],
+  "XCableManager": [
+   "Packages/CableManager/CableAbout.pas"
+  ],
+  "XFullImport": [
+   "Packages/Full_Import/Form_ExcelSheetsImpl.pas"
+  ],
+  "XImportService": [
+   "Packages/ImportService/UnitHelp.pas"
+  ],
+  "XAdmLogs": [
+   "Packages/AdmLogs/cap.pas"
+  ],
+  "XTickets": [
+   "Packages/TicketsMan/Unit1.pas"
+  ],
+  "P_Customers": [
+   "Packages/P_Customers/AccGetReport.pas",
+   "Packages/P_Customers/CO_Upd_Cust_Unit.pas",
+   "Packages/P_Customers/FormAcc_Unit.pas",
+   "Packages/P_Customers/InFormUnit.pas",
+   "Packages/P_Customers/MemorialRep.pas",
+   "Packages/P_Customers/OutForm_Unit.pas",
+   "Packages/P_Customers/P_UNITORDER.pas",
+   "Packages/P_Customers/Ph_CO_frmWReportUnit.pas",
+   "Packages/P_Customers/QUNITORDER.pas",
+   "Packages/P_Customers/RepR_unit.pas",
+   "Packages/P_Customers/Rep_unit.pas",
+   "Packages/P_Customers/TransactionDataModuleUnit.pas",
+   "Packages/P_Customers/UNITORDER.pas",
+   "Packages/P_Customers/Unit_ORDER_REP.pas",
+   "Packages/P_Customers/Unit_form_other.pas",
+   "Packages/P_Customers/accserch.pas",
+   "Packages/P_Customers/customers_operation_impl.pas",
+   "Packages/P_Customers/transview_unit.pas"
+  ]
+ },
  "emptySources": [
   "Packages/SB_Credit/CM_BUSINESS_PLAN/BPLoader.pas",
   "Packages/sboapi50/SBOConnectCached.pas",
   "Packages/sboapi50/SBAppInfo.pas"
  ],
  "plugins": {
+  "P_Sb_General": "Packages/SBGeneral",
   "P_CM_Conclusion": "Packages/SB_Credit/CM_Conclusion",
   "P_CU_Conclusion": "Packages/SB_Credit/CU_Conclusion",
   "P_CU_Payment": "Packages/SB_Credit/CU_Payment",
   "P_CU_Schedule": "Packages/SB_Credit/CU_Schedule",
   "P_cu_Statement": "Packages/SB_Credit/CU_Statement",
   "P_cu_WReport": "Packages/SB_Credit/CU_WReport",
-  "P_Sb_General": "Packages/SBGeneral",
   "P_SBDM_ApplyMoney": "DepositTeze/SBDM_ApplyMoney",
   "P_SBDM_Contract": "DepositTeze/SBDM_Contract",
   "P_SBDM_ExtractMoney": "DepositTeze/SBDM_ExtractMoney",
@@ -2028,7 +2174,6 @@
   "P_TransInfoPack": "Packages/TransInfo",
   "P_SBDM_TransactionViewer": "DepositTeze/SBDM_TransactionViewer",
   "P_CM_Customer": "Packages/SB_Credit/CM_Customer",
-  "P_FileReport": "Packages/Cards_New/FileReprt",
   "P_Cm_Guarantee": "Packages/Cm_NewGuarantee",
   "P_CM_Payment": "Packages/SB_Credit/CM_Payment",
   "P_CM_RETIL": "Packages/SB_Credit/CM_CREDRETEIL",
@@ -2037,6 +2182,7 @@
   "P_CM_Tranche": "Packages/SB_Credit/CM_Tranche",
   "P_CM_WReport": "Packages/SB_Credit/CM_WReport",
   "P_CU_Paymentcompany": "Packages/SB_Credit/CU_Paymentcompany",
+  "P_FileReport": "Packages/Cards_New/FileReprt",
   "P_NewDepositsApplyMoney": "NewDepositsManager/NewDepositsApplyMoney",
   "P_NewDepositsContract": "Packages/SBDM_Contract_new",
   "P_NewDepositsExtractMoney": "NewDepositsManager/NewDepositsExtractMoney",

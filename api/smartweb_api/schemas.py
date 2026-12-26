@@ -32,6 +32,23 @@ class SessionResult(BaseModel):
     database: str
 
 
+class HttpRequest(BaseModel):
+    source: str = ''
+    method: Literal['GET', 'POST', 'PUT', 'DELETE', 'HEAD'] = 'GET'
+    url: str = Field(max_length=8000, examples=['https://www.cbar.az/bankinfonew/banks.xml'])
+    headers: list[tuple[str, str]] = Field(default_factory=list, max_length=100)
+    body: str = Field('', description='Request body, base64')
+    redirects: bool = False
+    timeoutMs: int = Field(30000, ge=0)
+
+
+class HttpResult(BaseModel):
+    status: int = Field(description='Status of the other server; 4xx and 5xx are returned here too')
+    reason: str
+    headers: list[tuple[str, str]]
+    body: str = Field(description='Response body, base64')
+
+
 class ColumnDef(BaseModel):
     name: str
     type: OraType

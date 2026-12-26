@@ -576,7 +576,7 @@ export default function define($) {
     L0["i"] = (await $.call(C, "FindVirtualRecord", [(await $.call(C, "TBookmark", [(await $.mv((await $.v(C, "FDataSet")), "Bookmark"))]))]));
     if ($.truthy($.ge(L0["i"], 0))) {
       await $.stmt((await $.mcall((await $.v(C, "FDataSet")), "FreeBookmark", [(await $.idx((await $.v(C, "FVirtualRecList")), [L0["i"]]))])));
-      await $.stmt((await $.mcall((await $.v(C, "FVirtualRecList")), "Delete", [$.ref(async () => L0["i"], async ($t32) => { L0["i"] = $t32; })])));
+      await $.stmt((await $.mcall((await $.v(C, "FVirtualRecList")), "Delete", [L0["i"]])));
     }
   }
   await $.stmt($.call(C, "DoSumListChanged", []));
@@ -592,13 +592,13 @@ export default function define($) {
     await $.set(C, "Changing", false);
   }
   if ($.truthy((await $.and_((await $.and_((await $.call(C, "Assigned", [(await $.v(C, "FDataSet"))])), async () => (await $.call(C, "Assigned", [(await $.v(C, "FVirtualRecList"))])))), async () => ($.gt((await $.mv((await $.v(C, "FVirtualRecList")), "Count")), 0)))))) {
-    { const $t33 = $.sub((await $.mv((await $.v(C, "FVirtualRecList")), "Count")), 1);
+    { const $t32 = $.sub((await $.mv((await $.v(C, "FVirtualRecList")), "Count")), 1);
       L0["i"] = 0;
-      let $t34 = true;
+      let $t33 = true;
       for (;;) {
-        if (!$t34) { L0["i"] = $.succ(L0["i"], 1); }
-        $t34 = false;
-        if (!($.ord(L0["i"]) <= $.ord($t33))) break;
+        if (!$t33) { L0["i"] = $.succ(L0["i"], 1); }
+        $t33 = false;
+        if (!($.ord(L0["i"]) <= $.ord($t32))) break;
         await $.stmt((await $.mcall((await $.v(C, "FDataSet")), "FreeBookmark", [(await $.idx((await $.v(C, "FVirtualRecList")), [L0["i"]]))])));
         await $.tick();
       }
@@ -671,13 +671,13 @@ export default function define($) {
   U.method("TDBSumListProducer", "ClearSumValues", async function ClearSumValues(Self) {
   const C = $.chain(Self, U);
   const L0 = {result: undefined, "i": 0, "item": null};
-  { const $t35 = $.sub((await $.mv((await $.v(C, "FSumCollection")), "Count")), 1);
+  { const $t34 = $.sub((await $.mv((await $.v(C, "FSumCollection")), "Count")), 1);
     L0["i"] = 0;
-    let $t36 = true;
+    let $t35 = true;
     for (;;) {
-      if (!$t36) { L0["i"] = $.succ(L0["i"], 1); }
-      $t36 = false;
-      if (!($.ord(L0["i"]) <= $.ord($t35))) break;
+      if (!$t35) { L0["i"] = $.succ(L0["i"], 1); }
+      $t35 = false;
+      if (!($.ord(L0["i"]) <= $.ord($t34))) break;
       L0["item"] = (await $.call(C, "TDBSum", [(await $.idx((await $.mv((await $.v(C, "FSumCollection")), "Items")), [L0["i"]]))]));
       await $.mset(L0["item"], "SumValue", 0);
       await $.mset(L0["item"], "Value", 0);
@@ -814,7 +814,7 @@ export default function define($) {
   L0["c"] = (await $.mcall((await $.v(C, "DataSet")), "CompareBookmarks", [(await $.call(C, "TBookMark", [(await $.idx((await $.v(C, "FVirtualRecList")), [(await $.v(C, "FOldRecNo"))]))])), L0["bookmark"]]));
   if ($.truthy(($.gt(L0["c"], 0)))) {
     while ($.truthy($.ne(L0["c"], 0))) {
-      await $.stmt((await $.call(C, "Dec", [$.ref(async () => (await $.v(C, "FOldRecNo")), async ($t37) => { await $.set(C, "FOldRecNo", $t37); })])));
+      await $.stmt((await $.call(C, "Dec", [$.ref(async () => (await $.v(C, "FOldRecNo")), async ($t36) => { await $.set(C, "FOldRecNo", $t36); })])));
       if ($.truthy(($.lt((await $.v(C, "FOldRecNo")), 0)))) {
         return L0.result;
       }
@@ -824,7 +824,7 @@ export default function define($) {
   } else {
     if ($.truthy(($.lt(L0["c"], 0)))) {
       while ($.truthy($.ne(L0["c"], 0))) {
-        await $.stmt((await $.call(C, "Inc", [$.ref(async () => (await $.v(C, "FOldRecNo")), async ($t38) => { await $.set(C, "FOldRecNo", $t38); })])));
+        await $.stmt((await $.call(C, "Inc", [$.ref(async () => (await $.v(C, "FOldRecNo")), async ($t37) => { await $.set(C, "FOldRecNo", $t37); })])));
         if ($.truthy(($.ge((await $.v(C, "FOldRecNo")), (await $.mv((await $.v(C, "FVirtualRecList")), "Count")))))) {
           return L0.result;
         }
@@ -904,13 +904,13 @@ export default function define($) {
   const L0 = {"agroupoperation": $.copyArg(p0), "afieldname": $.copyArg(p1), result: null, "i": 0};
   await $.fixArgs(L0, ["agroupoperation", "afieldname"]);
   L0["result"] = null;
-  { const $t39 = $.sub((await $.v(C, "Count")), 1);
+  { const $t38 = $.sub((await $.v(C, "Count")), 1);
     L0["i"] = 0;
-    let $t40 = true;
+    let $t39 = true;
     for (;;) {
-      if (!$t40) { L0["i"] = $.succ(L0["i"], 1); }
-      $t40 = false;
-      if (!($.ord(L0["i"]) <= $.ord($t39))) break;
+      if (!$t39) { L0["i"] = $.succ(L0["i"], 1); }
+      $t39 = false;
+      if (!($.ord(L0["i"]) <= $.ord($t38))) break;
       if ($.truthy((await $.and_(($.eq(L0["agroupoperation"], (await $.mv((await $.idx((await $.v(C, "Items")), [L0["i"]])), "GroupOperation")))), async () => ($.eq((await $.call(C, "AnsiCompareText", [L0["afieldname"], (await $.mv((await $.idx((await $.v(C, "Items")), [L0["i"]])), "FieldName"))])), 0)))))) {
         L0["result"] = (await $.idx((await $.v(C, "Items")), [L0["i"]]));
         return L0.result;

@@ -180,3 +180,9 @@ def test_dataset_over_plsql_ref_cursor(client, conn, session):
     assert r.status_code == 200, r.text
     j = r.json()
     assert [c['name'] for c in j['columns']] == ['ID', 'NAME'] and j['rows'] == [[1, 'Azər Tikinti ASC'], [2, 'Nur Pharma']]
+
+
+def test_repeated_column_names_are_numbered_like_doa(client, conn, session):
+    conn.on(r'^select c', columns=[(n, 'VARCHAR2') for n in ('NAME', 'ID', 'NAME', 'NAME', 'ID', 'ID_1')], rows=[tuple('abcdef')])
+    r = client.post('/api/query', headers=session, json={'sql': 'select c.name from a c, b', 'source': 'T'}).json()
+    assert [c['name'] for c in r['columns']] == ['NAME', 'ID', 'NAME_1', 'NAME_2', 'ID_2', 'ID_1'] and r['rows'] == [list('abcdef')]

@@ -442,7 +442,7 @@ export default function define($) {
     await $.mcall(L0["dataset"], "Close", []);
     await $.mcall(L0["dataset"], "Open", []);
   } finally {
-    await $.stmt((await $.mcall((await $.mv(L0["dataset"], "SQL")), "Delete", [$.ref(async () => L0["post"], async ($t15) => { L0["post"] = $t15; })])));
+    await $.stmt((await $.mcall((await $.mv(L0["dataset"], "SQL")), "Delete", [L0["post"]])));
   }
   return L0.result;
 }, {"params": ["DataSet", "Column"], "kind": "procedure", "ptypes": ["TOracleDataSet", "TColumn"]});
@@ -468,21 +468,21 @@ export default function define($) {
   const L0 = {"sender": $.copyArg(p0), result: undefined};
   await $.fixArgs(L0, ["sender"]);
   {
-    const $t16 = (await $.wobj(C, "DataModC"));
-    await $.wset([$t16], "OrderbyAD", " desc", C);
-    await $.stmt((await $.wcall([$t16], "OrderByColumn", [(await $.wv([$t16], "odsContracts", C, false)), (await $.idx((await $.mv((await $.wv([$t16], "DBGrid1", C, false)), "Columns")), [0]))], C)));
-    await $.mcall((await $.wv([$t16], "odsAccs", C, false)), "Close", []);
-    await $.mcall((await $.wv([$t16], "odsAccs", C, false)), "Open", []);
-    await $.mcall((await $.wv([$t16], "odsServices", C, false)), "Close", []);
-    await $.mcall((await $.wv([$t16], "odsServices", C, false)), "Open", []);
-    await $.mcall((await $.wv([$t16], "odsPacks", C, false)), "Close", []);
-    await $.mcall((await $.wv([$t16], "odsPacks", C, false)), "Open", []);
-    await $.mcall((await $.wv([$t16], "odsValutes", C, false)), "Close", []);
-    await $.mcall((await $.wv([$t16], "odsValutes", C, false)), "Open", []);
-    await $.mcall((await $.wv([$t16], "odsEngineers", C, false)), "Close", []);
-    await $.mcall((await $.wv([$t16], "odsEngineers", C, false)), "Open", []);
-    await $.mcall((await $.wv([$t16], "odsAbonents", C, false)), "Close", []);
-    await $.mcall((await $.wv([$t16], "odsAbonents", C, false)), "Open", []);
+    const $t15 = (await $.wobj(C, "DataModC"));
+    await $.wset([$t15], "OrderbyAD", " desc", C);
+    await $.stmt((await $.wcall([$t15], "OrderByColumn", [(await $.wv([$t15], "odsContracts", C, false)), (await $.idx((await $.mv((await $.wv([$t15], "DBGrid1", C, false)), "Columns")), [0]))], C)));
+    await $.mcall((await $.wv([$t15], "odsAccs", C, false)), "Close", []);
+    await $.mcall((await $.wv([$t15], "odsAccs", C, false)), "Open", []);
+    await $.mcall((await $.wv([$t15], "odsServices", C, false)), "Close", []);
+    await $.mcall((await $.wv([$t15], "odsServices", C, false)), "Open", []);
+    await $.mcall((await $.wv([$t15], "odsPacks", C, false)), "Close", []);
+    await $.mcall((await $.wv([$t15], "odsPacks", C, false)), "Open", []);
+    await $.mcall((await $.wv([$t15], "odsValutes", C, false)), "Close", []);
+    await $.mcall((await $.wv([$t15], "odsValutes", C, false)), "Open", []);
+    await $.mcall((await $.wv([$t15], "odsEngineers", C, false)), "Close", []);
+    await $.mcall((await $.wv([$t15], "odsEngineers", C, false)), "Open", []);
+    await $.mcall((await $.wv([$t15], "odsAbonents", C, false)), "Close", []);
+    await $.mcall((await $.wv([$t15], "odsAbonents", C, false)), "Open", []);
   }
   return L0.result;
 }, {"params": ["Sender"], "kind": "procedure", "ptypes": ["TObject"]});
@@ -494,30 +494,30 @@ export default function define($) {
     await $.set(C, "frmContractAddEdit", (await $.mcall((await $.v(C, "TfrmContractAddEdit")), "Create", [Self])));
   }
   {
-    const $t17 = (await $.wobj(C, "DataModC"));
-    const $t18 = (await $.wv([$t17], "frmContractAddEdit", C, false));
-    const $t19 = (await $.wv([$t17, $t18], "odsContracts", C, false));
-    await $.mset((await $.wv([$t17, $t18, $t19], "edcontract_num", C, false)), "Text", "");
-    await $.mset((await $.wv([$t17, $t18, $t19], "edcard_num", C, false)), "Text", "");
-    await $.mset((await $.wv([$t17, $t18, $t19], "edserie", C, false)), "Text", "");
-    await $.mset((await $.wv([$t17, $t18, $t19], "edworks_num", C, false)), "Text", "");
-    await $.mset((await $.wv([$t17, $t18, $t19], "edreceiver_num", C, false)), "Text", "");
-    await $.mset((await $.wv([$t17, $t18, $t19], "edcable_length", C, false)), "Text", "");
-    await $.mset((await $.wv([$t17, $t18, $t19], "edamount", C, false)), "Text", "");
-    await $.mset((await $.wv([$t17, $t18, $t19], "eddiscount", C, false)), "Text", "");
-    await $.mset((await $.wv([$t17, $t18, $t19], "edDiscDesc", C, false)), "Text", "");
-    await $.mset((await $.wv([$t17, $t18, $t19], "edinst_date", C, false)), "Date", (await $.wv([$t17, $t18, $t19], "Now", C, false)));
-    await $.mset((await $.wv([$t17, $t18, $t19], "edexp_date", C, false)), "Date", (await $.wv([$t17, $t18, $t19], "Now", C, false)));
-    await $.mset((await $.wv([$t17, $t18, $t19], "edinst_place", C, false)), "itemindex", 0);
-    await $.mset((await $.wv([$t17, $t18, $t19], "edcurr_code", C, false)), "KeyValue", 0);
-    await $.mset((await $.wv([$t17, $t18, $t19], "edeng_id", C, false)), "KeyValue", 0);
-    await $.mset((await $.wv([$t17, $t18, $t19], "edpack_num", C, false)), "KeyValue", 0);
-    await $.mset((await $.wv([$t17, $t18, $t19], "edAcc_ID", C, false)), "KeyValue", 0);
-    await $.mset((await $.wv([$t17, $t18, $t19], "edABN_ID", C, false)), "KeyValue", 0);
-    await $.mset((await $.wv([$t17, $t18, $t19], "edCalcAg", C, false)), "Checked", (await $.wv([$t17, $t18, $t19], "False", C, false)));
-    if ($.truthy(($.eq((await $.mv((await $.wv([$t17, $t18, $t19], "frmContractAddEdit", C, false)), "ShowModal")), 1)))) {
-      await $.wset([$t17, $t18, $t19], "Res", (await $.mcall((await $.wv([$t17, $t18, $t19], "CABLE", C, false)), "CallIntegerFunction", ["contractadd", [(await $.mv((await $.wv([$t17, $t18, $t19], "edcontract_num", C, false)), "Text")), (await $.mv((await $.wv([$t17, $t18, $t19], "edcard_num", C, false)), "Text")), (await $.mv((await $.idx((await $.mv((await $.wv([$t17, $t18, $t19], "odsAbonents", C, false)), "Fields")), [0])), "AsVariant")), (await $.wcall([$t17, $t18, $t19], "Tdatetime", [(await $.mv((await $.wv([$t17, $t18, $t19], "edinst_date", C, false)), "DateTime"))], C)), (await $.mv((await $.wv([$t17, $t18, $t19], "edinst_place", C, false)), "itemindex")), (await $.mv((await $.wv([$t17, $t18, $t19], "edserie", C, false)), "Text")), (await $.mv((await $.wv([$t17, $t18, $t19], "edworks_num", C, false)), "Text")), (await $.mv((await $.wv([$t17, $t18, $t19], "edreceiver_num", C, false)), "Text")), (await $.mv((await $.wv([$t17, $t18, $t19], "edcable_length", C, false)), "Text")), (await $.mv((await $.wv([$t17, $t18, $t19], "edamount", C, false)), "value")), (await $.mv((await $.wv([$t17, $t18, $t19], "edcurr_code", C, false)), "KeyValue")), (await $.mv((await $.wv([$t17, $t18, $t19], "eddiscount", C, false)), "Text")), (await $.mv((await $.wv([$t17, $t18, $t19], "edeng_id", C, false)), "KeyValue")), (await $.mv((await $.wv([$t17, $t18, $t19], "edpack_num", C, false)), "KeyValue")), (await $.mv((await $.wv([$t17, $t18, $t19], "edAcc_ID", C, false)), "KeyValue")), (await $.wcall([$t17, $t18, $t19], "Integer", [(await $.mv((await $.wv([$t17, $t18, $t19], "edCalcAg", C, false)), "Checked"))], C)), (await $.mv((await $.wv([$t17, $t18, $t19], "edDiscDesc", C, false)), "Text")), (await $.wcall([$t17, $t18, $t19], "Tdatetime", [(await $.mv((await $.wv([$t17, $t18, $t19], "edexp_date", C, false)), "DateTime"))], C))]])), { get: async () => L0["res"], set: async (v) => { L0["res"] = v; }, local: true });
-      await $.stmt((await $.wcall([$t17, $t18, $t19], "actRefreshExecute", [(await $.wv([$t17, $t18, $t19], "Sender", { get: async () => L0["sender"], set: async (v) => { L0["sender"] = v; }, local: true }, false))], C)));
+    const $t16 = (await $.wobj(C, "DataModC"));
+    const $t17 = (await $.wv([$t16], "frmContractAddEdit", C, false));
+    const $t18 = (await $.wv([$t16, $t17], "odsContracts", C, false));
+    await $.mset((await $.wv([$t16, $t17, $t18], "edcontract_num", C, false)), "Text", "");
+    await $.mset((await $.wv([$t16, $t17, $t18], "edcard_num", C, false)), "Text", "");
+    await $.mset((await $.wv([$t16, $t17, $t18], "edserie", C, false)), "Text", "");
+    await $.mset((await $.wv([$t16, $t17, $t18], "edworks_num", C, false)), "Text", "");
+    await $.mset((await $.wv([$t16, $t17, $t18], "edreceiver_num", C, false)), "Text", "");
+    await $.mset((await $.wv([$t16, $t17, $t18], "edcable_length", C, false)), "Text", "");
+    await $.mset((await $.wv([$t16, $t17, $t18], "edamount", C, false)), "Text", "");
+    await $.mset((await $.wv([$t16, $t17, $t18], "eddiscount", C, false)), "Text", "");
+    await $.mset((await $.wv([$t16, $t17, $t18], "edDiscDesc", C, false)), "Text", "");
+    await $.mset((await $.wv([$t16, $t17, $t18], "edinst_date", C, false)), "Date", (await $.wv([$t16, $t17, $t18], "Now", C, false)));
+    await $.mset((await $.wv([$t16, $t17, $t18], "edexp_date", C, false)), "Date", (await $.wv([$t16, $t17, $t18], "Now", C, false)));
+    await $.mset((await $.wv([$t16, $t17, $t18], "edinst_place", C, false)), "itemindex", 0);
+    await $.mset((await $.wv([$t16, $t17, $t18], "edcurr_code", C, false)), "KeyValue", 0);
+    await $.mset((await $.wv([$t16, $t17, $t18], "edeng_id", C, false)), "KeyValue", 0);
+    await $.mset((await $.wv([$t16, $t17, $t18], "edpack_num", C, false)), "KeyValue", 0);
+    await $.mset((await $.wv([$t16, $t17, $t18], "edAcc_ID", C, false)), "KeyValue", 0);
+    await $.mset((await $.wv([$t16, $t17, $t18], "edABN_ID", C, false)), "KeyValue", 0);
+    await $.mset((await $.wv([$t16, $t17, $t18], "edCalcAg", C, false)), "Checked", (await $.wv([$t16, $t17, $t18], "False", C, false)));
+    if ($.truthy(($.eq((await $.mv((await $.wv([$t16, $t17, $t18], "frmContractAddEdit", C, false)), "ShowModal")), 1)))) {
+      await $.wset([$t16, $t17, $t18], "Res", (await $.mcall((await $.wv([$t16, $t17, $t18], "CABLE", C, false)), "CallIntegerFunction", ["contractadd", [(await $.mv((await $.wv([$t16, $t17, $t18], "edcontract_num", C, false)), "Text")), (await $.mv((await $.wv([$t16, $t17, $t18], "edcard_num", C, false)), "Text")), (await $.mv((await $.idx((await $.mv((await $.wv([$t16, $t17, $t18], "odsAbonents", C, false)), "Fields")), [0])), "AsVariant")), (await $.wcall([$t16, $t17, $t18], "Tdatetime", [(await $.mv((await $.wv([$t16, $t17, $t18], "edinst_date", C, false)), "DateTime"))], C)), (await $.mv((await $.wv([$t16, $t17, $t18], "edinst_place", C, false)), "itemindex")), (await $.mv((await $.wv([$t16, $t17, $t18], "edserie", C, false)), "Text")), (await $.mv((await $.wv([$t16, $t17, $t18], "edworks_num", C, false)), "Text")), (await $.mv((await $.wv([$t16, $t17, $t18], "edreceiver_num", C, false)), "Text")), (await $.mv((await $.wv([$t16, $t17, $t18], "edcable_length", C, false)), "Text")), (await $.mv((await $.wv([$t16, $t17, $t18], "edamount", C, false)), "value")), (await $.mv((await $.wv([$t16, $t17, $t18], "edcurr_code", C, false)), "KeyValue")), (await $.mv((await $.wv([$t16, $t17, $t18], "eddiscount", C, false)), "Text")), (await $.mv((await $.wv([$t16, $t17, $t18], "edeng_id", C, false)), "KeyValue")), (await $.mv((await $.wv([$t16, $t17, $t18], "edpack_num", C, false)), "KeyValue")), (await $.mv((await $.wv([$t16, $t17, $t18], "edAcc_ID", C, false)), "KeyValue")), (await $.wcall([$t16, $t17, $t18], "Integer", [(await $.mv((await $.wv([$t16, $t17, $t18], "edCalcAg", C, false)), "Checked"))], C)), (await $.mv((await $.wv([$t16, $t17, $t18], "edDiscDesc", C, false)), "Text")), (await $.wcall([$t16, $t17, $t18], "Tdatetime", [(await $.mv((await $.wv([$t16, $t17, $t18], "edexp_date", C, false)), "DateTime"))], C))]])), { get: async () => L0["res"], set: async (v) => { L0["res"] = v; }, local: true });
+      await $.stmt((await $.wcall([$t16, $t17, $t18], "actRefreshExecute", [(await $.wv([$t16, $t17, $t18], "Sender", { get: async () => L0["sender"], set: async (v) => { L0["sender"] = v; }, local: true }, false))], C)));
     }
   }
   return L0.result;
@@ -530,32 +530,32 @@ export default function define($) {
     await $.set(C, "frmContractAddEdit", (await $.mcall((await $.v(C, "TfrmContractAddEdit")), "Create", [Self])));
   }
   {
-    const $t20 = (await $.wobj(C, "DataModC"));
-    const $t21 = (await $.wv([$t20], "frmContractAddEdit", C, false));
-    const $t22 = (await $.wv([$t20, $t21], "odsContracts", C, false));
-    await $.mset((await $.wv([$t20, $t21, $t22], "edcontract_num", C, false)), "Text", (await $.mv((await $.mcall((await $.wv([$t20, $t21, $t22], "odsContracts", C, false)), "FieldByName", ["CONTRACT_NUM"])), "AsString")));
-    await $.mset((await $.wv([$t20, $t21, $t22], "edcard_num", C, false)), "Text", (await $.mv((await $.mcall((await $.wv([$t20, $t21, $t22], "odsContracts", C, false)), "FieldByName", ["CARD_NUM"])), "AsString")));
-    await $.mset((await $.wv([$t20, $t21, $t22], "edserie", C, false)), "Text", (await $.mv((await $.mcall((await $.wv([$t20, $t21, $t22], "odsContracts", C, false)), "FieldByName", ["SERIE"])), "AsString")));
-    await $.mset((await $.wv([$t20, $t21, $t22], "edworks_num", C, false)), "Text", (await $.mv((await $.mcall((await $.wv([$t20, $t21, $t22], "odsContracts", C, false)), "FieldByName", ["WORKS_NUM"])), "AsString")));
-    await $.mset((await $.wv([$t20, $t21, $t22], "edreceiver_num", C, false)), "Text", (await $.mv((await $.mcall((await $.wv([$t20, $t21, $t22], "odsContracts", C, false)), "FieldByName", ["RECEIVER_NUM"])), "AsString")));
-    await $.mset((await $.wv([$t20, $t21, $t22], "edcable_length", C, false)), "Text", (await $.mv((await $.mcall((await $.wv([$t20, $t21, $t22], "odsContracts", C, false)), "FieldByName", ["CABLE_LENGTH"])), "AsString")));
-    await $.mset((await $.wv([$t20, $t21, $t22], "edamount", C, false)), "Text", (await $.mv((await $.mcall((await $.wv([$t20, $t21, $t22], "odsContracts", C, false)), "FieldByName", ["AMOUNT"])), "AsString")));
-    await $.mset((await $.wv([$t20, $t21, $t22], "eddiscount", C, false)), "Text", (await $.mv((await $.mcall((await $.wv([$t20, $t21, $t22], "odsContracts", C, false)), "FieldByName", ["DISCOUNT"])), "AsString")));
-    await $.mset((await $.wv([$t20, $t21, $t22], "edDiscDesc", C, false)), "Text", (await $.mv((await $.mcall((await $.wv([$t20, $t21, $t22], "odsContracts", C, false)), "FieldByName", ["DISCOUNT_DESC"])), "AsString")));
-    await $.mset((await $.wv([$t20, $t21, $t22], "edinst_date", C, false)), "Date", (await $.mv((await $.mcall((await $.wv([$t20, $t21, $t22], "odsContracts", C, false)), "FieldByName", ["INST_DATE"])), "AsDateTime")));
-    await $.mset((await $.wv([$t20, $t21, $t22], "edexp_date", C, false)), "Date", (await $.mv((await $.mcall((await $.wv([$t20, $t21, $t22], "odsContracts", C, false)), "FieldByName", ["EXP_DATE"])), "AsDateTime")));
-    await $.mset((await $.wv([$t20, $t21, $t22], "edinst_place", C, false)), "itemindex", (await $.mv((await $.mcall((await $.wv([$t20, $t21, $t22], "odsContracts", C, false)), "FieldByName", ["INST_PLACE"])), "AsInteger")));
-    await $.mset((await $.wv([$t20, $t21, $t22], "edcurr_code", C, false)), "KeyValue", (await $.mv((await $.mcall((await $.wv([$t20, $t21, $t22], "odsContracts", C, false)), "FieldByName", ["CURR_CODE"])), "AsVariant")));
-    await $.mset((await $.wv([$t20, $t21, $t22], "edeng_id", C, false)), "KeyValue", (await $.mv((await $.mcall((await $.wv([$t20, $t21, $t22], "odsContracts", C, false)), "FieldByName", ["ENG_ID"])), "AsVariant")));
-    await $.mset((await $.wv([$t20, $t21, $t22], "edpack_num", C, false)), "KeyValue", (await $.mv((await $.mcall((await $.wv([$t20, $t21, $t22], "odsContracts", C, false)), "FieldByName", ["PACK_NUM"])), "AsVariant")));
-    await $.mset((await $.wv([$t20, $t21, $t22], "edAcc_ID", C, false)), "KeyValue", (await $.mv((await $.mcall((await $.wv([$t20, $t21, $t22], "odsContracts", C, false)), "FieldByName", ["ACC_ID"])), "AsVariant")));
-    await $.mset((await $.wv([$t20, $t21, $t22], "edABN_ID", C, false)), "KeyValue", (await $.mv((await $.mcall((await $.wv([$t20, $t21, $t22], "odsContracts", C, false)), "FieldByName", ["ABN_ID"])), "AsVariant")));
-    await $.mset((await $.wv([$t20, $t21, $t22], "edCalcAg", C, false)), "Checked", (await $.wcall([$t20, $t21, $t22], "Boolean", [(await $.mv((await $.mcall((await $.wv([$t20, $t21, $t22], "odsContracts", C, false)), "FieldByName", ["CALCAG"])), "AsInteger"))], C)));
-    await $.wset([$t20, $t21, $t22], "nt", (await $.mv((await $.idx((await $.mv((await $.wv([$t20, $t21, $t22], "odsContracts", C, false)), "Fields")), [0])), "AsInteger")), { get: async () => L0["nt"], set: async (v) => { L0["nt"] = v; }, local: true });
-    if ($.truthy(($.eq((await $.mv((await $.wv([$t20, $t21, $t22], "frmContractAddEdit", C, false)), "ShowModal")), 1)))) {
-      await $.stmt((await $.mcall((await $.wv([$t20, $t21, $t22], "CABLE", C, false)), "CallProcedure", ["contractupd", [(await $.mv((await $.idx((await $.mv((await $.wv([$t20, $t21, $t22], "odsContracts", C, false)), "Fields")), [0])), "AsVariant")), (await $.mv((await $.wv([$t20, $t21, $t22], "edcontract_num", C, false)), "Text")), (await $.mv((await $.wv([$t20, $t21, $t22], "edcard_num", C, false)), "Text")), (await $.mv((await $.idx((await $.mv((await $.wv([$t20, $t21, $t22], "odsAbonents", C, false)), "Fields")), [0])), "AsVariant")), (await $.wcall([$t20, $t21, $t22], "Tdatetime", [(await $.mv((await $.wv([$t20, $t21, $t22], "edinst_date", C, false)), "DateTime"))], C)), (await $.mv((await $.wv([$t20, $t21, $t22], "edinst_place", C, false)), "itemindex")), (await $.mv((await $.wv([$t20, $t21, $t22], "edserie", C, false)), "Text")), (await $.mv((await $.wv([$t20, $t21, $t22], "edworks_num", C, false)), "Text")), (await $.mv((await $.wv([$t20, $t21, $t22], "edreceiver_num", C, false)), "Text")), (await $.mv((await $.wv([$t20, $t21, $t22], "edcable_length", C, false)), "Text")), (await $.mv((await $.wv([$t20, $t21, $t22], "edamount", C, false)), "value")), (await $.mv((await $.wv([$t20, $t21, $t22], "edcurr_code", C, false)), "KeyValue")), (await $.mv((await $.wv([$t20, $t21, $t22], "eddiscount", C, false)), "Text")), (await $.mv((await $.wv([$t20, $t21, $t22], "edeng_id", C, false)), "KeyValue")), (await $.mv((await $.wv([$t20, $t21, $t22], "edpack_num", C, false)), "KeyValue")), (await $.mv((await $.wv([$t20, $t21, $t22], "edAcc_ID", C, false)), "KeyValue")), (await $.wcall([$t20, $t21, $t22], "Integer", [(await $.mv((await $.wv([$t20, $t21, $t22], "edCalcAg", C, false)), "Checked"))], C)), (await $.mv((await $.wv([$t20, $t21, $t22], "edDiscDesc", C, false)), "Text")), (await $.wcall([$t20, $t21, $t22], "Tdatetime", [(await $.mv((await $.wv([$t20, $t21, $t22], "edexp_date", C, false)), "DateTime"))], C))]])));
-      await $.stmt((await $.wcall([$t20, $t21, $t22], "actRefreshExecute", [(await $.wv([$t20, $t21, $t22], "Sender", { get: async () => L0["sender"], set: async (v) => { L0["sender"] = v; }, local: true }, false))], C)));
-      await $.stmt((await $.mcall((await $.wv([$t20, $t21, $t22], "odsContracts", C, false)), "Locate", ["id", (await $.wv([$t20, $t21, $t22], "nt", { get: async () => L0["nt"], set: async (v) => { L0["nt"] = v; }, local: true }, false)), []])));
+    const $t19 = (await $.wobj(C, "DataModC"));
+    const $t20 = (await $.wv([$t19], "frmContractAddEdit", C, false));
+    const $t21 = (await $.wv([$t19, $t20], "odsContracts", C, false));
+    await $.mset((await $.wv([$t19, $t20, $t21], "edcontract_num", C, false)), "Text", (await $.mv((await $.mcall((await $.wv([$t19, $t20, $t21], "odsContracts", C, false)), "FieldByName", ["CONTRACT_NUM"])), "AsString")));
+    await $.mset((await $.wv([$t19, $t20, $t21], "edcard_num", C, false)), "Text", (await $.mv((await $.mcall((await $.wv([$t19, $t20, $t21], "odsContracts", C, false)), "FieldByName", ["CARD_NUM"])), "AsString")));
+    await $.mset((await $.wv([$t19, $t20, $t21], "edserie", C, false)), "Text", (await $.mv((await $.mcall((await $.wv([$t19, $t20, $t21], "odsContracts", C, false)), "FieldByName", ["SERIE"])), "AsString")));
+    await $.mset((await $.wv([$t19, $t20, $t21], "edworks_num", C, false)), "Text", (await $.mv((await $.mcall((await $.wv([$t19, $t20, $t21], "odsContracts", C, false)), "FieldByName", ["WORKS_NUM"])), "AsString")));
+    await $.mset((await $.wv([$t19, $t20, $t21], "edreceiver_num", C, false)), "Text", (await $.mv((await $.mcall((await $.wv([$t19, $t20, $t21], "odsContracts", C, false)), "FieldByName", ["RECEIVER_NUM"])), "AsString")));
+    await $.mset((await $.wv([$t19, $t20, $t21], "edcable_length", C, false)), "Text", (await $.mv((await $.mcall((await $.wv([$t19, $t20, $t21], "odsContracts", C, false)), "FieldByName", ["CABLE_LENGTH"])), "AsString")));
+    await $.mset((await $.wv([$t19, $t20, $t21], "edamount", C, false)), "Text", (await $.mv((await $.mcall((await $.wv([$t19, $t20, $t21], "odsContracts", C, false)), "FieldByName", ["AMOUNT"])), "AsString")));
+    await $.mset((await $.wv([$t19, $t20, $t21], "eddiscount", C, false)), "Text", (await $.mv((await $.mcall((await $.wv([$t19, $t20, $t21], "odsContracts", C, false)), "FieldByName", ["DISCOUNT"])), "AsString")));
+    await $.mset((await $.wv([$t19, $t20, $t21], "edDiscDesc", C, false)), "Text", (await $.mv((await $.mcall((await $.wv([$t19, $t20, $t21], "odsContracts", C, false)), "FieldByName", ["DISCOUNT_DESC"])), "AsString")));
+    await $.mset((await $.wv([$t19, $t20, $t21], "edinst_date", C, false)), "Date", (await $.mv((await $.mcall((await $.wv([$t19, $t20, $t21], "odsContracts", C, false)), "FieldByName", ["INST_DATE"])), "AsDateTime")));
+    await $.mset((await $.wv([$t19, $t20, $t21], "edexp_date", C, false)), "Date", (await $.mv((await $.mcall((await $.wv([$t19, $t20, $t21], "odsContracts", C, false)), "FieldByName", ["EXP_DATE"])), "AsDateTime")));
+    await $.mset((await $.wv([$t19, $t20, $t21], "edinst_place", C, false)), "itemindex", (await $.mv((await $.mcall((await $.wv([$t19, $t20, $t21], "odsContracts", C, false)), "FieldByName", ["INST_PLACE"])), "AsInteger")));
+    await $.mset((await $.wv([$t19, $t20, $t21], "edcurr_code", C, false)), "KeyValue", (await $.mv((await $.mcall((await $.wv([$t19, $t20, $t21], "odsContracts", C, false)), "FieldByName", ["CURR_CODE"])), "AsVariant")));
+    await $.mset((await $.wv([$t19, $t20, $t21], "edeng_id", C, false)), "KeyValue", (await $.mv((await $.mcall((await $.wv([$t19, $t20, $t21], "odsContracts", C, false)), "FieldByName", ["ENG_ID"])), "AsVariant")));
+    await $.mset((await $.wv([$t19, $t20, $t21], "edpack_num", C, false)), "KeyValue", (await $.mv((await $.mcall((await $.wv([$t19, $t20, $t21], "odsContracts", C, false)), "FieldByName", ["PACK_NUM"])), "AsVariant")));
+    await $.mset((await $.wv([$t19, $t20, $t21], "edAcc_ID", C, false)), "KeyValue", (await $.mv((await $.mcall((await $.wv([$t19, $t20, $t21], "odsContracts", C, false)), "FieldByName", ["ACC_ID"])), "AsVariant")));
+    await $.mset((await $.wv([$t19, $t20, $t21], "edABN_ID", C, false)), "KeyValue", (await $.mv((await $.mcall((await $.wv([$t19, $t20, $t21], "odsContracts", C, false)), "FieldByName", ["ABN_ID"])), "AsVariant")));
+    await $.mset((await $.wv([$t19, $t20, $t21], "edCalcAg", C, false)), "Checked", (await $.wcall([$t19, $t20, $t21], "Boolean", [(await $.mv((await $.mcall((await $.wv([$t19, $t20, $t21], "odsContracts", C, false)), "FieldByName", ["CALCAG"])), "AsInteger"))], C)));
+    await $.wset([$t19, $t20, $t21], "nt", (await $.mv((await $.idx((await $.mv((await $.wv([$t19, $t20, $t21], "odsContracts", C, false)), "Fields")), [0])), "AsInteger")), { get: async () => L0["nt"], set: async (v) => { L0["nt"] = v; }, local: true });
+    if ($.truthy(($.eq((await $.mv((await $.wv([$t19, $t20, $t21], "frmContractAddEdit", C, false)), "ShowModal")), 1)))) {
+      await $.stmt((await $.mcall((await $.wv([$t19, $t20, $t21], "CABLE", C, false)), "CallProcedure", ["contractupd", [(await $.mv((await $.idx((await $.mv((await $.wv([$t19, $t20, $t21], "odsContracts", C, false)), "Fields")), [0])), "AsVariant")), (await $.mv((await $.wv([$t19, $t20, $t21], "edcontract_num", C, false)), "Text")), (await $.mv((await $.wv([$t19, $t20, $t21], "edcard_num", C, false)), "Text")), (await $.mv((await $.idx((await $.mv((await $.wv([$t19, $t20, $t21], "odsAbonents", C, false)), "Fields")), [0])), "AsVariant")), (await $.wcall([$t19, $t20, $t21], "Tdatetime", [(await $.mv((await $.wv([$t19, $t20, $t21], "edinst_date", C, false)), "DateTime"))], C)), (await $.mv((await $.wv([$t19, $t20, $t21], "edinst_place", C, false)), "itemindex")), (await $.mv((await $.wv([$t19, $t20, $t21], "edserie", C, false)), "Text")), (await $.mv((await $.wv([$t19, $t20, $t21], "edworks_num", C, false)), "Text")), (await $.mv((await $.wv([$t19, $t20, $t21], "edreceiver_num", C, false)), "Text")), (await $.mv((await $.wv([$t19, $t20, $t21], "edcable_length", C, false)), "Text")), (await $.mv((await $.wv([$t19, $t20, $t21], "edamount", C, false)), "value")), (await $.mv((await $.wv([$t19, $t20, $t21], "edcurr_code", C, false)), "KeyValue")), (await $.mv((await $.wv([$t19, $t20, $t21], "eddiscount", C, false)), "Text")), (await $.mv((await $.wv([$t19, $t20, $t21], "edeng_id", C, false)), "KeyValue")), (await $.mv((await $.wv([$t19, $t20, $t21], "edpack_num", C, false)), "KeyValue")), (await $.mv((await $.wv([$t19, $t20, $t21], "edAcc_ID", C, false)), "KeyValue")), (await $.wcall([$t19, $t20, $t21], "Integer", [(await $.mv((await $.wv([$t19, $t20, $t21], "edCalcAg", C, false)), "Checked"))], C)), (await $.mv((await $.wv([$t19, $t20, $t21], "edDiscDesc", C, false)), "Text")), (await $.wcall([$t19, $t20, $t21], "Tdatetime", [(await $.mv((await $.wv([$t19, $t20, $t21], "edexp_date", C, false)), "DateTime"))], C))]])));
+      await $.stmt((await $.wcall([$t19, $t20, $t21], "actRefreshExecute", [(await $.wv([$t19, $t20, $t21], "Sender", { get: async () => L0["sender"], set: async (v) => { L0["sender"] = v; }, local: true }, false))], C)));
+      await $.stmt((await $.mcall((await $.wv([$t19, $t20, $t21], "odsContracts", C, false)), "Locate", ["id", (await $.wv([$t19, $t20, $t21], "nt", { get: async () => L0["nt"], set: async (v) => { L0["nt"] = v; }, local: true }, false)), []])));
     }
   }
   return L0.result;
@@ -566,10 +566,10 @@ export default function define($) {
   await $.fixArgs(L0, ["sender"]);
   if ($.truthy(($.eq((await $.call(C, "MessageDlg", ["Yazı silinəck. Əminsiniz?", (await $.v(C, "mtWarning")), [(await $.v(C, "mbYes")), (await $.v(C, "mbNo"))], 0])), (await $.v(C, "idyes")))))) {
     {
-      const $t23 = (await $.wobj(C, "DataModC"));
-      const $t24 = (await $.wv([$t23], "frmContractAddEdit", C, false));
-      await $.stmt((await $.mcall((await $.wv([$t23, $t24], "CABLE", C, false)), "CallProcedure", ["contractdel", [(await $.mv((await $.idx((await $.mv((await $.wv([$t23, $t24], "odsContracts", C, false)), "fields")), [0])), "AsVariant"))]])));
-      await $.stmt((await $.wcall([$t23, $t24], "actRefreshExecute", [(await $.wv([$t23, $t24], "Sender", { get: async () => L0["sender"], set: async (v) => { L0["sender"] = v; }, local: true }, false))], C)));
+      const $t22 = (await $.wobj(C, "DataModC"));
+      const $t23 = (await $.wv([$t22], "frmContractAddEdit", C, false));
+      await $.stmt((await $.mcall((await $.wv([$t22, $t23], "CABLE", C, false)), "CallProcedure", ["contractdel", [(await $.mv((await $.idx((await $.mv((await $.wv([$t22, $t23], "odsContracts", C, false)), "fields")), [0])), "AsVariant"))]])));
+      await $.stmt((await $.wcall([$t22, $t23], "actRefreshExecute", [(await $.wv([$t22, $t23], "Sender", { get: async () => L0["sender"], set: async (v) => { L0["sender"] = v; }, local: true }, false))], C)));
     }
   }
   return L0.result;
@@ -579,24 +579,24 @@ export default function define($) {
   const L0 = {"sender": $.copyArg(p0), result: undefined, "i": 0};
   await $.fixArgs(L0, ["sender"]);
   {
-    const $t25 = (await $.wobj(C, "dbgrid1"));
-    const $t26 = (await $.wv([$t25], "SelectedRows", C, false));
-    const $t27 = (await $.mv((await $.wv([$t25, $t26], "DataSource", C, false)), "DataSet"));
-    const $t28 = (await $.wv([$t25, $t26, $t27], "DataModC", C, false));
-    const $t29 = (await $.wv([$t25, $t26, $t27, $t28], "CABLE", C, false));
-    { const $t30 = $.sub((await $.wv([$t25, $t26, $t27, $t28, $t29], "Count", C, false)), 1);
-      await $.wset([$t25, $t26, $t27, $t28, $t29], "i", 0, { get: async () => L0["i"], set: async (v) => { L0["i"] = v; }, local: true });
-      let $t31 = true;
+    const $t24 = (await $.wobj(C, "dbgrid1"));
+    const $t25 = (await $.wv([$t24], "SelectedRows", C, false));
+    const $t26 = (await $.mv((await $.wv([$t24, $t25], "DataSource", C, false)), "DataSet"));
+    const $t27 = (await $.wv([$t24, $t25, $t26], "DataModC", C, false));
+    const $t28 = (await $.wv([$t24, $t25, $t26, $t27], "CABLE", C, false));
+    { const $t29 = $.sub((await $.wv([$t24, $t25, $t26, $t27, $t28], "Count", C, false)), 1);
+      await $.wset([$t24, $t25, $t26, $t27, $t28], "i", 0, { get: async () => L0["i"], set: async (v) => { L0["i"] = v; }, local: true });
+      let $t30 = true;
       for (;;) {
-        if (!$t31) { await $.wset([$t25, $t26, $t27, $t28, $t29], "i", $.succ((await $.wv([$t25, $t26, $t27, $t28, $t29], "i", { get: async () => L0["i"], set: async (v) => { L0["i"] = v; }, local: true }, false)), 1), { get: async () => L0["i"], set: async (v) => { L0["i"] = v; }, local: true }); }
-        $t31 = false;
-        if (!($.ord((await $.wv([$t25, $t26, $t27, $t28, $t29], "i", { get: async () => L0["i"], set: async (v) => { L0["i"] = v; }, local: true }, false))) <= $.ord($t30))) break;
-        await $.stmt((await $.wcall([$t25, $t26, $t27, $t28, $t29], "GotoBookmark", [(await $.wcall([$t25, $t26, $t27, $t28, $t29], "TBookmark", [(await $.idx((await $.wv([$t25, $t26, $t27, $t28, $t29], "Items", C, false)), [(await $.wv([$t25, $t26, $t27, $t28, $t29], "i", { get: async () => L0["i"], set: async (v) => { L0["i"] = v; }, local: true }, false))]))], C))], C)));
-        await $.stmt((await $.wcall([$t25, $t26, $t27, $t28, $t29], "CallProcedure", ["calconecontract", [(await $.mv((await $.idx((await $.mv((await $.wv([$t25, $t26, $t27, $t28, $t29], "odsContracts", C, false)), "Fields")), [0])), "AsVariant")), 0]], C)));
+        if (!$t30) { await $.wset([$t24, $t25, $t26, $t27, $t28], "i", $.succ((await $.wv([$t24, $t25, $t26, $t27, $t28], "i", { get: async () => L0["i"], set: async (v) => { L0["i"] = v; }, local: true }, false)), 1), { get: async () => L0["i"], set: async (v) => { L0["i"] = v; }, local: true }); }
+        $t30 = false;
+        if (!($.ord((await $.wv([$t24, $t25, $t26, $t27, $t28], "i", { get: async () => L0["i"], set: async (v) => { L0["i"] = v; }, local: true }, false))) <= $.ord($t29))) break;
+        await $.stmt((await $.wcall([$t24, $t25, $t26, $t27, $t28], "GotoBookmark", [(await $.wcall([$t24, $t25, $t26, $t27, $t28], "TBookmark", [(await $.idx((await $.wv([$t24, $t25, $t26, $t27, $t28], "Items", C, false)), [(await $.wv([$t24, $t25, $t26, $t27, $t28], "i", { get: async () => L0["i"], set: async (v) => { L0["i"] = v; }, local: true }, false))]))], C))], C)));
+        await $.stmt((await $.wcall([$t24, $t25, $t26, $t27, $t28], "CallProcedure", ["calconecontract", [(await $.mv((await $.idx((await $.mv((await $.wv([$t24, $t25, $t26, $t27, $t28], "odsContracts", C, false)), "Fields")), [0])), "AsVariant")), 0]], C)));
         await $.tick();
       }
     }
-    await $.stmt((await $.wcall([$t25, $t26, $t27, $t28, $t29], "actRefreshExecute", [(await $.wv([$t25, $t26, $t27, $t28, $t29], "Sender", { get: async () => L0["sender"], set: async (v) => { L0["sender"] = v; }, local: true }, false))], C)));
+    await $.stmt((await $.wcall([$t24, $t25, $t26, $t27, $t28], "actRefreshExecute", [(await $.wv([$t24, $t25, $t26, $t27, $t28], "Sender", { get: async () => L0["sender"], set: async (v) => { L0["sender"] = v; }, local: true }, false))], C)));
   }
   return L0.result;
 }, {"params": ["Sender"], "kind": "procedure", "ptypes": ["TObject"]});
@@ -605,10 +605,10 @@ export default function define($) {
   const L0 = {"sender": $.copyArg(p0), result: undefined};
   await $.fixArgs(L0, ["sender"]);
   {
-    const $t32 = (await $.wobj(C, "DataModC"));
-    const $t33 = (await $.wv([$t32], "CABLE", C, false));
-    await $.stmt((await $.wcall([$t32, $t33], "CallProcedure", ["calccontracts", [0]], C)));
-    await $.stmt((await $.wcall([$t32, $t33], "actRefreshExecute", [(await $.wv([$t32, $t33], "Sender", { get: async () => L0["sender"], set: async (v) => { L0["sender"] = v; }, local: true }, false))], C)));
+    const $t31 = (await $.wobj(C, "DataModC"));
+    const $t32 = (await $.wv([$t31], "CABLE", C, false));
+    await $.stmt((await $.wcall([$t31, $t32], "CallProcedure", ["calccontracts", [0]], C)));
+    await $.stmt((await $.wcall([$t31, $t32], "actRefreshExecute", [(await $.wv([$t31, $t32], "Sender", { get: async () => L0["sender"], set: async (v) => { L0["sender"] = v; }, local: true }, false))], C)));
   }
   return L0.result;
 }, {"params": ["Sender"], "kind": "procedure", "ptypes": ["TObject"]});
@@ -617,9 +617,9 @@ export default function define($) {
   const L0 = {"sender": $.copyArg(p0), result: undefined};
   await $.fixArgs(L0, ["sender"]);
   {
-    const $t34 = (await $.wobj(C, "ExcelExp"));
-    await $.stmt($.wcall([$t34], "Connect", [], C));
-    await $.stmt((await $.wcall([$t34], "ExportDataset", [(await $.mv((await $.wv([$t34], "DataModC", C, false)), "odsContracts")), "Contracts", (await $.wv([$t34], "True", C, false))], C)));
+    const $t33 = (await $.wobj(C, "ExcelExp"));
+    await $.stmt($.wcall([$t33], "Connect", [], C));
+    await $.stmt((await $.wcall([$t33], "ExportDataset", [(await $.mv((await $.wv([$t33], "DataModC", C, false)), "odsContracts")), "Contracts", (await $.wv([$t33], "True", C, false))], C)));
   }
   return L0.result;
 }, {"params": ["Sender"], "kind": "procedure", "ptypes": ["TObject"]});
@@ -646,10 +646,10 @@ export default function define($) {
   await $.mset((await $.v(C, "chf4")), "Checked", false);
   await $.mset((await $.v(C, "chf5")), "Checked", false);
   {
-    const $t35 = (await $.wobj(C, "DataModC"));
-    const $t36 = (await $.wv([$t35], "odsContracts", C, false));
-    await $.wset([$t35, $t36], "Filtered", (await $.wv([$t35, $t36], "False", C, false)), C);
-    await $.stmt((await $.wcall([$t35, $t36], "OrderByColumn", [(await $.wv([$t35, $t36], "odsContracts", C, false)), (await $.idx((await $.mv((await $.wv([$t35, $t36], "DBGrid1", C, false)), "Columns")), [0]))], C)));
+    const $t34 = (await $.wobj(C, "DataModC"));
+    const $t35 = (await $.wv([$t34], "odsContracts", C, false));
+    await $.wset([$t34, $t35], "Filtered", (await $.wv([$t34, $t35], "False", C, false)), C);
+    await $.stmt((await $.wcall([$t34, $t35], "OrderByColumn", [(await $.wv([$t34, $t35], "odsContracts", C, false)), (await $.idx((await $.mv((await $.wv([$t34, $t35], "DBGrid1", C, false)), "Columns")), [0]))], C)));
   }
   return L0.result;
 }, {"params": ["Sender"], "kind": "procedure", "ptypes": ["TObject"]});
@@ -658,28 +658,28 @@ export default function define($) {
   const L0 = {"sender": $.copyArg(p0), result: undefined, "filt": ''};
   await $.fixArgs(L0, ["sender"]);
   {
-    const $t37 = (await $.wobj(C, "DataModC"));
-    const $t38 = (await $.wv([$t37], "odsContracts", C, false));
-    await $.wset([$t37, $t38], "Filt", "1=1", { get: async () => L0["filt"], set: async (v) => { L0["filt"] = v; }, local: true });
-    if ($.truthy((await $.mv((await $.wv([$t37, $t38], "chf1", C, false)), "Checked")))) {
-      await $.wset([$t37, $t38], "Filt", $.add($.add($.add((await $.wv([$t37, $t38], "Filt", { get: async () => L0["filt"], set: async (v) => { L0["filt"] = v; }, local: true }, false)), " and (abn_id="), (await $.wcall([$t37, $t38], "String", [(await $.mv((await $.wv([$t37, $t38], "cbfAbn", C, false)), "KeyValue"))], C))), ")"), { get: async () => L0["filt"], set: async (v) => { L0["filt"] = v; }, local: true });
+    const $t36 = (await $.wobj(C, "DataModC"));
+    const $t37 = (await $.wv([$t36], "odsContracts", C, false));
+    await $.wset([$t36, $t37], "Filt", "1=1", { get: async () => L0["filt"], set: async (v) => { L0["filt"] = v; }, local: true });
+    if ($.truthy((await $.mv((await $.wv([$t36, $t37], "chf1", C, false)), "Checked")))) {
+      await $.wset([$t36, $t37], "Filt", $.add($.add($.add((await $.wv([$t36, $t37], "Filt", { get: async () => L0["filt"], set: async (v) => { L0["filt"] = v; }, local: true }, false)), " and (abn_id="), (await $.wcall([$t36, $t37], "String", [(await $.mv((await $.wv([$t36, $t37], "cbfAbn", C, false)), "KeyValue"))], C))), ")"), { get: async () => L0["filt"], set: async (v) => { L0["filt"] = v; }, local: true });
     }
-    if ($.truthy((await $.mv((await $.wv([$t37, $t38], "chf2", C, false)), "Checked")))) {
-      await $.wset([$t37, $t38], "Filt", $.add($.add($.add((await $.wv([$t37, $t38], "Filt", { get: async () => L0["filt"], set: async (v) => { L0["filt"] = v; }, local: true }, false)), " and (eng_id="), (await $.wcall([$t37, $t38], "String", [(await $.mv((await $.wv([$t37, $t38], "cbfEng", C, false)), "KeyValue"))], C))), ")"), { get: async () => L0["filt"], set: async (v) => { L0["filt"] = v; }, local: true });
+    if ($.truthy((await $.mv((await $.wv([$t36, $t37], "chf2", C, false)), "Checked")))) {
+      await $.wset([$t36, $t37], "Filt", $.add($.add($.add((await $.wv([$t36, $t37], "Filt", { get: async () => L0["filt"], set: async (v) => { L0["filt"] = v; }, local: true }, false)), " and (eng_id="), (await $.wcall([$t36, $t37], "String", [(await $.mv((await $.wv([$t36, $t37], "cbfEng", C, false)), "KeyValue"))], C))), ")"), { get: async () => L0["filt"], set: async (v) => { L0["filt"] = v; }, local: true });
     }
-    if ($.truthy((await $.mv((await $.wv([$t37, $t38], "chf3", C, false)), "Checked")))) {
-      await $.wset([$t37, $t38], "Filt", $.add($.add($.add((await $.wv([$t37, $t38], "Filt", { get: async () => L0["filt"], set: async (v) => { L0["filt"] = v; }, local: true }, false)), " and (pack_num="), (await $.wcall([$t37, $t38], "String", [(await $.mv((await $.wv([$t37, $t38], "cbfPack", C, false)), "KeyValue"))], C))), ")"), { get: async () => L0["filt"], set: async (v) => { L0["filt"] = v; }, local: true });
+    if ($.truthy((await $.mv((await $.wv([$t36, $t37], "chf3", C, false)), "Checked")))) {
+      await $.wset([$t36, $t37], "Filt", $.add($.add($.add((await $.wv([$t36, $t37], "Filt", { get: async () => L0["filt"], set: async (v) => { L0["filt"] = v; }, local: true }, false)), " and (pack_num="), (await $.wcall([$t36, $t37], "String", [(await $.mv((await $.wv([$t36, $t37], "cbfPack", C, false)), "KeyValue"))], C))), ")"), { get: async () => L0["filt"], set: async (v) => { L0["filt"] = v; }, local: true });
     }
-    if ($.truthy((await $.mv((await $.wv([$t37, $t38], "chf4", C, false)), "Checked")))) {
-      await $.wset([$t37, $t38], "Filt", $.add($.add($.add((await $.wv([$t37, $t38], "Filt", { get: async () => L0["filt"], set: async (v) => { L0["filt"] = v; }, local: true }, false)), " and (acc_id="), (await $.wcall([$t37, $t38], "String", [(await $.mv((await $.wv([$t37, $t38], "cbfAcc", C, false)), "KeyValue"))], C))), ")"), { get: async () => L0["filt"], set: async (v) => { L0["filt"] = v; }, local: true });
+    if ($.truthy((await $.mv((await $.wv([$t36, $t37], "chf4", C, false)), "Checked")))) {
+      await $.wset([$t36, $t37], "Filt", $.add($.add($.add((await $.wv([$t36, $t37], "Filt", { get: async () => L0["filt"], set: async (v) => { L0["filt"] = v; }, local: true }, false)), " and (acc_id="), (await $.wcall([$t36, $t37], "String", [(await $.mv((await $.wv([$t36, $t37], "cbfAcc", C, false)), "KeyValue"))], C))), ")"), { get: async () => L0["filt"], set: async (v) => { L0["filt"] = v; }, local: true });
     }
-    if ($.truthy((await $.mv((await $.wv([$t37, $t38], "chf5", C, false)), "Checked")))) {
-      await $.wset([$t37, $t38], "Filt", $.add($.add($.add((await $.wv([$t37, $t38], "Filt", { get: async () => L0["filt"], set: async (v) => { L0["filt"] = v; }, local: true }, false)), " and (calcag="), (await $.wcall([$t37, $t38], "IntToStr", [(await $.mv((await $.wv([$t37, $t38], "cbfCalc", C, false)), "ItemIndex"))], C))), ")"), { get: async () => L0["filt"], set: async (v) => { L0["filt"] = v; }, local: true });
+    if ($.truthy((await $.mv((await $.wv([$t36, $t37], "chf5", C, false)), "Checked")))) {
+      await $.wset([$t36, $t37], "Filt", $.add($.add($.add((await $.wv([$t36, $t37], "Filt", { get: async () => L0["filt"], set: async (v) => { L0["filt"] = v; }, local: true }, false)), " and (calcag="), (await $.wcall([$t36, $t37], "IntToStr", [(await $.mv((await $.wv([$t36, $t37], "cbfCalc", C, false)), "ItemIndex"))], C))), ")"), { get: async () => L0["filt"], set: async (v) => { L0["filt"] = v; }, local: true });
     }
-    await $.wset([$t37, $t38], "Filter", (await $.wv([$t37, $t38], "Filt", { get: async () => L0["filt"], set: async (v) => { L0["filt"] = v; }, local: true }, false)), C);
-    await $.wset([$t37, $t38], "Filtered", (await $.wv([$t37, $t38], "True", C, false)), C);
-    await $.stmt($.wcall([$t37, $t38], "Close", [], C));
-    await $.stmt($.wcall([$t37, $t38], "Open", [], C));
+    await $.wset([$t36, $t37], "Filter", (await $.wv([$t36, $t37], "Filt", { get: async () => L0["filt"], set: async (v) => { L0["filt"] = v; }, local: true }, false)), C);
+    await $.wset([$t36, $t37], "Filtered", (await $.wv([$t36, $t37], "True", C, false)), C);
+    await $.stmt($.wcall([$t36, $t37], "Close", [], C));
+    await $.stmt($.wcall([$t36, $t37], "Open", [], C));
   }
   return L0.result;
 }, {"params": ["Sender"], "kind": "procedure", "ptypes": ["TObject"]});
@@ -688,14 +688,14 @@ export default function define($) {
   const L0 = {"sender": $.copyArg(p0), "rect": $.copyArg(p1), "datacol": $.copyArg(p2), "column": $.copyArg(p3), "state": $.copyArg(p4), result: undefined};
   await $.fixArgs(L0, ["sender", "rect", "datacol", "column", "state"]);
   {
-    const $t39 = L0["sender"];
-    if ($.truthy($.lt((await $.mv((await $.mcall((await $.mv((await $.wv([$t39], "datasource", C, false)), "DataSet")), "fieldbyname", ["REST"])), "AsFloat")), 0))) {
-      await $.mset((await $.mv((await $.wv([$t39], "Canvas", C, false)), "Font")), "Color", (await $.wv([$t39], "clRed", C, false)));
+    const $t38 = L0["sender"];
+    if ($.truthy($.lt((await $.mv((await $.mcall((await $.mv((await $.wv([$t38], "datasource", C, false)), "DataSet")), "fieldbyname", ["REST"])), "AsFloat")), 0))) {
+      await $.mset((await $.mv((await $.wv([$t38], "Canvas", C, false)), "Font")), "Color", (await $.wv([$t38], "clRed", C, false)));
     }
-    if ($.truthy($.eq((await $.mv((await $.mcall((await $.mv((await $.wv([$t39], "datasource", C, false)), "DataSet")), "fieldbyname", ["REST"])), "AsFloat")), 0))) {
-      await $.mset((await $.mv((await $.wv([$t39], "Canvas", C, false)), "Font")), "Color", (await $.wv([$t39], "clBlue", C, false)));
+    if ($.truthy($.eq((await $.mv((await $.mcall((await $.mv((await $.wv([$t38], "datasource", C, false)), "DataSet")), "fieldbyname", ["REST"])), "AsFloat")), 0))) {
+      await $.mset((await $.mv((await $.wv([$t38], "Canvas", C, false)), "Font")), "Color", (await $.wv([$t38], "clBlue", C, false)));
     }
-    await $.stmt((await $.wcall([$t39], "DefaultDrawColumnCell", [(await $.wv([$t39], "Rect", { get: async () => L0["rect"], set: async (v) => { L0["rect"] = v; }, local: true }, false)), (await $.wv([$t39], "DataCol", { get: async () => L0["datacol"], set: async (v) => { L0["datacol"] = v; }, local: true }, false)), (await $.wv([$t39], "Column", { get: async () => L0["column"], set: async (v) => { L0["column"] = v; }, local: true }, false)), (await $.wv([$t39], "State", { get: async () => L0["state"], set: async (v) => { L0["state"] = v; }, local: true }, false))], C)));
+    await $.stmt((await $.wcall([$t38], "DefaultDrawColumnCell", [(await $.wv([$t38], "Rect", { get: async () => L0["rect"], set: async (v) => { L0["rect"] = v; }, local: true }, false)), (await $.wv([$t38], "DataCol", { get: async () => L0["datacol"], set: async (v) => { L0["datacol"] = v; }, local: true }, false)), (await $.wv([$t38], "Column", { get: async () => L0["column"], set: async (v) => { L0["column"] = v; }, local: true }, false)), (await $.wv([$t38], "State", { get: async () => L0["state"], set: async (v) => { L0["state"] = v; }, local: true }, false))], C)));
   }
   return L0.result;
 }, {"params": ["Sender", "Rect", "DataCol", "Column", "State"], "kind": "procedure", "ptypes": ["TObject", "TRect", "Integer", "TColumn", "TGridDrawState"]});
@@ -715,24 +715,24 @@ export default function define($) {
   const L0 = {"sender": $.copyArg(p0), result: undefined, "i": 0};
   await $.fixArgs(L0, ["sender"]);
   {
-    const $t40 = (await $.wobj(C, "dbgrid1"));
-    const $t41 = (await $.wv([$t40], "SelectedRows", C, false));
-    const $t42 = (await $.mv((await $.wv([$t40, $t41], "DataSource", C, false)), "DataSet"));
-    const $t43 = (await $.wv([$t40, $t41, $t42], "DataModC", C, false));
-    const $t44 = (await $.wv([$t40, $t41, $t42, $t43], "CABLE", C, false));
-    { const $t45 = $.sub((await $.wv([$t40, $t41, $t42, $t43, $t44], "Count", C, false)), 1);
-      await $.wset([$t40, $t41, $t42, $t43, $t44], "i", 0, { get: async () => L0["i"], set: async (v) => { L0["i"] = v; }, local: true });
-      let $t46 = true;
+    const $t39 = (await $.wobj(C, "dbgrid1"));
+    const $t40 = (await $.wv([$t39], "SelectedRows", C, false));
+    const $t41 = (await $.mv((await $.wv([$t39, $t40], "DataSource", C, false)), "DataSet"));
+    const $t42 = (await $.wv([$t39, $t40, $t41], "DataModC", C, false));
+    const $t43 = (await $.wv([$t39, $t40, $t41, $t42], "CABLE", C, false));
+    { const $t44 = $.sub((await $.wv([$t39, $t40, $t41, $t42, $t43], "Count", C, false)), 1);
+      await $.wset([$t39, $t40, $t41, $t42, $t43], "i", 0, { get: async () => L0["i"], set: async (v) => { L0["i"] = v; }, local: true });
+      let $t45 = true;
       for (;;) {
-        if (!$t46) { await $.wset([$t40, $t41, $t42, $t43, $t44], "i", $.succ((await $.wv([$t40, $t41, $t42, $t43, $t44], "i", { get: async () => L0["i"], set: async (v) => { L0["i"] = v; }, local: true }, false)), 1), { get: async () => L0["i"], set: async (v) => { L0["i"] = v; }, local: true }); }
-        $t46 = false;
-        if (!($.ord((await $.wv([$t40, $t41, $t42, $t43, $t44], "i", { get: async () => L0["i"], set: async (v) => { L0["i"] = v; }, local: true }, false))) <= $.ord($t45))) break;
-        await $.stmt((await $.wcall([$t40, $t41, $t42, $t43, $t44], "GotoBookmark", [(await $.wcall([$t40, $t41, $t42, $t43, $t44], "TBookmark", [(await $.idx((await $.wv([$t40, $t41, $t42, $t43, $t44], "Items", C, false)), [(await $.wv([$t40, $t41, $t42, $t43, $t44], "i", { get: async () => L0["i"], set: async (v) => { L0["i"] = v; }, local: true }, false))]))], C))], C)));
-        await $.stmt((await $.wcall([$t40, $t41, $t42, $t43, $t44], "CallProcedure", ["calconecontract", [(await $.mv((await $.idx((await $.mv((await $.wv([$t40, $t41, $t42, $t43, $t44], "odsContracts", C, false)), "Fields")), [0])), "AsVariant")), 1]], C)));
+        if (!$t45) { await $.wset([$t39, $t40, $t41, $t42, $t43], "i", $.succ((await $.wv([$t39, $t40, $t41, $t42, $t43], "i", { get: async () => L0["i"], set: async (v) => { L0["i"] = v; }, local: true }, false)), 1), { get: async () => L0["i"], set: async (v) => { L0["i"] = v; }, local: true }); }
+        $t45 = false;
+        if (!($.ord((await $.wv([$t39, $t40, $t41, $t42, $t43], "i", { get: async () => L0["i"], set: async (v) => { L0["i"] = v; }, local: true }, false))) <= $.ord($t44))) break;
+        await $.stmt((await $.wcall([$t39, $t40, $t41, $t42, $t43], "GotoBookmark", [(await $.wcall([$t39, $t40, $t41, $t42, $t43], "TBookmark", [(await $.idx((await $.wv([$t39, $t40, $t41, $t42, $t43], "Items", C, false)), [(await $.wv([$t39, $t40, $t41, $t42, $t43], "i", { get: async () => L0["i"], set: async (v) => { L0["i"] = v; }, local: true }, false))]))], C))], C)));
+        await $.stmt((await $.wcall([$t39, $t40, $t41, $t42, $t43], "CallProcedure", ["calconecontract", [(await $.mv((await $.idx((await $.mv((await $.wv([$t39, $t40, $t41, $t42, $t43], "odsContracts", C, false)), "Fields")), [0])), "AsVariant")), 1]], C)));
         await $.tick();
       }
     }
-    await $.stmt((await $.wcall([$t40, $t41, $t42, $t43, $t44], "actRefreshExecute", [(await $.wv([$t40, $t41, $t42, $t43, $t44], "Sender", { get: async () => L0["sender"], set: async (v) => { L0["sender"] = v; }, local: true }, false))], C)));
+    await $.stmt((await $.wcall([$t39, $t40, $t41, $t42, $t43], "actRefreshExecute", [(await $.wv([$t39, $t40, $t41, $t42, $t43], "Sender", { get: async () => L0["sender"], set: async (v) => { L0["sender"] = v; }, local: true }, false))], C)));
   }
   return L0.result;
 }, {"params": ["Sender"], "kind": "procedure", "ptypes": ["TObject"]});
@@ -741,10 +741,10 @@ export default function define($) {
   const L0 = {"sender": $.copyArg(p0), result: undefined};
   await $.fixArgs(L0, ["sender"]);
   {
-    const $t47 = (await $.wobj(C, "DataModC"));
-    const $t48 = (await $.wv([$t47], "CABLE", C, false));
-    await $.stmt((await $.wcall([$t47, $t48], "CallProcedure", ["calccontracts", [1]], C)));
-    await $.stmt((await $.wcall([$t47, $t48], "actRefreshExecute", [(await $.wv([$t47, $t48], "Sender", { get: async () => L0["sender"], set: async (v) => { L0["sender"] = v; }, local: true }, false))], C)));
+    const $t46 = (await $.wobj(C, "DataModC"));
+    const $t47 = (await $.wv([$t46], "CABLE", C, false));
+    await $.stmt((await $.wcall([$t46, $t47], "CallProcedure", ["calccontracts", [1]], C)));
+    await $.stmt((await $.wcall([$t46, $t47], "actRefreshExecute", [(await $.wv([$t46, $t47], "Sender", { get: async () => L0["sender"], set: async (v) => { L0["sender"] = v; }, local: true }, false))], C)));
   }
   return L0.result;
 }, {"params": ["Sender"], "kind": "procedure", "ptypes": ["TObject"]});
@@ -753,13 +753,13 @@ export default function define($) {
   const L0 = {"sender": $.copyArg(p0), result: undefined, "nt": 0};
   await $.fixArgs(L0, ["sender"]);
   {
-    const $t49 = (await $.wobj(C, "DataModC"));
-    await $.wset([$t49], "nt", (await $.mv((await $.idx((await $.mv((await $.wv([$t49], "odsContracts", C, false)), "fields")), [0])), "AsVariant")), { get: async () => L0["nt"], set: async (v) => { L0["nt"] = v; }, local: true });
-    await $.stmt((await $.mcall((await $.wv([$t49], "CABLE", C, false)), "CallProcedure", ["contractsetlastdate", [(await $.mv((await $.idx((await $.mv((await $.wv([$t49], "odsContracts", C, false)), "fields")), [0])), "AsVariant"))]])));
-    await $.mcall((await $.wv([$t49], "odsContracts", C, false)), "Close", []);
-    await $.mcall((await $.wv([$t49], "odsContracts", C, false)), "Open", []);
-    await $.stmt((await $.wcall([$t49], "actRefreshExecute", [(await $.wv([$t49], "Sender", { get: async () => L0["sender"], set: async (v) => { L0["sender"] = v; }, local: true }, false))], C)));
-    await $.stmt((await $.mcall((await $.wv([$t49], "odsContracts", C, false)), "Locate", ["id", (await $.wv([$t49], "nt", { get: async () => L0["nt"], set: async (v) => { L0["nt"] = v; }, local: true }, false)), []])));
+    const $t48 = (await $.wobj(C, "DataModC"));
+    await $.wset([$t48], "nt", (await $.mv((await $.idx((await $.mv((await $.wv([$t48], "odsContracts", C, false)), "fields")), [0])), "AsVariant")), { get: async () => L0["nt"], set: async (v) => { L0["nt"] = v; }, local: true });
+    await $.stmt((await $.mcall((await $.wv([$t48], "CABLE", C, false)), "CallProcedure", ["contractsetlastdate", [(await $.mv((await $.idx((await $.mv((await $.wv([$t48], "odsContracts", C, false)), "fields")), [0])), "AsVariant"))]])));
+    await $.mcall((await $.wv([$t48], "odsContracts", C, false)), "Close", []);
+    await $.mcall((await $.wv([$t48], "odsContracts", C, false)), "Open", []);
+    await $.stmt((await $.wcall([$t48], "actRefreshExecute", [(await $.wv([$t48], "Sender", { get: async () => L0["sender"], set: async (v) => { L0["sender"] = v; }, local: true }, false))], C)));
+    await $.stmt((await $.mcall((await $.wv([$t48], "odsContracts", C, false)), "Locate", ["id", (await $.wv([$t48], "nt", { get: async () => L0["nt"], set: async (v) => { L0["nt"] = v; }, local: true }, false)), []])));
   }
   return L0.result;
 }, {"params": ["Sender"], "kind": "procedure", "ptypes": ["TObject"]});

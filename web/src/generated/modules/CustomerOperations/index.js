@@ -5,16 +5,6 @@ export default {
  "mainForm": "TCO_Main",
  "units": [
   {
-   "unit": "AccGetReport",
-   "file": "AccGetReport",
-   "form": null,
-   "ok": 9,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [],
-   "source": "Packages/Customer_Operations/AccGetReport.pas"
-  },
-  {
    "unit": "BookmarkSetup",
    "file": "BookmarkSetup",
    "form": "TCO_BookmarkSetup",
@@ -183,18 +173,6 @@ export default {
    "source": "Packages/Customer_Operations/CO_Transact_Unitp.pas"
   },
   {
-   "unit": "CO_Transact_Unitp",
-   "file": "CO_Transact_Unitp111",
-   "form": "TCO_Transactions",
-   "ok": 27,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TCO_Transactions"
-   ],
-   "source": "Packages/Customer_Operations/CO_Transact_Unitp111.pas"
-  },
-  {
    "unit": "CO_TransactionPropertiesImpl",
    "file": "CO_TransactionPropertiesImpl",
    "form": "TCO_Transaction",
@@ -241,18 +219,6 @@ export default {
     "TCO_Report"
    ],
    "source": "Packages/Customer_Operations/CO_reportUnit.pas"
-  },
-  {
-   "unit": "CO_transact_unit",
-   "file": "CO_transact_unit",
-   "form": "TCO_Transact",
-   "ok": 23,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TCO_Transact"
-   ],
-   "source": "Packages/Customer_Operations/CO_transact_unit.pas"
   },
   {
    "unit": "CurrencyToHR_Azeri_Impl",
@@ -421,18 +387,6 @@ export default {
    "source": "Packages/Customer_Operations/TransactionDataModuleUnit.pas"
   },
   {
-   "unit": "Unit3",
-   "file": "Unit3",
-   "form": "TForm3",
-   "ok": 7,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TForm3"
-   ],
-   "source": "Packages/Customer_Operations/Unit3.pas"
-  },
-  {
    "unit": "UnitBProc",
    "file": "UnitBProc",
    "form": "TFormBProc",
@@ -455,18 +409,6 @@ export default {
     "TFrmCustProps"
    ],
    "source": "Packages/Customer_Operations/UnitCustProps.pas"
-  },
-  {
-   "unit": "UnitCustPropspas",
-   "file": "UnitCustPropspas",
-   "form": null,
-   "ok": 0,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TFrmCustProps"
-   ],
-   "source": "Packages/Customer_Operations/UnitCustPropspas.pas"
   },
   {
    "unit": "UnitFrmZoom",
@@ -517,16 +459,6 @@ export default {
    "source": "Packages/Customer_Operations/Unit_id_quality.pas"
   },
   {
-   "unit": "co_AccGetReport",
-   "file": "co_AccGetReport",
-   "form": null,
-   "ok": 7,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [],
-   "source": "Packages/Customer_Operations/co_AccGetReport.pas"
-  },
-  {
    "unit": "co_Order_Rep_unit",
    "file": "co_Order_Rep_unit",
    "form": "TQRep_Order",
@@ -537,18 +469,6 @@ export default {
     "TQRep_Order"
    ],
    "source": "Packages/Customer_Operations/co_Order_Rep_unit.pas"
-  },
-  {
-   "unit": "co_Order_unit",
-   "file": "co_Order_unit",
-   "form": "TQuickReport1",
-   "ok": 0,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TQuickReport1"
-   ],
-   "source": "Packages/Customer_Operations/co_Order_unit.pas"
   },
   {
    "unit": "co_commission_unit",
@@ -664,15 +584,6 @@ export default {
   "AccounFlagsLmpl",
   "Account_edit_Unit",
   "BProc_Trans",
-  "CO_Choose_unit",
-  "CO_In_Unit",
-  "CO_Interval_unit",
-  "CO_MemorialRep1_unit",
-  "CO_Out_Unit",
-  "CO_Statement_impl",
-  "CO_TransactionPropertiesImpl",
-  "CO_datamod_impl",
-  "CO_reportUnit",
   "CULogoutputImpl",
   "CommonDeclsImpl",
   "Creditİmpl",
@@ -723,9 +634,6 @@ export default {
   "SBTransaction",
   "SBUtils",
   "SMSUnit",
-  "StatementDataModule",
-  "StatementImpl",
-  "StatementReportUnit",
   "TemporaryTransactionsFormImpl",
   "Transaction_DataModuleUnit",
   "Transaction_DestinationImpl",
@@ -750,11 +658,6 @@ export default {
   "addcombobox1",
   "cap_UntMainReport",
   "cap_UntSecondReport",
-  "co_commission_unit",
-  "co_info_unit",
-  "co_memorial",
-  "co_properties_unit",
-  "co_st_check",
   "cuCommonDecls",
   "cuTemporaryTransactionsViewFormImpl",
   "sboapiDataModuleImpl",

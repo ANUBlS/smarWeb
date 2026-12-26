@@ -107,6 +107,52 @@ def dpr_units(module_dir):
     return names
 
 
+def without_copies(paths, load, module_dir):
+    """Module folders keep abandoned copies of units (out_AccountImpl.pas next to AccountImpl.pas) that declare
+    the same form classes. Delphi compiled only the unit the project uses; here all units of the folder share
+    one class table, so a copy loaded later would replace the real form. Per class declared by several units
+    the best one stays: its file is named like the unit, the project or another unit uses it, it has a .dfm.
+    A copy nobody uses is left out; one that is used all the same is placed first, so that the best unit wins."""
+    base = lambda p: os.path.basename(p)[:-4].lower()  # noqa: E731
+    units = {p: load(p) for p in paths}
+    in_dpr = dpr_units(module_dir)
+    used = set(in_dpr)
+    for u in units.values():
+        used.update(x.lower() for x in (u['uses'] if u else []))
+    # units the project file does not reach were never part of the program; their globals would shadow the real
+    # ones too (out_accdatamodule.pas declares the variable of AccountDataModuleImpl.pas). Only when the project
+    # file is complete enough to contain the module's ActiveForm.
+    not_compiled = set()
+    by_name = {base(p): p for p in paths}
+    reach, queue = set(), [by_name[n] for n in in_dpr if n in by_name]
+    while queue:
+        p = queue.pop()
+        if p not in reach:
+            reach.add(p)
+            queue += [by_name[x.lower()] for x in (units[p]['uses'] if units[p] else []) if x.lower() in by_name]
+    if any((c['parent'] or '').lower() == 'tactiveform' for p in reach if units[p] for c in units[p]['classes'].values()):
+        not_compiled = {p for p in paths if p not in reach}
+        paths = [p for p in paths if p in reach]
+    owners = {}
+    for p in sorted(paths):
+        for c in (units[p]['classes'].values() if units[p] else []):
+            owners.setdefault(c['name'].lower(), []).append(p)
+
+    def rank(p):
+        return (base(p) == units[p]['name'].lower(), base(p) in in_dpr, base(p) in used, os.path.exists(p[:-4] + '.dfm'))
+    drop, first = set(), set()
+    for ps in owners.values():
+        if len(ps) < 2:
+            continue
+        best = max(ps, key=rank)
+        for p in ps:
+            if p != best:
+                names_itself = base(p) == units[p]['name'].lower()
+                (first if base(p) in used and names_itself else drop).add(p)
+    first -= drop
+    return sorted(first) + [p for p in sorted(paths) if p not in drop and p not in first], sorted(drop | not_compiled)
+
+
 def attach_imagelists(dfm_path, tree, outdir, base):
     """TImageList bitmaps -> <Unit>.<ImageList>.png sprites next to the layout; the node gets
     `Bitmap.Sprite` (path under generated/), `Bitmap.Count`, `Bitmap.Cx`, `Bitmap.Cy` (GetIcon / GetBitmap)."""
@@ -268,6 +314,9 @@ def main():
         modules = {k: v for k, v in modules.items() if k in only}
 
     def add_module(name, d, paths):
+        paths, copies = without_copies(paths, load, d)
+        for p in copies:
+            report.setdefault('unusedCopies', {}).setdefault(name, []).append(p[len(REPO):])
         module_units[name] = paths
         own = {os.path.basename(p)[:-4].lower() for p in paths}
         queue = list(paths)
@@ -506,7 +555,7 @@ def main():
         outdir = OUT + 'modules/' + name
         os.makedirs(outdir, exist_ok=True)
         man = []
-        for p in sorted(paths):
+        for p in paths:
             r = emit(p, outdir)
             if r:
                 r['source'] = p[len(REPO):]
