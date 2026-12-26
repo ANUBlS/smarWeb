@@ -151,13 +151,46 @@ def glyph_png(data: bytes, num_glyphs: int = 1):
     return _png(gw, h, rows), gw, h
 
 
-def dfm_glyphs(dfm_text: str):
-    """{object name: bytes} for every component with its own Glyph.Data in a text DFM."""
+def picture_file(data: bytes):
+    """TPicture data (class name, then the graphic's own stream) -> (bytes, extension), or None (metafiles)."""
+    n = data[0]
+    cls, body = data[1:1 + n].decode('ascii', 'replace').lower(), data[1 + n:]
+    if cls == 'ticon':
+        return body, 'ico'
+    if 'metafile' in cls:
+        return None
+    if body[:2] != b'BM' and body[4:6] == b'BM' or body[4:6] == b'\xff\xd8' or body[4:8] == b'\x89PNG':
+        body = body[4:]  # length of the stream
+    if body[:2] == b'\xff\xd8':
+        return body, 'jpg'
+    if body[:4] == b'\x89PNG':
+        return body, 'png'
+    if body[:3] == b'GIF':
+        return body, 'gif'
+    if body[:2] == b'BM':
+        w, h, img, _end = _bmp(body, 0)
+        if not any(px[3] for row in img for px in row):  # 32 bits without alpha
+            img = [[(r, g, b, 255) for r, g, b, _a in row] for row in img]
+        return _png(w, h, img), 'png'
+    return None
+
+
+def dfm_pictures(dfm_text: str):
+    """{object name: bytes} for every TImage with a Picture.Data in a text DFM."""
+    return _binary_prop(dfm_text, 'TImage', r'Picture\.Data')
+
+
+def _binary_prop(dfm_text, cls, prop):
     out = {}
-    for m in re.finditer(r'object\s+(\w+)\s*:\s*T\w+\b((?:(?!\n\s*(?:object|inherited|inline)\s).)*?)\n\s*Glyph\.Data\s*=\s*\{([0-9A-Fa-f\s]+)\}',
+    for m in re.finditer(r'object\s+(\w+)\s*:\s*' + cls + r'\b((?:(?!\n\s*(?:object|inherited|inline)\s).)*?)\n\s*' + prop + r'\s*=\s*\{([0-9A-Fa-f\s]+)\}',
                          dfm_text, re.S):
         try:
             out[m.group(1)] = bytes.fromhex(re.sub(r'\s+', '', m.group(3)))
         except ValueError:
             pass
     return out
+
+
+def dfm_glyphs(dfm_text: str):
+    """{object name: bytes} for every component with its own Glyph.Data in a text DFM."""
+    return _binary_prop(dfm_text, r'T\w+', r'Glyph\.Data')

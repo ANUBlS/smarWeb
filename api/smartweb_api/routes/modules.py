@@ -85,6 +85,8 @@ def dataset_keys(m: dict) -> dict[str, dict]:
     out: dict[str, dict] = {}
     for d in ds:
         k = d['name'] if sum(1 for x in ds if x['name'] == d['name']) == 1 else d['source']
+        if not d['name']:  # a component without a name on the form
+            k = d['source'].rstrip('.') + '.unnamed'
         base, n = k, 2
         while k in out:
             k, n = f'{base}_{n}', n + 1

@@ -333,6 +333,8 @@ registerBuiltin('TSplitter', TSplitter);
 
 export class TImage extends TGraphicControl {
   Picture = new TPicture();
+  /** The picture stored in the form (generated/pictures); replaced by what the code loads. */
+  PictureFile = '';
   Stretch = false;
   Center = false;
   Proportional = false;
@@ -733,6 +735,11 @@ registerBuiltin('TListBox', TListBox);
 export class TCheckListBox extends TListBox {
   checks = new Map<number, boolean>();
   AllowGrayed = false;
+  constructor() {
+    super();
+    // the check marks belong to the lines: an emptied list has none
+    this.Items.onChange = () => { if (!this.Items.Count) this.checks.clear(); invalidate(); };
+  }
   get kind() { return 'checklist'; }
   get Checked() {
     return new Indexed((i) => !!this.checks.get(num(i[0])), (i, v) => { this.checks.set(num(i[0]), !!v); invalidate(); });
@@ -1327,12 +1334,12 @@ for (const n of ['TOpenDialog', 'TSaveDialog', 'TOpenPictureDialog', 'TSavePictu
 }
 
 /* Inert components: exist in forms but have no browser behaviour. */
-for (const n of ['TNLSLocalizer', 'TEvanescence', 'THintBoxHelper', 'TApplicationEvents', 'TXPManifest',
+for (const n of ['TNLSLocalizer', 'THintBoxHelper', 'TApplicationEvents', 'TXPManifest',
   'TOleContainer', 'TExcelWorkbook', 'TExcelWorksheet', 'TWordApplication', 'TWordDocument',
   'TIdSSLIOHandlerSocketOpenSSL', 'THTTPRIO', 'TQuickRep', 'TQRBand', 'TQRDBText',
   'TQRExpr', 'TQRShape', 'TQRSubDetail', 'TQRImage', 'TQRDBImage', 'TQRSysData', 'TQRMemo', 'TQRRichText',
   'TQRPDFFilter', 'TQRExcelFilter', 'TQRTextFilter', 'TQRCSVFilter', 'TQRHTMLFilter', 'TQRCompositeReport',
-  'TQRGroup', 'TQRChildBand', 'TQRStringsBand', 'TQRPreview', 'TOracleEvent', 'TOracleLogon', 'TOracleNavigator',
+  'TQRGroup', 'TQRChildBand', 'TQRStringsBand', 'TQRPreview', 'TOracleEvent', 'TOracleLogon',
   'TOracleScript', 'TOracleDirectPathLoader', 'TOracleQueue', 'TPrintDialogEx', 'TFormInterval', 'TJvFormStorage',
   'TFormStorage', 'TPropStorageEh', 'TIniPropStorageManEh', 'TdxSkinController']) {
   const isReport = /^TQR|^TQuickRep/.test(n);

@@ -583,16 +583,41 @@ export class TIniFile extends TObject {
     if (sl instanceof TStrings) for (const [k, v] of Object.entries(this.sec(sec) ?? {})) sl.Add(k + '=' + v);
   }
   UpdateFile() { /* */ }
-  // TRegistry compatibility
-  RootKey = 0;
-  OpenKey() { return true; }
-  CloseKey() { /* */ }
-  KeyExists() { return false; }
-  ValueExistsReg() { return false; }
 }
 registerBuiltin('TIniFile', TIniFile);
 registerBuiltin('TMemIniFile', TIniFile);
 registerBuiltin('TRegIniFile', TIniFile);
-registerBuiltin('TRegistry', TIniFile);
+
+export const HKEY = { HKEY_CLASSES_ROOT: 0x80000000, HKEY_CURRENT_USER: 0x80000001, HKEY_LOCAL_MACHINE: 0x80000002, HKEY_USERS: 0x80000003 };
+/** Windows registry: the browser has none, so only what the program itself wrote is found (localStorage). */
+class TRegistry extends TIniFile {
+  RootKey: unknown = HKEY.HKEY_CURRENT_USER;
+  LazyWrite = true;
+  Access: unknown = 0;
+  CurrentPath = '';
+  override Create() { super.Create('registry'); }
+  private path(p: unknown) { const s = str(p).replace(/^\\+|\\+$/g, ''); return `${num(this.RootKey)}\\${s}`; }
+  KeyExists(p: unknown) { return super.SectionExists(this.path(p)); }
+  OpenKey(p: unknown, canCreate: unknown = false) {
+    if (!canCreate && !this.KeyExists(p)) return false;
+    this.CurrentPath = this.path(p);
+    return true;
+  }
+  OpenKeyReadOnly(p: unknown) { return this.OpenKey(p, false); }
+  CreateKey(p: unknown) { super.WriteString(this.path(p), '', ''); return true; }
+  CloseKey() { this.CurrentPath = ''; }
+  override ValueExists(name: unknown) { return super.ValueExists(this.CurrentPath, name); }
+  private need(name: unknown) {
+    if (!this.ValueExists(name)) throw new PasException('ERegistryException', `Failed to get data for '${str(name)}'`, ['exception']);
+  }
+  override ReadString(name: unknown) { return super.ReadString(this.CurrentPath, name, ''); }
+  override WriteString(name: unknown, v: unknown) { super.WriteString(this.CurrentPath, name, v); }
+  override ReadInteger(name: unknown) { this.need(name); return super.ReadInteger(this.CurrentPath, name, 0); }
+  override WriteInteger(name: unknown, v: unknown) { this.WriteString(name, String(num(v))); }
+  override ReadBool(name: unknown) { return this.ReadInteger(name) !== 0; }
+  override WriteBool(name: unknown, v: unknown) { this.WriteString(name, v ? '1' : '0'); }
+  DeleteValue(name: unknown) { const had = this.ValueExists(name); super.DeleteKey(this.CurrentPath, name); return had; }
+}
+registerBuiltin('TRegistry', TRegistry);
 
 export { routine };

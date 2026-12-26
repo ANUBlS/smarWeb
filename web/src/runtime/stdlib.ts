@@ -11,6 +11,7 @@ import {
 import { messageDlg, showMessage, messageBox, inputQuery, MR, MB } from './dialogs';
 import { logger } from './log';
 import { postMessage, sendMessage } from './messages';
+import { HKEY } from './vcl/classes';
 
 const G = new Map<string, unknown>();
 const def = (name: string, v: unknown) => G.set(name.toLowerCase(), v);
@@ -167,6 +168,16 @@ Object.entries({ CSIDL_DESKTOP: 0, CSIDL_PROGRAMS: 2, CSIDL_PERSONAL: 5, CSIDL_M
 fn('SHGetSpecialFolderPath', async (_h, r: Ref) => { if (r && typeof (r as any).set === 'function') await r.set('C:\\Users\\Public\\Desktop'); return true; });
 fn('SHGetFolderPath', () => 0);
 def('WM_CLOSE', 16);
+// Registry API: no key is ever found (OraLogon.GetOracleHomes looks for Oracle clients this way)
+Object.entries({ ...HKEY, KEY_READ: 0x20019, KEY_WRITE: 0x20006, KEY_ALL_ACCESS: 0xF003F, ERROR_SUCCESS: 0, ERROR_FILE_NOT_FOUND: 2 })
+  .forEach(([k, v]) => def(k, v));
+for (const n of ['RegOpenKeyEx', 'RegOpenKey', 'RegQueryInfoKey', 'RegEnumKeyEx', 'RegQueryValueEx', 'RegCloseKey']) fn(n, () => 2);
+// keyboard layouts cannot be switched from a page
+Object.entries({ KLF_ACTIVATE: 1, KLF_REORDER: 8, KLF_SUBSTITUTE_OK: 2 }).forEach(([k, v]) => def(k, v));
+for (const n of ['LoadKeyboardLayout', 'LoadKeyboardLayoutA', 'LoadKeyboardLayoutW', 'ActivateKeyboardLayout']) fn(n, () => 0);
+['mbLeft', 'mbRight', 'mbMiddle'].forEach((n) => def(n, n.toLowerCase()));
+Object.entries({ ANSI_CHARSET: 0, DEFAULT_CHARSET: 1, SYMBOL_CHARSET: 2, RUSSIAN_CHARSET: 204, TURKISH_CHARSET: 162, OEM_CHARSET: 255 })
+  .forEach(([k, v]) => def(k, v));
 // SynPdf TPdfPaperSize (TPdfDocumentGDI.DefaultPaperSize)
 ['psA4', 'psA5', 'psA3', 'psLetter', 'psLegal', 'psUserDefined'].forEach((n) => def(n, n));
 /** IOUtils TPath (paths only; files live in the browser's in-memory file store). */
@@ -208,6 +219,8 @@ fn('GetPropValue', () => null);
 fn('IsPublishedProp', () => false);
 def('Null', null);
 def('Unassigned', undefined);
+def('EmptyParam', undefined);
+Object.entries({ wdGoToBookmark: -1, wdDoNotSaveChanges: 0, wdSaveChanges: -1, wdAlignParagraphCenter: 1 }).forEach(([k, v]) => def(k, v));
 def('nil', null);
 def('MaxInt', 2147483647);
 def('MaxLongInt', 2147483647);
@@ -811,8 +824,27 @@ fn('Writeln', () => undefined);
 fn('Write', () => undefined);
 fn('Readln', () => undefined);
 fn('IOResult', () => 0);
-fn('FindFirst', () => 1);
-fn('FindNext', () => 1);
+Object.entries({ faReadOnly: 1, faHidden: 2, faSysFile: 4, faVolumeID: 8, faDirectory: 16, faArchive: 32, faAnyFile: 63 }).forEach(([k, v]) => def(k, v));
+/** File search. The page sees no disk; the program's own packages (`SmartBank\Bin\CM_*.bpl`) are the ones of the web build. */
+class TSearchRec extends TObject { Name = ''; Size = 0; Attr = 32; Time = 0; ExcludeAttr = 0; FindHandle = 0; found: string[] = []; }
+fn('FindFirst', async (path, _attr, r: Ref) => {
+  const rec = new TSearchRec();
+  const mask = str(path).split(/[\\/]/).pop()!;
+  if (/\.bpl$/i.test(mask)) {
+    const rx = new RegExp(`^${mask.replace(/[.+^${}()|[\]]/g, '\\$&').replace(/\*/g, '.*').replace(/\?/g, '.')}$`, 'i');
+    const known = ((await import('../generated/menu.json')).default as any).plugins ?? {};
+    rec.found = Object.keys(known).filter((n) => rx.test(n)).sort();
+  }
+  rec.Name = rec.found.shift() ?? '';
+  if (isRef(r)) await r.set(rec);
+  return rec.Name ? 0 : 2; // ERROR_FILE_NOT_FOUND
+});
+fn('FindNext', async (r) => {
+  const rec = await deref(r);
+  if (!(rec instanceof TSearchRec) || !rec.found.length) return 18; // ERROR_NO_MORE_FILES
+  rec.Name = rec.found.shift()!;
+  return 0;
+});
 fn('FindClose', () => undefined);
 fn('FileAge', () => 0);
 fn('GetFileVersion', () => 0);

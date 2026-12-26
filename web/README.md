@@ -215,6 +215,7 @@ With `npm run dev` running:
 ```bash
 python3 tools/smoke.py '' 'X*'      # logs in, opens every module (here: the extra ones), screenshots + warnings
 SHARD=0/3 python3 tools/crawl.py out.json   # presses every toolbar button, button, tab and grid row of every
+`tools/crawl_plugins.py` does the same for the package windows (`P_*`) that open from inside another module.
                                             # module; records exceptions and repaint churn (flicker)
 python3 tools/interact.py 0.0.0 '["row:0","tb:Yeni hesab","btn:İmtina","dlg:Bəli"]'   # drive a workflow
 ```

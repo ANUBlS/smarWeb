@@ -9,13 +9,14 @@ Outputs into app/src/generated/:
   report.json                     transpile/parse statistics + not-ported list
 """
 import glob
+import hashlib
 import json
 import os
 import re
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from dfm2json import parse_file as parse_dfm  # noqa: E402
+from dfm2json import parse_file as parse_dfm, shown_texts  # noqa: E402
 from source_fixes import fixed_path  # noqa: E402
 from modules import ACTIONS, REPORT_ACTIONS  # noqa: E402
 from extra_modules import EXTRA, EXTRA_ROOT, CATEGORY_ORDER, FIRST_ACTION, MENU_HIDDEN, INI_MENU_HIDDEN, PLUGIN_FAMILIES  # noqa: E402
@@ -217,6 +218,35 @@ def attach_glyphs(dfm_path, tree, outdir, base):
             fh.write(png)
         node['props'].update({'GlyphSprite': os.path.relpath(os.path.join(outdir, fname), OUT).replace(os.sep, '/'),
                               'GlyphWidth': w, 'GlyphHeight': h})
+
+
+def attach_pictures(dfm_path, tree, unread):
+    """Pictures placed on the forms (TImage Picture.Data) -> pictures/<hash>.<ext>, one file however many forms use
+    it; the node gets `PictureFile`."""
+    from imagelist import dfm_pictures, picture_file
+    text = open(dfm_path, 'rb').read().decode('cp1251', 'replace')
+    if 'Picture.Data' not in text:
+        return
+    pics = dfm_pictures(text)
+    stack = [tree]
+    while stack:
+        node = stack.pop()
+        stack.extend(node['children'])
+        data = pics.get(node.get('name'))
+        if data is None or node['class'] != 'TImage':
+            continue
+        try:
+            r = picture_file(data)
+        except Exception:  # noqa: BLE001 — an unreadable picture leaves the image empty
+            r = None
+        if not r:
+            unread.append(f"{dfm_path[len(REPO):]}: {node['name']}")
+            continue
+        name = f'pictures/{hashlib.sha1(r[0]).hexdigest()[:16]}.{r[1]}'
+        os.makedirs(OUT + 'pictures', exist_ok=True)
+        with open(OUT + name, 'wb') as fh:
+            fh.write(r[0])
+        node['props']['PictureFile'] = name
 
 
 def strip_binary(node):
@@ -504,8 +534,10 @@ def main():
         if os.path.exists(dfm):
             try:
                 tree = strip_binary(parse_dfm(fixed_path(dfm, REPO)))
+                shown_texts(tree)
                 attach_imagelists(dfm, tree, outdir, base)
                 attach_glyphs(dfm, tree, outdir, base)
+                attach_pictures(dfm, tree, report.setdefault('picturesNotRead', []))
                 with open(os.path.join(outdir, base + '.dfm.json'), 'w', encoding='utf-8') as fh:
                     json.dump(tree, fh, ensure_ascii=False, separators=(',', ':'))
                 form = tree['class']
@@ -575,16 +607,20 @@ def main():
                                    'failed': sum(m['fail'] for m in man)}
 
     # enum identifiers referenced by code (dsEdit, alClient, fsBold…) → enums.json
-    enum_re = re.compile(r'^(bl|al|ds|fs|ta|bs|bv|po|ws|ss|dg|lo|sr|rf|ak|tb|cs|fk|ps|pm|ic|tv|sc|dm|ck|ec|lb|vs|wr|xl|gd|bk|tc|tp|ff|ft|st|ga|dt|ht|sb|ld|ob|op|pb|ra|rs|so|sm|ma|ov|lm|ca|pc|ex|ba|bt|bc|rc|hs|em|dk|fp|da|rb|uc|ms|lv|nb|ug|cm|cb|ot|di|bi|af|mt|tl|ts|gk|fv|ro|lm|ts|ug|ws|xl)[A-Z][A-Za-z0-9]*$')
+    enum_re = re.compile(r'^(bl|al|avi|ds|fs|ta|bs|bv|po|ws|ss|dg|lo|sr|rf|ak|tb|cs|fk|ps|pm|ic|tv|sc|dm|ck|ec|lb|vs|wr|xl|gd|bk|tc|tp|ff|ft|st|ga|dt|ht|sb|ld|ob|op|pb|ra|rs|so|sm|ma|ov|lm|ca|pc|ex|ba|bt|bc|rc|hs|em|dk|fp|da|rb|uc|ms|lv|nb|ug|cm|cb|ot|di|bi|af|mt|tl|ts|gk|fv|ro|lm|ts|ug|ws|xl)[A-Z][A-Za-z0-9]*$')
     defined = set()
     enum_names = set()
+    # the DFMs name enumerators too (Align = alBottom); the code may write them in any case (albottom)
+    form_enums = set()
+    for f in glob.glob(OUT + '**/*.dfm.json', recursive=True):
+        form_enums.update(x.lower() for x in re.findall(r'\{"i":"(\w+)"\}', open(f, encoding='utf-8').read()) if enum_re.match(x))
     for f in glob.glob(OUT + '**/*.js', recursive=True):
         t = open(f, encoding='utf-8').read()
         for m in re.finditer(r'U\.(?:func|const|var_|defClass)\("([^"]+)"', t):
             defined.add(m.group(1).lower())
         for m in re.finditer(r'\$\.(?:v|call|ref_)\(C, "([^"]+)"|\$\.w(?:v|call|set)\(\[[^\]]*\], "([^"]+)"|"([A-Za-z][A-Za-z0-9]+)"', t):
             n = m.group(1) or m.group(2)
-            if n and enum_re.match(n):
+            if n and (enum_re.match(n) or n.lower() in form_enums):
                 enum_names.add(n)
     enum_names = sorted(n for n in enum_names if n.lower() not in defined)
     with open(OUT + 'enums.json', 'w', encoding='utf-8') as fh:
