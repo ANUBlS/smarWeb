@@ -7,6 +7,7 @@
  *   API_TARGET=http://127.0.0.1:8000 node server.mjs   # forward /api/* to the SmartWeb API (api/)
  *   DIST_DIR=dist-http node server.mjs                 # serve another build folder
  *   SB_LOG_DIR=/var/log/smartweb node server.mjs       # application log files (default ./logs)
+ *   SB_LOG_ADMINS=SABUHI,ADMIN node server.mjs         # users who may read the log and change its settings
  *
  * Serves the built app from ./dist with long-term caching for hashed assets,
  * falls back to index.html for client routes, and proxies /api when API_TARGET is set.
@@ -16,12 +17,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
-import { handleAppLog, LOG_DIR } from './applog.mjs';
+import { createAppLog, LOG_DIR } from './applog.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), process.env.DIST_DIR || 'dist');
 const HOST = process.env.HOST || '0.0.0.0';
 const PORT = Number(process.env.PORT || 8086);
 const API_TARGET = process.env.API_TARGET ? new URL(process.env.API_TARGET) : null;
+const handleAppLog = createAppLog({ apiTarget: API_TARGET });
 
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
@@ -45,19 +47,32 @@ function proxy(req, res, start) {
   const target = new URL(req.url, API_TARGET);
   const p = http.request(target, { method: req.method, headers: { ...req.headers, host: API_TARGET.host } }, (r) => {
     res.writeHead(r.statusCode || 502, r.headers);
+    r.on('error', () => res.destroy()); // the API died in the middle of an answer: do not leave the browser waiting
     r.pipe(res);
     log(req, r.statusCode, start);
   });
   p.on('error', (e) => {
+    if (res.headersSent) { res.destroy(); return log(req, 502, start); } // the API died in the middle of an answer
     res.writeHead(502, { 'Content-Type': 'application/json' });
     res.end(JSON.stringify({ errorCode: 502, message: `API gateway unavailable: ${e.message}` }));
     log(req, 502, start);
   });
+  res.on('close', () => { if (!res.writableFinished) p.destroy(); });
   req.pipe(p);
+}
+
+function bad(req, res, start) {
+  if (!res.headersSent) res.writeHead(400, { 'Content-Type': 'text/plain' });
+  res.end('Bad request');
+  log(req, 400, start);
 }
 
 const server = http.createServer((req, res) => {
   const start = Date.now();
+  try { handle(req, res, start); } catch (e) { console.error(e?.message || e); bad(req, res, start); }
+});
+
+function handle(req, res, start) {
   if (API_TARGET && req.url.startsWith('/api/')) return proxy(req, res, start);
   if (req.url.startsWith('/applog') && handleAppLog(req, res)) return log(req, 0, start);
   if (req.method !== 'GET' && req.method !== 'HEAD') {
@@ -65,7 +80,7 @@ const server = http.createServer((req, res) => {
   }
   const urlPath = decodeURIComponent(new URL(req.url, 'http://x').pathname);
   let file = path.normalize(path.join(ROOT, urlPath));
-  if (!file.startsWith(ROOT)) { res.writeHead(403); res.end(); return log(req, 403, start); }
+  if (file !== ROOT && !file.startsWith(ROOT + path.sep)) { res.writeHead(403); res.end(); return log(req, 403, start); }
   if (!fs.existsSync(file) || fs.statSync(file).isDirectory()) file = path.join(ROOT, 'index.html');
   const ext = path.extname(file).toLowerCase();
   const hashed = urlPath.startsWith('/assets/');
@@ -79,9 +94,10 @@ const server = http.createServer((req, res) => {
   res.writeHead(200, headers);
   if (req.method === 'HEAD') { res.end(); return log(req, 200, start); }
   const stream = fs.createReadStream(file);
+  stream.on('error', () => res.destroy());
   (gzip ? stream.pipe(zlib.createGzip()) : stream).pipe(res);
   log(req, 200, start);
-});
+}
 
 server.listen(PORT, HOST, () => {
   console.log(`SmartWeb listening on http://${HOST}:${PORT}${API_TARGET ? ` (API → ${API_TARGET.origin})` : ' (mock API)'}; logs: ${LOG_DIR}`);

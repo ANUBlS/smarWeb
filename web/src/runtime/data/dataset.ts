@@ -12,7 +12,8 @@ import type { TDataSource } from './datasource';
 import type { ColumnDef } from '../../api/types';
 import { compileFilter } from './filter';
 
-export interface Row { v: Record<string, unknown>; rowid?: string | null; isNew?: boolean }
+export interface Row { v: Record<string, unknown>; rowid?: string | null; isNew?: boolean;
+  /** Database values of fields changed in browse state (browseWrite). */ orig?: Record<string, unknown> }
 
 type State = 'dsinactive' | 'dsbrowse' | 'dsedit' | 'dsinsert' | 'dscalcfields' | 'dsfilter' | 'dssetkey';
 
@@ -516,7 +517,7 @@ export class TDataSet extends TComponent {
     await this.fire('AfterEdit', this);
     await this.notifyState();
   }
-  protected async lockRecord(_row: Row) { /* DOA LockingMode — server side */ }
+  protected async lockRecord(_row: Row) { /* the API locks and compares the record when it is saved (gateway.apply_record) */ }
 
   async Insert() { await this.doInsert(false); }
   async Append() { await this.doInsert(true); }
@@ -563,6 +564,7 @@ export class TDataSet extends TComponent {
       row = this.curRow()!;
       const res = await this.applyRecord('update', row, values, this.oldBuf ?? {});
       row.v = { ...values, ...(res?.values ?? {}) };
+      row.orig = undefined;
     }
     this.cancelBuffers();
     this._state = 'dsbrowse';

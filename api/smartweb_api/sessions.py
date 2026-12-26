@@ -2,7 +2,8 @@
 (one TOracleSession per user, AutoCommit off, explicit Commit/Rollback).
 
 Requests of one session are serialized (an Oracle connection is not used concurrently), and idle
-sessions are closed after SB_SESSION_TIMEOUT minutes.
+sessions are closed after SB_SESSION_TIMEOUT minutes (checked every minute, see main.lifespan, so that
+an abandoned session does not keep its row locks until somebody else sends a request).
 """
 from __future__ import annotations
 
@@ -89,20 +90,24 @@ class SessionStore:
     def open(self, username: str, password: str, database: str) -> Session:
         dsn = settings.dsn_for(database)
         conn = connector(username, password, dsn)
-        _apply_nls(conn)
+        try:
+            _apply_nls(conn)
+        except Exception:
+            conn.close()
+            raise
         s = Session(id=secrets.token_urlsafe(24), username=username.upper(),
                     database=(database or settings.default_database).upper(), conn=conn)
         with self._lock:
             self._items[s.id] = s
         return s
 
-    def get(self, sid: str | None) -> Session | None:
+    def get(self, sid: str | None, touch: bool = True) -> Session | None:
         self.sweep()
         if not sid:
             return None
         with self._lock:
             s = self._items.get(sid)
-        if s:
+        if s and touch:
             s.touch()
         return s
 
@@ -111,21 +116,44 @@ class SessionStore:
             s = self._items.pop(sid, None)
         if s:
             try:
-                with s.lock:
+                if not s.lock.acquire(timeout=1):
+                    s.conn.cancel()  # a statement is still running (the user left): stop it, then roll back
+                    s.lock.acquire()
+                try:
                     for c in s.cursors.values():
                         c['cur'].close()
                     s.cursors.clear()
                     s.conn.rollback()
-                    s.conn.close()
+                finally:
+                    s.lock.release()
             except Exception:  # noqa: BLE001 - connection may already be gone
                 pass
+            finally:
+                try:
+                    s.conn.close()
+                except Exception:  # noqa: BLE001
+                    pass
 
     def sweep(self) -> None:
         limit = settings.session_timeout_min * 60
         now = time.monotonic()
+        idle = []
         with self._lock:
-            idle = [k for k, s in self._items.items() if now - s.last_used > limit]
+            for k, s in self._items.items():
+                if now - s.last_used <= limit:
+                    continue
+                if s.lock.acquire(blocking=False):
+                    s.lock.release()
+                    idle.append(k)
+                else:
+                    s.touch()  # a long statement is running: the session is in use
         for k in idle:
+            self.close(k)
+
+    def close_all(self) -> None:
+        with self._lock:
+            ids = list(self._items)
+        for k in ids:
             self.close(k)
 
     def count(self) -> int:

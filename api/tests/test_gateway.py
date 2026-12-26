@@ -100,6 +100,8 @@ def test_apply_record_update_changes_only_modified_columns(client, conn, session
     conn.on(r'select \* from account where 1 = 0', columns=[('ID', 'NUMBER', 10, 0), ('ACC_NO', 'VARCHAR2'),
                                                            ('OPEN_DAT', 'DATE'), ('NAME', 'VARCHAR2')])
     conn.on(r'update account', rowcount=1)
+    conn.on(r'^select rowid, NAME from account where rowid = :rid for update nowait', columns=[('ROWID', 'ROWID'), ('NAME', 'VARCHAR2')],
+            rows=[('AAAx1', 'Köhnə ad')])
     conn.on(r'from account t where t.rowid', columns=[('ID', 'NUMBER', 10, 0), ('NAME', 'VARCHAR2'), ('ROWID', 'ROWID')],
             rows=[(7, 'Yeni ad', 'AAAx1')])
     r = client.post('/api/apply-record', headers=session, json={

@@ -26,11 +26,18 @@ let who = { user: '', db: '' };
 let buffer: { t: string; user: string; db: string; module: string; kind: AuditKind; msg: string }[] = [];
 let timer: ReturnType<typeof setTimeout> | null = null;
 let available = true;
+/** Session header for the web server (set by the shell; none with sample data). */
+let authHeaders: () => Record<string, string> = () => ({});
+export function setAuditAuth(f: () => Record<string, string>) { authHeaders = f; }
 /** Resolves the module of the window the user works in (set by the window manager). */
 let moduleResolver: () => string = () => '';
 
 export function setModuleResolver(f: () => string) { moduleResolver = f; }
-export function setAuditUser(user: string, db: string) { who = { user, db }; }
+export function setAuditUser(user: string, db: string) {
+  // entries that could not be sent before this logon stay only if they are this user's own
+  buffer = buffer.filter((e) => e.user === user || e.user === '');
+  who = { user, db };
+}
 export function logSettings() { return settings; }
 
 export async function loadLogSettings(): Promise<LogSettings> {
@@ -43,9 +50,9 @@ export async function loadLogSettings(): Promise<LogSettings> {
 }
 
 export async function saveLogSettings(s: LogSettings): Promise<LogSettings> {
-  const r = await fetch('/applog/settings', { method: 'PUT', headers: { 'Content-Type': 'application/json' },
+  const r = await fetch('/applog/settings', { method: 'PUT', headers: { 'Content-Type': 'application/json', ...authHeaders() },
     body: JSON.stringify({ ...s, updatedBy: who.user }) });
-  if (!r.ok) throw new Error(`Jurnal ayarları saxlanmadı (${r.status})`);
+  if (!r.ok) throw new Error((await r.json().catch(() => null))?.message ?? `Jurnal ayarları saxlanmadı (${r.status})`);
   settings = { ...DEFAULT_LOG_SETTINGS, ...(await r.json()) };
   return settings;
 }
@@ -79,21 +86,25 @@ export async function inModule<T>(name: string, fn: () => Promise<T>): Promise<T
   try { return await fn(); } finally { const i = creating.lastIndexOf(name); if (i >= 0) creating.splice(i, 1); }
 }
 
-export async function flush(beacon = false) {
+/** Log files for the viewer. */
+export function logFetch(path: string) { return fetch(path, { cache: 'no-store', headers: authHeaders() }); }
+
+export async function flush() {
   if (timer) { clearTimeout(timer); timer = null; }
   if (!buffer.length) return;
   const entries = buffer;
   buffer = [];
   const body = JSON.stringify({ entries });
   try {
-    if (beacon && navigator.sendBeacon) { navigator.sendBeacon('/applog', new Blob([body], { type: 'application/json' })); return; }
-    const r = await fetch('/applog', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body, keepalive: true });
+    // keepalive lets the last entries leave with a closing page, but only bodies below 64 KB
+    const r = await fetch('/applog', { method: 'POST', headers: { 'Content-Type': 'application/json', ...authHeaders() }, body, keepalive: body.length < 20_000 });
+    if (r.status === 401) buffer = [...entries, ...buffer].slice(-500); // not logged on (any more): with the next logon
     if (r.status === 404 || r.status === 405) available = false; // served without the log endpoint (vite preview …)
   } catch { /* the log is best-effort */ }
 }
 
 if (typeof window !== 'undefined') {
-  window.addEventListener('pagehide', () => void flush(true));
+  window.addEventListener('pagehide', () => void flush());
 }
 
 /** Short, single-line rendering of a value for the log. */

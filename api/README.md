@@ -95,6 +95,19 @@ Some Delphi SQL names a partition: `FROM ACCOUNT PARTITION ( ACTIVACC )`. Where 
 Oracle answers ORA-14109; the API then replaces the partition by its definition (`ACTIVACC` = `CLOSE_DAT` empty or
 ≥ 01.01.2100, `CLOSEACC`, OPERKURS `TODAY` …, see `gateway.PARTITIONS`) and does so for the rest of the session.
 
+### Two users editing the same record
+
+The desktop's `LockingMode = lmCheckImmediate` locked and compared a record when editing began. Here it happens
+when the record is **saved** (a page left open must not keep a row lock): the API locks the row (`for update
+nowait`), compares the changed columns with what the user saw and refuses the save when another user changed,
+deleted or locked the record. Not compared: computed select columns, LOBs, datasets with `lmNone`. Views that
+cannot be locked are compared only.
+
+### Sessions
+
+Exit, closing or reloading the page rolls back and closes the Oracle session. Sessions that disappear without
+this are closed after `SB_SESSION_TIMEOUT` idle minutes, checked every minute; a running statement counts as use.
+
 ### Slow statements
 
 Statements slower than `SB_SLOW_MS` (default 2000 ms) go to `logs/slow-sql.log` with user, component, time and rows.
@@ -105,7 +118,9 @@ With Docker: `docker compose exec api tail -n 50 /app/logs/slow-sql.log`.
 `SB_ALLOWLIST=audit` (default) accepts every statement and writes those not found in the registry to
 `logs/unknown-sql.log` (statements the Delphi code builds at run time — filters, sort orders). After a
 test period, copy the reviewed statements into `smartweb_api/registry/approved.sql` (separated by a line
-with `/`) and switch to `enforce`: then only registered statements run.
+with `/`) and switch to `enforce`: then only registered statements run, optionally followed by
+filters and sorting (no further tables, sub-selects or `UNION`). Package calls and record posts are checked too;
+additional routines are approved with a line `call PACKAGE.ROUTINE` in `approved.sql`.
 
 ## Run
 

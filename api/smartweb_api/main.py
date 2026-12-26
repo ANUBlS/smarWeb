@@ -7,6 +7,8 @@ Swagger UI: /api/docs   ReDoc: /api/redoc   OpenAPI: /api/openapi.json
 from __future__ import annotations
 
 import logging
+import threading
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -17,6 +19,7 @@ from .config import settings
 from .gateway import GatewayError
 from .routes import gateway as gateway_routes
 from .routes import modules as module_routes
+from .sessions import store
 
 log = logging.getLogger('smartweb')
 
@@ -36,12 +39,36 @@ uses. `GET /api/modules` lists all modules and their status.
 """
 
 
+SWEEP_SECONDS = 60
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    """Close idle sessions every minute, and all of them (rolling back) when the service stops."""
+    stop = threading.Event()
+
+    def sweeper():
+        while not stop.wait(SWEEP_SECONDS):
+            try:
+                store.sweep()
+            except Exception:  # noqa: BLE001 - keep sweeping
+                log.exception('session sweep failed')
+
+    t = threading.Thread(target=sweeper, name='session-sweeper', daemon=True)
+    t.start()
+    try:
+        yield
+    finally:
+        stop.set()
+        store.close_all()
+
+
 def create_app() -> FastAPI:
     routers = module_routes.module_routers()
     tags = [{'name': 'Gateway', 'description': 'The calls every module makes (web/src/api/http.ts)'},
             {'name': 'Modules', 'description': 'Module registry and API status'},
             {'name': 'Service'}] + [t for _, t in routers]
-    app = FastAPI(title='SmartWeb API', version=__version__, description=DESCRIPTION, openapi_tags=tags,
+    app = FastAPI(title='SmartWeb API', version=__version__, lifespan=lifespan, description=DESCRIPTION, openapi_tags=tags,
                   docs_url='/api/docs', redoc_url='/api/redoc', openapi_url='/api/openapi.json',
                   swagger_ui_parameters={'persistAuthorization': True, 'docExpansion': 'none'})
     if settings.cors_origins:

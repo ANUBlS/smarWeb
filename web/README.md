@@ -130,6 +130,11 @@ The web server writes one file per day, `logs/smartweb-YYYY-MM-DD.log` next to `
 Settings are stored on the server (`logs/settings.json`) and apply to all users; the page
 *Balans / İdarəetmə / Jurnal ayarları* changes them and shows the files.
 
+**Access** — with the real API every `/applog` request except reading the settings needs a logged-on
+session; the server asks the API who it is and writes the entries under that name. `SB_LOG_ADMINS=USER1,USER2`
+limits reading the files and changing the settings to those users (**empty = every logged-on user**).
+Behind a reverse proxy set `SB_TRUST_PROXY=1` so that the client address is taken from `X-Forwarded-For`.
+
 ## How it is built
 
 ```
@@ -202,6 +207,8 @@ with the same grants the desktop users had. `report.json` lists every module's
 units and any routine that could not be converted.
 
 ## Tests
+
+`npm test` checks the web server (malformed requests, API failures, access to the application log).
 
 With `npm run dev` running:
 

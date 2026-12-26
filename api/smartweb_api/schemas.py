@@ -27,6 +27,11 @@ class LogonResult(BaseModel):
     serverDate: str = Field(examples=['2026-10-29T12:00:00'])
 
 
+class SessionResult(BaseModel):
+    username: str
+    database: str
+
+
 class ColumnDef(BaseModel):
     name: str
     type: OraType
@@ -109,6 +114,9 @@ class ApplyRecordRequest(BaseModel):
     values: dict[str, Any] = {}
     oldValues: dict[str, Any] = {}
     fields: list[str] = []
+    original: dict[str, Any] = Field({}, description='Database values of fields the client changed in browse state '
+                                     '(they replace oldValues in the changed-by-another-user check)')
+    locking: Literal['check', 'none'] = Field('check', description="DOA LockingMode; 'none' = lmNone: no lock and no check")
 
 
 class ApplyRecordResult(BaseModel):

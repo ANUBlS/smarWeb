@@ -1,5 +1,5 @@
 /* SmartBank web shell: logon → company → main frame (menu tree, MDI workspace, task bar, output log). */
-import { audit, auditClick, setAuditUser, loadLogSettings, flush } from '../runtime/audit';
+import { audit, auditClick, setAuditUser, setAuditAuth, loadLogSettings, flush } from '../runtime/audit';
 import { LogSettingsPanel } from './LogSettings';
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import {
@@ -476,11 +476,15 @@ export default function App() {
       setNotice('Sessiya bitib: server yenidən başladılıb və ya uzun müddət fəaliyyət olmayıb. Yenidən daxil olun.');
       setCompany(null);
     };
+    // closing or reloading the page ends the Oracle session (rollback), as closing SmartBank did
+    const leaving = (e: PageTransitionEvent) => { if (!e.persisted) void api.logoff(true); };
+    setAuditAuth(() => api.authHeaders?.() ?? {});
     window.addEventListener('sb-session-expired', expired);
-    return () => window.removeEventListener('sb-session-expired', expired);
+    window.addEventListener('pagehide', leaving);
+    return () => { window.removeEventListener('sb-session-expired', expired); window.removeEventListener('pagehide', leaving); };
   }, []);
   const content = useMemo(() => company === null
     ? <><Logon key={notice} notice={notice} onDone={(c) => { setNotice(''); setCompany(c); }} /><DialogLayer /></>
-    : <MainFrame company={company} onLogoff={() => { audit('logon', 'Sistemdən çıxdı', ''); void flush(); oraSession.connected = false; setCompany(null); }} />, [company, notice]);
+    : <MainFrame company={company} onLogoff={() => { audit('logon', 'Sistemdən çıxdı', ''); void flush().then(() => api.logoff()); oraSession.connected = false; setCompany(null); }} />, [company, notice]);
   return content;
 }

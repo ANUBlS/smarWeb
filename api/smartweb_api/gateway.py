@@ -630,6 +630,99 @@ def _reselect(cur, table: str, rowid: str) -> dict:
     return {c: convert.to_json(v) for c, v in zip(cols, row)}
 
 
+# --- locking (DOA LockingMode lmCheckImmediate: "record has been changed by another user")
+#
+# The desktop locked and compared the record when editing began. Here that happens when it is saved: a web
+# page may be left open for hours, and its row lock would block everybody else. A concurrent change is
+# still never overwritten.
+
+_LOCK_NOT_POSSIBLE = {2014, 1445, 1446, 1732, 1733, 1779}  # views that cannot be locked / have no ROWID for update
+
+
+def _derived_columns(sql: str) -> set[str] | None:
+    """Select-list names computed by an expression (`nvl(a.name, '-') name`): what the client saw is not the column's
+    value, so it cannot be compared. None when the select list cannot be read (nothing is compared then)."""
+    text = _strip_literals(sql)
+    m = re.match(r'\s*select\s+(?:/\*.*?\*/\s*)?(?:distinct\s+|all\s+)?', text, re.I | re.S)
+    if not m:
+        return None
+    items, depth, start, end = [], 0, m.end(), None
+    for t in re.finditer(r'[(),]|\bfrom\b', text[m.end():], re.I):
+        at = m.end() + t.start()
+        ch = t.group(0).lower()
+        if ch == '(':
+            depth += 1
+        elif ch == ')':
+            depth -= 1
+        elif depth == 0:
+            items.append(text[start:at])
+            start = at + 1
+            if ch == 'from':
+                end = at
+                break
+    if end is None:
+        return None
+    out = set()
+    for it in items:
+        it = it.strip().replace('"', '')
+        if re.fullmatch(r'(?:[\w$#]+\s*\.\s*){0,2}(?:[\w$#]+|\*)', it):
+            continue
+        mm = re.search(r'([\w$#]+)$', it)
+        if mm:
+            plain = re.fullmatch(r'(?:[\w$#]+\s*\.\s*){0,2}([\w$#]+)\s+(?:as\s+)?([\w$#]+)', it, re.I)
+            if not (plain and plain.group(1).upper() == plain.group(2).upper()):
+                out.add(mm.group(1).upper())
+    return out
+
+
+def _same(db: Any, seen: Any, ctype: str) -> bool:
+    """Does the database still hold the value the user saw? Values that cannot be compared count as the same."""
+    db = None if db == '' else db
+    seen = None if seen == '' else seen
+    if db is None or seen is None:
+        return db is None and seen is None
+    try:
+        if ctype == 'date':
+            return convert.parse_date(db).replace(microsecond=0) == convert.parse_date(seen).replace(microsecond=0)
+        if ctype in ('integer', 'float'):
+            a, b = float(str(db).replace(',', '.')), float(str(seen).replace(',', '.'))
+            return abs(a - b) <= 1e-9 * max(1.0, abs(a), abs(b))
+    except (ValueError, TypeError, AttributeError):
+        return True
+    return str(db).replace('\r\n', '\n').rstrip() == str(seen).replace('\r\n', '\n').rstrip()
+
+
+RECORD_DELETED = 'Qeyd başqa istifadəçi tərəfindən silinib. Siyahını yeniləyin.'
+RECORD_CHANGED = 'Qeyd başqa istifadəçi tərəfindən dəyişdirilib ({}). Siyahını yeniləyin və dəyişikliyi yenidən edin.'
+
+
+def _check_unchanged(cur, table: str, rowid: str, changed: list[str], cols: dict, seen: dict, sql: str) -> None:
+    derived = _derived_columns(sql)
+    comparable = [] if derived is None else [f for f in changed if cols[f] not in ('blob', 'clob') and f in seen and f not in derived]
+    now = _lock_record(cur, table, rowid, comparable)
+    if now is None:
+        raise GatewayError(20000, RECORD_DELETED)
+    diff = [f for f in comparable if not _same(now[f], seen[f], cols[f])]
+    if diff:
+        raise GatewayError(20000, RECORD_CHANGED.format(', '.join(diff)))
+
+
+def _lock_record(cur, table: str, rowid: str, cols: list[str]) -> dict | None:
+    """Locks the record and returns the current values of `cols`; None when it no longer exists."""
+    sql = f'select {", ".join(["rowid"] + cols)} from {table} where rowid = :rid'
+    try:
+        cur.execute(sql + ' for update nowait', rid=rowid)
+    except oracledb.DatabaseError as e:
+        code = oracle_error(e).code
+        if code in (54, 30006):
+            raise GatewayError(54, 'ORA-00054: Qeyd başqa istifadəçi tərəfindən dəyişdirilir (kilidlənib). Bir azdan yenidən cəhd edin.') from e
+        if code not in _LOCK_NOT_POSSIBLE:
+            raise
+        cur.execute(sql, rid=rowid)
+    row = cur.fetchone()
+    return None if row is None else {c: convert.to_json(v) for c, v in zip(cols, row[1:])}
+
+
 def apply_record(s: Session, req: dict) -> dict:
     with s.lock:
         try:
@@ -638,6 +731,7 @@ def apply_record(s: Session, req: dict) -> dict:
             values = {k.upper(): v for k, v in (req.get('values') or {}).items()}
             old = {k.upper(): v for k, v in (req.get('oldValues') or {}).items()}
             fields = [f.upper() for f in req.get('fields') or values.keys()]
+            original = {k.upper(): v for k, v in (req.get('original') or {}).items()}
             own = [f for f in fields if f in cols and f not in ('ROWID',)]
             action = req.get('action')
             rowid = req.get('rowid')
@@ -657,14 +751,18 @@ def apply_record(s: Session, req: dict) -> dict:
             if action == 'update':
                 changed = [f for f in own if values.get(f) != old.get(f)]
                 if changed:
+                    if req.get('locking') != 'none':
+                        _check_unchanged(cur, table, rowid, changed, cols, {**old, **original}, req.get('sql', ''))
                     binds = {f'v{i}': convert.to_db(values.get(f), cols[f]) for i, f in enumerate(changed)}
                     binds['rid'] = rowid
                     cur.execute(f'update {table} set {", ".join(f"{f} = :v{i}" for i, f in enumerate(changed))} '
                                 f'where rowid = :rid', binds)
                     if cur.rowcount == 0:
-                        raise GatewayError(20000, 'Record has been deleted by another user')
+                        raise GatewayError(20000, RECORD_DELETED)
                 return {'rowid': rowid, 'values': _reselect(cur, table, rowid)}
             if action == 'delete':
+                if req.get('locking') != 'none' and _lock_record(cur, table, rowid, []) is None:
+                    raise GatewayError(20000, RECORD_DELETED)
                 cur.execute(f'delete from {table} where rowid = :rid', rid=rowid)
                 return {'rowid': rowid}
             if action == 'lock':

@@ -95,6 +95,10 @@ export interface ApplyRecordRequest {
   oldValues: Record<string, unknown>;
   /** Fields belonging to the updating table (non-calculated, non-lookup). */
   fields: string[];
+  /** Database values of fields that code changed in browse state (shown, never posted). */
+  original?: Record<string, unknown>;
+  /** DOA LockingMode: 'none' = lmNone, otherwise the server refuses to overwrite another user's change. */
+  locking?: 'check' | 'none';
 }
 export interface ApplyRecordResult { rowid?: string | null; values?: Record<string, unknown> }
 
@@ -103,7 +107,10 @@ export interface OracleApi {
   /** Database aliases offered on the logon screen (real API only). */
   databases?(): Promise<string[]>;
   logon(r: LogonRequest): Promise<LogonResult>;
-  logoff(): Promise<void>;
+  /** Rolls back and closes the Oracle connection; `leaving`: the page is being closed. */
+  logoff(leaving?: boolean): Promise<void>;
+  /** Header of the logged-on session, for the web server's own endpoints (/applog). */
+  authHeaders?(): Record<string, string>;
   query(r: QueryRequest): Promise<QueryResult>;
   /** Next rows of a query opened with `fetch` (count 0 = all remaining). */
   fetchRows?(cursorId: string, count: number): Promise<{ rows: unknown[][]; more: boolean }>;

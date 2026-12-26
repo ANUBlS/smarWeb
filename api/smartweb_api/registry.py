@@ -81,8 +81,65 @@ def is_known(sql: str) -> bool:
     if n in known:
         return True
     # DOA appends nothing, but the client substitutes &/otSubst variables and the Delphi code often
-    # appends WHERE/ORDER BY parts to a registered base statement
-    return any(n.startswith(k) for k in known if len(k) > 30 and k.startswith('SELECT'))
+    # appends WHERE/ORDER BY parts to a registered base statement: such a tail may filter and sort the
+    # registered rows, not bring in other tables or statements
+    return any(n.startswith(k) and _safe_tail(k, n[len(k):]) for k in known if len(k) > 30 and k.startswith('SELECT'))
+
+
+_TAIL_START = re.compile(r'^\s*(WHERE|AND|OR|ORDER\s+BY|GROUP\s+BY|HAVING)\b')
+_TAIL_BAD = re.compile(r';|--|/\*|"|\b(SELECT|UNION|MINUS|INTERSECT|EXCEPT|FROM|JOIN|INTO|WITH|TABLE|XMLTABLE|EXEC|EXECUTE|BEGIN|DECLARE|'
+                       r'INSERT|UPDATE|DELETE|MERGE|CALL)\b')
+
+
+def _safe_tail(base: str, tail: str) -> bool:
+    bare = re.sub(r"'(?:[^']|'')*'", "''", tail)
+    if _TAIL_BAD.search(bare) or "'" in bare.replace("''", ''):
+        return False
+    depth = 0
+    for ch in bare:
+        depth += (ch == '(') - (ch == ')')
+        if depth < 0:
+            return False
+    # a base that ends inside a condition or sort list ("… WHERE", "… AND", "… ORDER BY") is simply continued
+    return depth == 0 and bool(_TAIL_START.match(bare) or re.search(r'\b(WHERE|AND|OR|BY)$', base) and tail.startswith(' '))
+
+
+@lru_cache(maxsize=1)
+def _known_routines() -> frozenset:
+    out: set[str] = set()
+    for i in index():
+        for p in (module(i['name']) or {}).get('packages', []):
+            for rt in p['routines']:
+                if p['package'] or not p['source'].startswith('*.'):
+                    out.add(f"{p['package']}.{rt['name']}".lstrip('.').upper())
+    approved = REG_DIR / 'approved.sql'
+    if approved.exists():
+        out.update(m.upper() for m in re.findall(r'^\s*call\s+([\w$#.]+)\s*$', approved.read_text(encoding='utf-8'), re.I | re.M))
+    return frozenset(out)
+
+
+def check_routine(package: str, name: str, source: str, user: str) -> None:
+    """The same for package calls; approved.sql lists additional routines as `call PACKAGE.ROUTINE`."""
+    full = f'{package}.{name}'.lstrip('.').upper()
+    if settings.allowlist == 'off' or full in _known_routines():
+        return
+    if settings.allowlist == 'audit':
+        _write_audit(f'call {full}', source, user)
+        return
+    raise PermissionError(f'{full} (called from {source}) is not registered for this application')
+
+
+def names_table(sql: str, table: str) -> bool:
+    """Is `table` one of the names the statement mentions (outside literals)?"""
+    bare = re.sub(r"'(?:[^']|'')*'", "''", sql).replace('"', '').upper()
+    return bool(re.search(r'(?<![\w$#])' + re.escape(table.replace('"', '').split('.')[-1].upper()) + r'(?![\w$#])', bare))
+
+
+def _write_audit(text: str, source: str, user: str) -> None:
+    settings.audit_file.parent.mkdir(parents=True, exist_ok=True)
+    src = ' '.join((source or '').split())
+    with _audit_lock, settings.audit_file.open('a', encoding='utf-8') as fh:
+        fh.write(f'-- {dt.datetime.now().isoformat(timespec="seconds")} {user} {src}\n{text.strip()}\n/\n')
 
 
 def check(sql: str, source: str, user: str) -> None:
@@ -90,8 +147,6 @@ def check(sql: str, source: str, user: str) -> None:
     if settings.allowlist == 'off' or is_known(sql):
         return
     if settings.allowlist == 'audit':
-        settings.audit_file.parent.mkdir(parents=True, exist_ok=True)
-        with _audit_lock, settings.audit_file.open('a', encoding='utf-8') as fh:
-            fh.write(f'-- {dt.datetime.now().isoformat(timespec="seconds")} {user} {source}\n{sql.strip()}\n/\n')
+        _write_audit(sql, source, user)
         return
     raise PermissionError(f'Statement from {source} is not registered for this application')
