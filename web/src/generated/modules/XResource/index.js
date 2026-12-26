@@ -90,11 +90,8 @@ export default {
   "SBSystem",
   "SBTransaction",
   "SBUtils",
-  "Unit5",
-  "Unit6",
   "UnitChangePasswordForm",
   "UnitSBOraLogOn",
-  "datamod1",
   "sboapiDataModuleImpl"
  ],
  "plugins": {}

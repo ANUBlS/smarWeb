@@ -17,6 +17,11 @@ export class Indexed extends TObject {
 
 /* ------------------------------------------------------------------ TStrings */
 
+/** Bytes → text: UTF-8 (with or without a mark), else the Windows Cyrillic page the bank's old files use. */
+export function decodeText(b: Uint8Array): string {
+  if (b[0] === 0xff && b[1] === 0xfe) return new TextDecoder('utf-16le').decode(b);
+  try { return new TextDecoder('utf-8', { fatal: true }).decode(b); } catch { return new TextDecoder('windows-1251').decode(b); }
+}
 export class TStrings extends TObject {
   static aliases = ['TStringList'];
   protected items: { s: string; o: unknown }[] = [];
@@ -168,8 +173,8 @@ export class TStrings extends TObject {
   EndUpdate() { if (--this.updating <= 0) { this.updating = 0; this.changed(); } }
   LoadFromFile() { /* no file system in the browser */ }
   SaveToFile(name: unknown) { downloadText(str(name), this.Text); }
-  LoadFromStream() { /* noop */ }
-  SaveToStream() { /* noop */ }
+  LoadFromStream(from: unknown) { if (from instanceof TStream) this.Text = decodeText(from.rest()); }
+  SaveToStream(to: unknown) { if (to instanceof TStream) to.put(new TextEncoder().encode(this.Text)); }
   Equals(o: unknown) { return o instanceof TStrings && o.Text === this.Text; }
   GetText() { return this.Text; }
   SetText(v: unknown) { this.Text = str(v); }
@@ -443,22 +448,62 @@ export class TPicture extends TObject {
 registerBuiltin('TPicture', TPicture);
 
 export class TStream extends TObject {
-  Position = 0; Size = 0;
-  Create() { /* */ }
+  Position = 0;
+  protected data: Uint8Array = new Uint8Array(0);
+  get Size() { return this.data.length; }
+  set Size(v: unknown) { const n = new Uint8Array(Math.max(0, num(v))); n.set(this.data.subarray(0, n.length)); this.data = n; }
+  Create(..._a: unknown[]) { /* */ }
+  /** The contents, for the runtime (HTTP bodies, XML documents, string lists). */
+  bytes() { return this.data; }
+  /** Written at Position, which moves to the end of it, as TStream.Write does. */
+  put(b: Uint8Array) {
+    const end = this.Position + b.length;
+    if (end > this.data.length) this.Size = end;
+    this.data.set(b, this.Position);
+    this.Position = end;
+  }
+  /** From Position to the end. */
+  rest() { const b = this.data.subarray(this.Position); this.Position = this.data.length; return b; }
   Write() { return 0; }
   Read() { return 0; }
-  Seek() { return 0; }
-  SaveToFile() { /* */ }
-  LoadFromFile() { /* */ }
-  Clear() { /* */ }
-  CopyFrom() { return 0; }
+  Seek(offset: unknown = 0, origin: unknown = 0) {
+    const o = typeof origin === 'string' ? { sofrombeginning: 0, sobeginning: 0, sofromcurrent: 1, socurrent: 1, sofromend: 2, soend: 2 }[origin.toLowerCase()] ?? 0 : num(origin);
+    this.Position = Math.max(0, num(offset) + (o === 1 ? this.Position : o === 2 ? this.data.length : 0));
+    return this.Position;
+  }
+  async SaveToFile(name: unknown) {
+    const { writeFile } = await import('../files');
+    writeFile(name, new Blob([this.data as BlobPart]));
+  }
+  async LoadFromFile(name: unknown) {
+    const { readFile } = await import('../files');
+    const b = readFile(name);
+    if (b) { this.data = new Uint8Array(await b.arrayBuffer()); this.Position = 0; }
+  }
+  SaveToStream(to: unknown) { if (to instanceof TStream) to.put(this.data); }
+  LoadFromStream(from: unknown) { if (from instanceof TStream) { this.data = from.bytes().slice(); this.Position = 0; } }
+  Clear() { this.data = new Uint8Array(0); this.Position = 0; }
+  CopyFrom(from: unknown, count: unknown = 0) {
+    if (!(from instanceof TStream)) return 0;
+    if (!num(count)) from.Position = 0; // Count = 0: the whole source
+    const at = from.Position, all = from.rest(), b = num(count) ? all.subarray(0, num(count)) : all;
+    from.Position = at + b.length;
+    this.put(b.slice());
+    return b.length;
+  }
   WriteBuffer() { /* */ }
   ReadBuffer() { /* */ }
 }
 registerBuiltin('TStream', TStream);
 registerBuiltin('TMemoryStream', class TMemoryStream extends TStream {});
 registerBuiltin('TFileStream', class TFileStream extends TStream {});
-registerBuiltin('TStringStream', class TStringStream extends TStream { DataString = ''; Create(s?: unknown) { this.DataString = str(s ?? ''); } });
+/** Text is kept as UTF-8, whatever encoding the code asks for: every service the forms call expects UTF-8. */
+export class TStringStream extends TStream {
+  override Create(s?: unknown) { this.data = new TextEncoder().encode(str(s ?? '')); }
+  get DataString() { return new TextDecoder().decode(this.data); }
+  WriteString(s: unknown) { this.put(new TextEncoder().encode(str(s))); }
+}
+registerBuiltin('TStringStream', TStringStream);
 registerBuiltin('TBlobStream', class TBlobStream extends TStream {});
 
 /** TIniFile / TRegIniFile / TRegistry backed by localStorage; a file installed next to SmartBank.exe

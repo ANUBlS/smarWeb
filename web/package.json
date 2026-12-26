@@ -10,6 +10,7 @@
     "preview": "vite preview",
     "typecheck": "tsc -b",
     "regen": "python3 tools/build.py",
+    "test": "node --test tests/server.test.mjs",
     "start": "node server.mjs"
   },
   "dependencies": {

@@ -6,7 +6,6 @@
  "plugin": false,
  "plugins": {},
  "lib": [
-  "AccountDataModuleImpl",
   "OraVariables",
   "SBAccount",
   "SBAlert",

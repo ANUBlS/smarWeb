@@ -13,6 +13,7 @@
  *   POST /api/execute        ExecuteRequest      -> ExecuteResult
  *   POST /api/package        PackageCallRequest  -> PackageCallResult
  *   POST /api/apply-record   ApplyRecordRequest  -> ApplyRecordResult
+ *   POST /api/http           HttpRequest         -> HttpResult (TIdHTTP; hosts of SB_HTTP_HOSTS)
  *   POST /api/commit | /api/rollback | /api/savepoint
  *
  * All requests carry the session id returned by logon (header X-SB-Session).
@@ -95,15 +96,34 @@ export interface ApplyRecordRequest {
   oldValues: Record<string, unknown>;
   /** Fields belonging to the updating table (non-calculated, non-lookup). */
   fields: string[];
+  /** Database values of fields that code changed in browse state (shown, never posted). */
+  original?: Record<string, unknown>;
+  /** DOA LockingMode: 'none' = lmNone, otherwise the server refuses to overwrite another user's change. */
+  locking?: 'check' | 'none';
 }
 export interface ApplyRecordResult { rowid?: string | null; values?: Record<string, unknown> }
+
+export interface HttpRequest {
+  source: string;
+  method: 'GET' | 'POST' | 'PUT' | 'DELETE' | 'HEAD';
+  url: string;
+  headers: [string, string][];
+  /** base64 */
+  body: string;
+  redirects: boolean;
+  timeoutMs: number;
+}
+export interface HttpResult { status: number; reason: string; headers: [string, string][]; body: string }
 
 export interface OracleApi {
   readonly name: string;
   /** Database aliases offered on the logon screen (real API only). */
   databases?(): Promise<string[]>;
   logon(r: LogonRequest): Promise<LogonResult>;
-  logoff(): Promise<void>;
+  /** Rolls back and closes the Oracle connection; `leaving`: the page is being closed. */
+  logoff(leaving?: boolean): Promise<void>;
+  /** Header of the logged-on session, for the web server's own endpoints (/applog). */
+  authHeaders?(): Record<string, string>;
   query(r: QueryRequest): Promise<QueryResult>;
   /** Next rows of a query opened with `fetch` (count 0 = all remaining). */
   fetchRows?(cursorId: string, count: number): Promise<{ rows: unknown[][]; more: boolean }>;
@@ -112,6 +132,8 @@ export interface OracleApi {
   execute(r: ExecuteRequest): Promise<ExecuteResult>;
   callPackage(r: PackageCallRequest): Promise<PackageCallResult>;
   applyRecord(r: ApplyRecordRequest): Promise<ApplyRecordResult>;
+  /** HTTP request to another server, made by the API (real API only). */
+  http?(r: HttpRequest): Promise<HttpResult>;
   commit(): Promise<void>;
   rollback(): Promise<void>;
   savepoint(name: string): Promise<void>;

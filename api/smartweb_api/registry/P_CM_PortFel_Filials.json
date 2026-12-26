@@ -58,7 +58,7 @@
    "name": "Results",
    "source": "TPFDataMod.Results",
    "kind": "TOracleDataSet",
-   "sql": "SELECT personsname, filialname, facticalrest, rest, restdue, tramt,\n       payamt, paydue, expamt, lastfacticalrest, lastrest, lastduerest,\n       percentexp, tranchplamt, payplamt\n  FROM cm_port_filials  ORDER BY filialname\n /* where personsname='Физики şəxs'\n  \n  union all\n  \n  SELECT personsname, filialname, facticalrest, rest, restdue, tramt,\n       payamt, paydue, expamt, lastfacticalrest, lastrest, lastduerest,\n       percentexp, tranchplamt, payplamt\n  FROM cm_port_filials  \n  where personsname='Hüquqi şəxs'*/",
+   "sql": "SELECT personsname, filialname, facticalrest, rest, restdue, tramt,\n       payamt, paydue, expamt, lastfacticalrest, lastrest, lastduerest,\n       percentexp, tranchplamt, payplamt\n  FROM cm_port_filials  ORDER BY filialname\n /* where personsname='Fiziki şəxs'\n  \n  union all\n  \n  SELECT personsname, filialname, facticalrest, rest, restdue, tramt,\n       payamt, paydue, expamt, lastfacticalrest, lastrest, lastduerest,\n       percentexp, tranchplamt, payplamt\n  FROM cm_port_filials  \n  where personsname='Hüquqi şəxs'*/",
    "variables": [],
    "unit": "PortfelFilialsDatModImpl"
   }

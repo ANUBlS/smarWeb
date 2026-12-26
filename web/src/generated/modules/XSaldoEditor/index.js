@@ -15,18 +15,6 @@ export default {
     "TSaldoEditorForm"
    ],
    "source": "Packages/SaldoEditor/SaldoEditorFormImpl.pas"
-  },
-  {
-   "unit": "TSaldoEditorImpl",
-   "file": "TSaldoEditorImpl",
-   "form": "TSaldoEditor_",
-   "ok": 46,
-   "fail": 0,
-   "activeForm": "TSaldoEditor_",
-   "classes": [
-    "TSaldoEditor_"
-   ],
-   "source": "Packages/SaldoEditor/TSaldoEditorImpl.pas"
   }
  ],
  "lib": [

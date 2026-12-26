@@ -15,18 +15,6 @@ export default {
     "TFrmContractCorrection"
    ],
    "source": "Packages/SBCM_ContractCorrection/UntContractCorrectionImpl.pas"
-  },
-  {
-   "unit": "UntCorrectionDataModule",
-   "file": "UntCorrectionDataModule",
-   "form": "TCorrectionDataMod",
-   "ok": 0,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TCorrectionDataMod"
-   ],
-   "source": "Packages/SBCM_ContractCorrection/UntCorrectionDataModule.pas"
   }
  ],
  "lib": [

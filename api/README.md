@@ -15,6 +15,7 @@ packages — the API contains no banking logic.
 | `POST /api/execute` | `TOracleQuery.Execute`, PL/SQL blocks | DML / blocks; variables are IN OUT |
 | `POST /api/package` | `TOraclePackage.CallProcedure / Call…Function` | positional or named parameters; argument types read from `ALL_ARGUMENTS` (Delphi `TDateTime` → `DATE`, PL/SQL `BOOLEAN`); an empty `package` calls a schema-level procedure/function (TOraclePackage without PackageName) |
 | `POST /api/apply-record` | dataset `Post` / `Delete` | insert/update/delete/lock on the updating table by `ROWID`, only changed columns |
+| `POST /api/http` | `TIdHTTP` Get / Post / Put | the server makes the request, only to the hosts of `SB_HTTP_HOSTS` (none by default) |
 | `POST /api/commit`, `/rollback`, `/savepoint` | `Session.Commit / Rollback / Savepoint` | transaction control (AutoCommit off, as before) |
 | `GET /api/databases` | logon dialog | database aliases from `SB_DATABASES` |
 
@@ -68,11 +69,128 @@ name is added to `smartweb_api/registry/ready.json` after its checks pass (see *
 | QueryExporter — Balans / Sistem servisi / Sorğular (SB_Queries edit; runs the stored query with :begindat / :enddat; Excel export) | ✅ ready |
 | PCustService — Balans / Müştərilər / Müştəri xidməti (PCustService.ocx, source Packages/PCustService2026; customers, relations, groups, accounts via SBOP; PG_PCustService; HMS/PEP checks: PG_PCustService.get_world_yoxlama, the result PDF (SynPdf TPdfDocumentGDI) is downloaded and opened) | ✅ ready |
 | P_Customers — Balans / Müştərilər / Fiziki şəxslər üzrə əməliyyatlar (P_Customers.ocx; customer → accounts → day's operations of natural persons; PHYS_FS_CUSTOMERS.open_Account, SB_TRANSACTION, SB_COMPLEX_TRANSACTIONS; statements, memorial order) | ✅ ready |
+| CustomerOperations — Balans / Müştərilər / Müştəri üzrə əməliyyatlar (155 datasets; SB_COMPLEX_TRANSACTIONS, SB_TRANSACTION, SBOP, customer_operations; confirm / cancel from the right-click menu) | ✅ ready |
+| Avalute — Balans / Məlumatlar / Valyutalar (4 datasets; SB_avalute) | ✅ ready |
+| BalanceRefEdit — Balans / Məlumatlar / Balans hesabları (7 datasets) | ✅ ready |
+| RefEdit — Balans / Məlumatlar: nine reference lists (one form, the table name comes from the menu item) | ✅ ready |
+| LastRates — Balans / Məlumatlar / Valyuta Məzənnələri (3 datasets, SBOP) | ✅ ready |
+| AboutBanks — Balans / Məlumatlar / Banklar Haqqında Məlumat (4 datasets; "Fayli Qebul et" downloads www.cbar.az/bankinfonew/banks.xml through the API: needs `SB_HTTP_HOSTS=www.cbar.az`) | ✅ ready |
+| CashSymbols — Balans / Məlumatlar / Kassa simvolu (SB_CashReport) | ✅ ready |
+| TuningTransactions — Balans / Məlumatlar / Komissiya əməliyyatları (6 datasets; sb_complex_transactions) | ✅ ready |
+| TuningAccZones — Balans / Məlumatlar / Balans bolgüləri (3 datasets) | ✅ ready |
+| TuningAccTypes — Balans / Məlumatlar / Hesab növləri | ✅ ready |
+| MainFacilities — Balans / Əsas vəsaitlər / Əsas vəsaitlərin idarə olunması (26 datasets; SB_MAIN_FACILITIES) | ✅ ready |
+| LVPCSSManager — Balans / Beynalxalq köçürmələr / X.Ö.H.K.S (54 datasets; XS_CONTROL, SBOP) | ✅ ready |
+| Administration — Balans / İdarəetmə / İdarəetmə (44 datasets; SB_ADM, SB_ACA) | ✅ ready |
+| SessionMgr — Balans / İdarəetmə / Sesiyaların idarə olunması (9 datasets; SB_MSG) | ✅ ready |
+| ExpertAnalys — Balans / Analiz / Ekspres Analiz (14 datasets, read-only) | ✅ ready |
+| CustomersInformations — Balans / Analiz / Müştəri hesablarının Analizi (8 datasets, read-only) | ✅ ready |
+| TransactionsReporter — Balans / Analiz / Günün sənədlərinin analizi (17 datasets) | ✅ ready |
+| OutAccount — Balansdan kənar / Əməliyyat günü / Hesablar (17 datasets; OUT_SBOP; the units of out_account.dpr, not the older out_*.pas copies) | ✅ ready |
+| OutTransactionManager — Balansdan kənar / Əməliyyat günü / Balansdankənar sənədlər (21 datasets; OUT_SB_TRANSACTION, OUT_SB_COMPLEX_TRANSACTIONS) | ✅ ready |
+| CustomerOrder — Balansdan kənar / Müştərilər / Müştərinin sərəncamları (14 datasets; customer_orders) | ✅ ready |
+| OutBalanceRefEdit — Balansdan kənar / Məlumatlar / Balansdankənar hesablar (2 datasets) | ✅ ready |
+| OutTuningAccTypes — Balansdan kənar / Məlumatlar / Hesab növləri | ✅ ready |
+| XGuarantee — Əlavə modullar / Kreditlər / Bank zəmanətlərinin idarə olunması (29 datasets; PG_Guar) | ✅ ready |
+| XCalcRateAccount — Əlavə modullar / Kreditlər / Faiz hesablanması (11 datasets; CRA_CONTRACT, SB_ACA) | ✅ ready |
+| XLawModule — Əlavə modullar / Kreditlər / Hüquq modulu (16 datasets; accepted_portfel, sb_aca) | ✅ ready |
+| XCourtManager — Əlavə modullar / Kreditlər / Məhkəmə işləri (19 datasets; ct_control) | ✅ ready |
+| XProblemCredits — Əlavə modullar / Kreditlər / Problemli kreditlər (23 datasets; SB_ACA, cm_folder) | ✅ ready |
+| XAcceptedPortfel — Əlavə modullar / Kreditlər / Qəbul edilmiş portfel (opens; the transaction form reads dataset `sysdat`, which the Delphi source never opens; also needs its Excel template) | ⏸ waiting |
+| XCreditsConstruction — Əlavə modullar / Kreditlər / Tikinti kreditlərinin idarə olunması (64 datasets; CC_GENERAL, SBOP) | ✅ ready |
+| XDepositsMgr — Əlavə modullar / Depozitlər / Depozit menecer (9 datasets; sbcm_stored_programs) | ✅ ready |
+| XDepositsMgrNew — Əlavə modullar / Depozitlər / Depozit menecer (yeni) (10 datasets; sb_aca, sbcm_stored_programs_new; filter panel: the source of `SBDM_Filter_new` is not in the repository) | ✅ ready |
+| XSecurities — Əlavə modullar / Depozitlər / Qiymətli kağızlar (3 datasets; PG_EXPIRED_SECURITIES) | ✅ ready |
+| XNewDepositsArchive — Əlavə modullar / Depozitlər / Yeni depozitlərin arxivi (9 datasets) | ✅ ready |
+| XNewDeposits — Əlavə modullar / Depozitlər / Yeni depozitlərin idarə olunması (10 datasets; dm_stored_programs, sb_aca) | ✅ ready |
+| XInvestment — Əlavə modullar / Depozitlər / İnvestisiyalar (4 datasets; ins_Investment) | ✅ ready |
+| XAdif — Əlavə modullar / Ödənişlər və köçürmələr / ADİF ("Fayl yarat" reads field NAME, which the Delphi dataset does not define; to be compared with the desktop program) | ⏸ waiting |
+| XAsanFinance — Əlavə modullar / Ödənişlər və köçürmələr / ASAN Finance (14 datasets; asan_transaction; needs `SB_HTTP_HOSTS`) | ✅ ready |
+| XSwiftIntl — Əlavə modullar / Ödənişlər və köçürmələr / Beynəlxalq SWIFT (1 datasets) | ✅ ready |
+| XBBPayings — Əlavə modullar / Ödənişlər və köçürmələr / Büdcə ödənişləri (3 datasets; Cable_Manager, SBOP) | ✅ ready |
+| XExpress — Əlavə modullar / Ödənişlər və köçürmələr / Ekspres köçürmələr (122 datasets; EXPESS_OPERATIONS, SB_ACA, SB_CASHREPORT) | ✅ ready |
+| XEmanatViews — Əlavə modullar / Ödənişlər və köçürmələr / Emanat ödənişlərinə baxış (6 datasets) | ✅ ready |
+| XEmanet — Əlavə modullar / Ödənişlər və köçürmələr / Emanət ödənişləri (6 datasets; SB_Emanet) | ✅ ready |
+| XPayments — Əlavə modullar / Ödənişlər və köçürmələr / Köçürmələr (4 datasets) | ✅ ready |
+| XPbfTransactions — Əlavə modullar / Ödənişlər və köçürmələr / PBF əməliyyatları (27 datasets; PBF_TRANSACTION) | ✅ ready |
+| XMoneyTransfers — Əlavə modullar / Ödənişlər və köçürmələr / Pul köçürmələri (4 datasets; SBOP) | ✅ ready |
+| XSwiftManager — Əlavə modullar / Ödənişlər və köçürmələr / SWIFT menecer (IBAN) (111 datasets; cardufx, sb_aca, sw_main) | ✅ ready |
+| XOnlinePayment — Əlavə modullar / Ödənişlər və köçürmələr / Terminal ödənişləri (8 datasets; terminalpayments) | ✅ ready |
+| XTranceTransaction — Əlavə modullar / Ödənişlər və köçürmələr / Tranş əməliyyatları (5 datasets; SB_TRANSACTION, cm_tranche, webservispkg) | ✅ ready |
+| XExchange — Əlavə modullar / Ödənişlər və köçürmələr / Valyuta mübadiləsi (70 datasets; EXCH_MGR, EXCH_TRANS, EX_ADM, SBOP) | ✅ ready |
+| XWesternUnion — Əlavə modullar / Ödənişlər və köçürmələr / Western Union (10 datasets; WU_CONTROL) | ✅ ready |
+| XSwiftClearing — Əlavə modullar / Ödənişlər və köçürmələr / Western Union / kliring (24 datasets; HOXPACK, SBOP) | ✅ ready |
+| XAddXml — Əlavə modullar / Ödənişlər və köçürmələr / XML sənədlərin əlavə edilməsi (2 datasets) | ✅ ready |
+| XPaymentViewer — Əlavə modullar / Ödənişlər və köçürmələr / Ödənişlərə baxış (4 datasets) | ✅ ready |
+| XCards — Əlavə modullar / Kartlar / Plastik kartlar (AzeriCard) (128 datasets; card_commission_our_pos_onus, card_main, sb_aca) | ✅ ready |
+| XRelatedPersons — Əlavə modullar / Müştərilər və uyğunluq / Banka aidiyyəti olan şəxslər (8 datasets) | ✅ ready |
+| XGoAml — Əlavə modullar / Müştərilər və uyğunluq / GoAML xidməti (51 datasets; MMX, PG_PCustService, SB_ACA) | ✅ ready |
+| XCustAnalysis — Əlavə modullar / Müştərilər və uyğunluq / Müştəri analizi (7 datasets) | ✅ ready |
+| XBlackList — Əlavə modullar / Müştərilər və uyğunluq / Qara siyahı (23 datasets; PG_CUST_BLACK, SB_ACA; needs `SB_HTTP_HOSTS`) | ✅ ready |
+| XThomson — Əlavə modullar / Müştərilər və uyğunluq / Thomson Reuters yoxlaması (3 datasets) | ✅ ready |
+| XToksik — Əlavə modullar / Müştərilər və uyğunluq / Toksik aktivlər (0 datasets) | ✅ ready |
+| XBalanceAnalys — Əlavə modullar / Mühasibat və balans / Balans analizi (12 datasets) | ✅ ready |
+| XBudget — Əlavə modullar / Mühasibat və balans / Büdcənin idarə olunması (22 datasets; P_Articles) | ✅ ready |
+| XRepair — Əlavə modullar / Mühasibat və balans / Günə düzəliş (13 datasets; p_correct) | ✅ ready |
+| XOutRepair — Əlavə modullar / Mühasibat və balans / Günə düzəliş (balansdankənar) (15 datasets; Out_Correct) | ✅ ready |
+| XAccBalanceCheck — Əlavə modullar / Mühasibat və balans / Hesab qalıqlarının yoxlanması (1 datasets) | ✅ ready |
+| XResource — Əlavə modullar / Mühasibat və balans / Resurslar (3 datasets; mainresoursce) | ✅ ready |
+| XSaldoEditor — Əlavə modullar / Mühasibat və balans / Saldo redaktoru (1 datasets) | ✅ ready |
+| XOrder — Əlavə modullar / Mühasibat və balans / Sərəncam (6 datasets) | ✅ ready |
+| XCountries — Əlavə modullar / Mühasibat və balans / Ölkələr (4 datasets) | ✅ ready |
+| XCalendar — Əlavə modullar / Mühasibat və balans / İş günləri təqvimi (3 datasets; PG_CALENDAR) | ✅ ready |
+| XProperties — Əlavə modullar / Mühasibat və balans / Əmlak (26 datasets; PG_PROPERTIES) | ✅ ready |
+| XFixedAssets — Əlavə modullar / Mühasibat və balans / Əsas vəsaitlər (0 datasets) | ✅ ready |
+| XMainResource — Əlavə modullar / Mühasibat və balans / Əsas vəsaitlər və resurslar (41 datasets; SB_MAIN_RESOURCE) | ✅ ready |
+| XCcBuyers — Əlavə modullar / Tikinti və kommunal / Alıcılar (54 datasets; CC_GENERAL, SBOP, SB_COMPLEX_TRANSACTIONS, customer_operations) | ✅ ready |
+| XCcBuildings2 — Əlavə modullar / Tikinti və kommunal / Binalar (4 datasets; cc_general) | ✅ ready |
+| XCableCorrection — Əlavə modullar / Tikinti və kommunal / Kabel TV düzəlişləri (1 datasets) | ✅ ready |
+| XCableManager — Əlavə modullar / Tikinti və kommunal / Kabel TV menecer (11 datasets; CABLE_MANAGER) | ✅ ready |
+| XCableContracts — Əlavə modullar / Tikinti və kommunal / Kabel TV müqavilələri (8 datasets; CABLE_MANAGER) | ✅ ready |
+| XCableSettings — Əlavə modullar / Tikinti və kommunal / Kabel TV parametrləri (11 datasets; CABLE_SETTINGS) | ✅ ready |
+| XCcCashOp — Əlavə modullar / Tikinti və kommunal / Kassa əməliyyatları (9 datasets; CC_GENERAL) | ✅ ready |
+| XCcBuilding — Əlavə modullar / Tikinti və kommunal / Tikinti obyektləri (4 datasets; cc_general) | ✅ ready |
+| XExcelImport — Əlavə modullar / İdxal / Excel-dən idxal (6 datasets; excelpkg) | ✅ ready |
+| XOutExcelImport — Əlavə modullar / İdxal / Excel-dən idxal (balansdankənar) (2 datasets; excelpkg) | ✅ ready |
+| XQkImport — Əlavə modullar / İdxal / QK idxalı (7 datasets; qk_accsettings) | ✅ ready |
+| XSimCorp — Əlavə modullar / İdxal / SimCorp (2 datasets; pg_simcorp) | ✅ ready |
+| XTickets — Əlavə modullar / İdarəetmə / Biletlər (9 datasets; TM_MANAGE) | ✅ ready |
+| XBusinessProcesses — Əlavə modullar / İdarəetmə / Biznes proseslərin quraşdırılması (17 datasets) | ✅ ready |
+| XPutyovka — Əlavə modullar / İdarəetmə / Putyovkalar (2 datasets) | ✅ ready |
+| XSbLogs — Əlavə modullar / İdarəetmə / Sistem jurnalları (2 datasets; SB_ADM) | ✅ ready |
+| XTranslator — Əlavə modullar / İdarəetmə / Tərcüməçi (1 datasets; SL_CONTROL) | ✅ ready |
+| XUniversalSettings — Əlavə modullar / İdarəetmə / Universal parametrlər (6 datasets) | ✅ ready |
+| XAdmLogs — Əlavə modullar / İdarəetmə / İnzibati jurnallar (10 datasets; SB_ADM) | ✅ ready |
+| XCreditsMgr — Əlavə modullar / Kreditlər / Kreditlər (sadə menecer) (the form is empty in the Delphi source (XCreditsMgrSB is the one in use)) | ⏸ waiting |
+| XCcBuyers2 — Əlavə modullar / Tikinti və kommunal / Alıcılar (yeni) (the form is empty in the Delphi source) | ⏸ waiting |
+| XFinancePro — Əlavə modullar / Mühasibat və balans / Maliyyə (the form is empty in the Delphi source) | ⏸ waiting |
+| XUserManager — Əlavə modullar / İdarəetmə / İstifadəçilərin idarə olunması (almost empty form, nothing to check) | ⏸ waiting |
+| XFullImport — Əlavə modullar / İdxal / Tam idxal (file import, not exercised yet) | ⏸ waiting |
+| XCallBack — Əlavə modullar / Ödənişlər və köçürmələr / Geri çağırılan əməliyyatlar (opens; its actions not exercised yet) | ⏸ waiting |
+| XRatesViewer — Əlavə modullar / Mühasibat və balans / Məzənnələrə baxış (opens; its actions not exercised yet) | ⏸ waiting |
+| XEnforcement — Əlavə modullar / Kreditlər / İcra işlərinin idarə olunması (the source never creates its data module: no data, "Yenilə" fails) | ⏸ waiting |
+| XGuaranty — Əlavə modullar / Kreditlər / Zəmanətlər (column list comes from the bank's table, to be checked on the real database) | ⏸ waiting |
+| XCustomersOrders — Əlavə modullar / Müştərilər və uyğunluq / Müştərilərin sərəncamları (the order form opens dataset BankM before its SQL is set; to be compared with the desktop program) | ⏸ waiting |
+| XOnlineCourt — Əlavə modullar / Kreditlər / Onlayn məhkəmə idarəetməsi (court service: needs SB_HTTP_HOSTS and a test with the real service) | ⏸ waiting |
+| XPlatformSif — Əlavə modullar / Ödənişlər və köçürmələr / SİF platforması (needs SB_HTTP_HOSTS and a test with the real service) | ⏸ waiting |
+| XMasterBook — Əlavə modullar / Mühasibat və balans / Baş kitab (report (on hold)) | ⏸ waiting |
+| XPrudensial — Əlavə modullar / Müştərilər və uyğunluq / Prudensial normativlər (report (on hold)) | ⏸ waiting |
 | BackupCreator — Balans / Sistem servisi / Məlumatın arxivləşdirilməsi (runs Oracle `exp` on the user's PC — not possible in a browser; needs a server-side export decision) | ⏸ waiting |
 | all others | gateway works; own Swagger section pending |
 
 The web client uses the gateway for **every** module already; the per-module sections document and
 check each module one by one.
+
+### HTTP requests of the forms
+
+A few forms call other servers (the Central Bank's list, the court, ASAN and HMS services). A browser cannot, so the
+API makes these requests — only to the hosts listed in `SB_HTTP_HOSTS` (`host` for ports 80 and 443, or
+`host:port`), because every logged-on user could otherwise reach whatever the server can reach:
+
+    SB_HTTP_HOSTS=www.cbar.az,prod.asanfinance.gov.az,10.0.0.5:5000
+
+A host that is not listed gives the form the "Connection refused" error of Indy, with the missing `host:port` in it.
+Redirects are followed only to listed hosts. `SB_HTTP_USE_PROXY=1` sends the requests through the server's proxy.
 
 ### Session date format
 
@@ -95,6 +213,19 @@ Some Delphi SQL names a partition: `FROM ACCOUNT PARTITION ( ACTIVACC )`. Where 
 Oracle answers ORA-14109; the API then replaces the partition by its definition (`ACTIVACC` = `CLOSE_DAT` empty or
 ≥ 01.01.2100, `CLOSEACC`, OPERKURS `TODAY` …, see `gateway.PARTITIONS`) and does so for the rest of the session.
 
+### Two users editing the same record
+
+The desktop's `LockingMode = lmCheckImmediate` locked and compared a record when editing began. Here it happens
+when the record is **saved** (a page left open must not keep a row lock): the API locks the row (`for update
+nowait`), compares the changed columns with what the user saw and refuses the save when another user changed,
+deleted or locked the record. Not compared: computed select columns, LOBs, datasets with `lmNone`. Views that
+cannot be locked are compared only.
+
+### Sessions
+
+Exit, closing or reloading the page rolls back and closes the Oracle session. Sessions that disappear without
+this are closed after `SB_SESSION_TIMEOUT` idle minutes, checked every minute; a running statement counts as use.
+
 ### Slow statements
 
 Statements slower than `SB_SLOW_MS` (default 2000 ms) go to `logs/slow-sql.log` with user, component, time and rows.
@@ -105,7 +236,9 @@ With Docker: `docker compose exec api tail -n 50 /app/logs/slow-sql.log`.
 `SB_ALLOWLIST=audit` (default) accepts every statement and writes those not found in the registry to
 `logs/unknown-sql.log` (statements the Delphi code builds at run time — filters, sort orders). After a
 test period, copy the reviewed statements into `smartweb_api/registry/approved.sql` (separated by a line
-with `/`) and switch to `enforce`: then only registered statements run.
+with `/`) and switch to `enforce`: then only registered statements run, optionally followed by
+filters and sorting (no further tables, sub-selects or `UNION`). Package calls and record posts are checked too;
+additional routines are approved with a line `call PACKAGE.ROUTINE` in `approved.sql`.
 
 ## Run
 

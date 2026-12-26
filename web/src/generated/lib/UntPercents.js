@@ -87,7 +87,7 @@ export default function define($) {
     const $t11 = (await $.wv([$t10], "PercentsList", C, false));
     await $.stmt((await $.wcall([$t10, $t11], "Pop", [$.ref(async () => (await $.wv([$t10, $t11], "FloatableDate", C, false)), async ($t12) => { await $.wset([$t10, $t11], "FloatableDate", $t12, C); }), (await $.wv([$t10, $t11], "ItemIndex", C, false)), (await $.wv([$t10, $t11], "Mode", { get: async () => L0["mode"], set: async (v) => { L0["mode"] = v; }, local: true }, false))], C)));
     await $.stmt((await $.wcall([$t10, $t11], "Pop", [$.ref(async () => (await $.wv([$t10, $t11], "FloatablePercent", C, false)), async ($t13) => { await $.wset([$t10, $t11], "FloatablePercent", $t13, C); }), (await $.wv([$t10, $t11], "ItemIndex", C, false)), (await $.wv([$t10, $t11], "Mode", { get: async () => L0["mode"], set: async (v) => { L0["mode"] = v; }, local: true }, false))], C)));
-    await $.stmt((await $.mcall((await $.wv([$t10, $t11], "Items", C, false)), "Delete", [$.ref(async () => (await $.wv([$t10, $t11], "ItemIndex", C, false)), async ($t14) => { await $.wset([$t10, $t11], "ItemIndex", $t14, C); })])));
+    await $.stmt((await $.mcall((await $.wv([$t10, $t11], "Items", C, false)), "Delete", [(await $.wv([$t10, $t11], "ItemIndex", C, false))])));
   }
   return L0.result;
 }, {"params": ["Sender"], "kind": "procedure", "ptypes": ["TObject"]});
@@ -97,11 +97,11 @@ export default function define($) {
   await $.fixArgs(L0, ["sender"]);
   L0["mode"] = (await $.call(C, "GetMode", [(await $.v(C, "FParentButtonTag"))]));
   {
-    const $t15 = (await $.wobj(C, "FrmContract"));
-    const $t16 = (await $.wv([$t15], "PercentsList", C, false));
-    await $.stmt((await $.wcall([$t15, $t16], "SetLength", [$.ref(async () => (await $.idx((await $.wv([$t15, $t16], "FloatableDate", C, false)), [(await $.wv([$t15, $t16], "Mode", { get: async () => L0["mode"], set: async (v) => { L0["mode"] = v; }, local: true }, false))])), async ($t17) => { { const $t18 = await $.iset((await $.wv([$t15, $t16], "FloatableDate", C, false)), [(await $.wv([$t15, $t16], "Mode", { get: async () => L0["mode"], set: async (v) => { L0["mode"] = v; }, local: true }, false))], $t17); if ($t18 !== undefined) { await $.wset([$t15, $t16], "FloatableDate", $t18, C); } } }), 0], C)));
-    await $.stmt((await $.wcall([$t15, $t16], "SetLength", [$.ref(async () => (await $.idx((await $.wv([$t15, $t16], "FloatablePercent", C, false)), [(await $.wv([$t15, $t16], "Mode", { get: async () => L0["mode"], set: async (v) => { L0["mode"] = v; }, local: true }, false))])), async ($t19) => { { const $t20 = await $.iset((await $.wv([$t15, $t16], "FloatablePercent", C, false)), [(await $.wv([$t15, $t16], "Mode", { get: async () => L0["mode"], set: async (v) => { L0["mode"] = v; }, local: true }, false))], $t19); if ($t20 !== undefined) { await $.wset([$t15, $t16], "FloatablePercent", $t20, C); } } }), 0], C)));
-    await $.mcall((await $.wv([$t15, $t16], "Items", C, false)), "Clear", []);
+    const $t14 = (await $.wobj(C, "FrmContract"));
+    const $t15 = (await $.wv([$t14], "PercentsList", C, false));
+    await $.stmt((await $.wcall([$t14, $t15], "SetLength", [$.ref(async () => (await $.idx((await $.wv([$t14, $t15], "FloatableDate", C, false)), [(await $.wv([$t14, $t15], "Mode", { get: async () => L0["mode"], set: async (v) => { L0["mode"] = v; }, local: true }, false))])), async ($t16) => { { const $t17 = await $.iset((await $.wv([$t14, $t15], "FloatableDate", C, false)), [(await $.wv([$t14, $t15], "Mode", { get: async () => L0["mode"], set: async (v) => { L0["mode"] = v; }, local: true }, false))], $t16); if ($t17 !== undefined) { await $.wset([$t14, $t15], "FloatableDate", $t17, C); } } }), 0], C)));
+    await $.stmt((await $.wcall([$t14, $t15], "SetLength", [$.ref(async () => (await $.idx((await $.wv([$t14, $t15], "FloatablePercent", C, false)), [(await $.wv([$t14, $t15], "Mode", { get: async () => L0["mode"], set: async (v) => { L0["mode"] = v; }, local: true }, false))])), async ($t18) => { { const $t19 = await $.iset((await $.wv([$t14, $t15], "FloatablePercent", C, false)), [(await $.wv([$t14, $t15], "Mode", { get: async () => L0["mode"], set: async (v) => { L0["mode"] = v; }, local: true }, false))], $t18); if ($t19 !== undefined) { await $.wset([$t14, $t15], "FloatablePercent", $t19, C); } } }), 0], C)));
+    await $.mcall((await $.wv([$t14, $t15], "Items", C, false)), "Clear", []);
   }
   return L0.result;
 }, {"params": ["Sender"], "kind": "procedure", "ptypes": ["TObject"]});

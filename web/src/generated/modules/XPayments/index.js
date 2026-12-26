@@ -55,7 +55,6 @@ export default {
  ],
  "lib": [
   "OraVariables",
-  "PaymentsImpl1",
   "SBAccount",
   "SBAlert",
   "SBAppInfo",
@@ -79,10 +78,7 @@ export default {
   "SBSystem",
   "SBTransaction",
   "SBUtils",
-  "Unit1",
-  "Unit4",
   "UnitChangePasswordForm",
-  "UnitPaymentsProperties",
   "UnitSBOraLogOn",
   "sboapiDataModuleImpl"
  ],

@@ -15,6 +15,9 @@
   SB_SLOW_FILE          default: api/logs/slow-sql.log
   SB_CORS_ORIGINS       comma-separated origins allowed to call the API directly (default: none;
                         the web app normally reaches the API through its own server's /api proxy)
+  SB_HTTP_HOSTS         comma-separated hosts the forms may call over HTTP through the API (TIdHTTP): `host`
+                        (ports 80 and 443) or `host:port`, e.g. www.cbar.az,10.0.0.5:5000 (default: none)
+  SB_HTTP_USE_PROXY     1 = those calls go through HTTP_PROXY / HTTPS_PROXY of the server (default 0)
 """
 from __future__ import annotations
 
@@ -53,6 +56,8 @@ class Settings:
     # ALTER SESSION at logon (the desktop clients got these from NLS_* in the Windows registry)
     nls_date_format: str = 'DD.MM.YYYY'
     nls_numeric_characters: str = ''
+    http_hosts: set[str] = field(default_factory=set)
+    http_use_proxy: bool = False
 
     @classmethod
     def from_env(cls) -> 'Settings':
@@ -70,6 +75,8 @@ class Settings:
             slow_ms=int(os.environ.get('SB_SLOW_MS', '2000')),
             slow_file=Path(os.environ.get('SB_SLOW_FILE', str(API_DIR / 'logs' / 'slow-sql.log'))),
             cors_origins=[o.strip() for o in os.environ.get('SB_CORS_ORIGINS', '').split(',') if o.strip()],
+            http_hosts={h.strip().lower() for h in os.environ.get('SB_HTTP_HOSTS', '').split(',') if h.strip()},
+            http_use_proxy=os.environ.get('SB_HTTP_USE_PROXY', '') == '1',
             nls_date_format=os.environ.get('SB_NLS_DATE_FORMAT', 'DD.MM.YYYY'),
             nls_numeric_characters=os.environ.get('SB_NLS_NUMERIC_CHARACTERS', ''),
         )

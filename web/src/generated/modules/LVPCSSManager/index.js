@@ -149,18 +149,6 @@ export default {
    "source": "Packages/LVPCSSManager_Azer/Transaction_Unit.pas"
   },
   {
-   "unit": "Unit2",
-   "file": "Unit2",
-   "form": "TForm2",
-   "ok": 0,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TForm2"
-   ],
-   "source": "Packages/LVPCSSManager_Azer/Unit2.pas"
-  },
-  {
    "unit": "Unit_Report",
    "file": "Unit_Report",
    "form": "TForm_Report",
@@ -255,18 +243,6 @@ export default {
     "TAdd_new"
    ],
    "source": "Packages/LVPCSSManager_Azer/add_new_shablon.pas"
-  },
-  {
-   "unit": "auth_check",
-   "file": "auth_check",
-   "form": "TForm29",
-   "ok": 0,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TForm29"
-   ],
-   "source": "Packages/LVPCSSManager_Azer/auth_check.pas"
   },
   {
    "unit": "CryptoUnit",

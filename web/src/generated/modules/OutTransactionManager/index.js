@@ -41,18 +41,6 @@ export default {
    "source": "Packages/Out_transaction_manager/ocx/TransactionPropertiesImpl.pas"
   },
   {
-   "unit": "ins_out_account",
-   "file": "ins_out_account",
-   "form": "Tinsert_out_account",
-   "ok": 13,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "Tinsert_out_account"
-   ],
-   "source": "Packages/Out_transaction_manager/ocx/ins_out_account.pas"
-  },
-  {
    "unit": "out_CommissionImpl",
    "file": "out_CommissionImpl",
    "form": "TCommissionForm",
@@ -75,22 +63,9 @@ export default {
     "TTransactionDestinationForm"
    ],
    "source": "Packages/Out_transaction_manager/ocx/out_TransactionDestinationForm.pas"
-  },
-  {
-   "unit": "transferimpl",
-   "file": "transferimpl",
-   "form": "TTransfer",
-   "ok": 1,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TTransfer"
-   ],
-   "source": "Packages/Out_transaction_manager/ocx/transferimpl.pas"
   }
  ],
  "lib": [
-  "AccountDataModuleImpl",
   "OraVariables",
   "SBAccount",
   "SBAlert",

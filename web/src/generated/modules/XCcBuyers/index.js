@@ -161,18 +161,6 @@ export default {
    "source": "Packages/CC_Buyers/DatModConstimpl.pas"
   },
   {
-   "unit": "DatModConstructionimpl",
-   "file": "DatModConstructionimpl",
-   "form": "TDatModConstruction",
-   "ok": 3,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TDatModConstruction"
-   ],
-   "source": "Packages/CC_Buyers/DatModConstructionimpl.pas"
-  },
-  {
    "unit": "FlatsMgrIMPL",
    "file": "FlatsMgrIMPL",
    "form": "TFlatsMgrForm",
@@ -258,23 +246,8 @@ export default {
   }
  ],
  "lib": [
-  "CC_ACCInUnit",
-  "CC_AccInForm_Unit",
-  "CC_AccOutForm_Unit",
-  "CC_AccState_Unit",
-  "CC_AccTransact_Unit",
-  "CC_AccTransaction_Unit",
-  "CC_Commision_Trans_Unit",
-  "CC_Country_Unit",
-  "CC_FormInterval_Unit",
-  "CC_Repairing_Unit",
-  "CC_Settings_Unit",
   "CMHintBox",
-  "Contractimpl",
-  "DatModConstimpl",
-  "FlatsMgrIMPL",
   "OraVariables",
-  "RepContImpl",
   "SBAccount",
   "SBAlert",
   "SBAppInfo",
@@ -298,13 +271,8 @@ export default {
   "SBSystem",
   "SBTransaction",
   "SBUtils",
-  "UnitAccBuyers",
-  "UnitAddBuyers",
   "UnitChangePasswordForm",
-  "UnitData",
   "UnitSBOraLogOn",
-  "UnitUpdBuyers",
-  "cc_BuyersImpl",
   "sboapiDataModuleImpl"
  ],
  "plugins": {}

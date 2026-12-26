@@ -24,6 +24,8 @@ services:
         VITE_API_URL: /api
     environment:
       API_TARGET: http://api:8000
+      # Oracle users who may read the application log and change its settings (empty = every logged-on user)
+      SB_LOG_ADMINS: ${SB_LOG_ADMINS:-}
     ports:
       - "8086:8086"
     restart: unless-stopped

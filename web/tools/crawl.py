@@ -19,6 +19,9 @@ OUT = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] else os.path.join(HERE, '
 ONLY = set(sys.argv[2].split(',')) if len(sys.argv) > 2 and sys.argv[2] else None
 BASE = sys.argv[3] if len(sys.argv) > 3 else 'http://localhost:5173/'
 MAX_ACTIONS = int(os.environ.get('MAX_ACTIONS', '40'))
+MAX_POPUP = int(os.environ.get('MAX_POPUP', '40'))
+# printing / exporting / closing / deleting is not exercised
+SKIP = re.compile(r'çap|print|bağla|çıxış|exit|close|excel|export|sil\b|delete', re.I)
 os.makedirs(os.path.dirname(os.path.abspath(OUT)), exist_ok=True)
 
 menu = json.load(open(os.path.join(HERE, '..', 'src', 'generated', 'menu.json'), encoding='utf-8'))
@@ -50,6 +53,13 @@ OBSERVER = """() => {
 }"""
 
 BAD = re.compile(r'access violation|undefined|is not a function|cannot read|null|nan\b|not callable|EUndeclared', re.I)
+
+
+def why(e):
+    """First line of a click error, and what lay over the control."""
+    lines = str(e).splitlines()
+    over = next((l.strip(' -') for l in lines if 'intercepts pointer events' in l or 'not visible' in l or 'not enabled' in l), '')
+    return (lines[0][:80] + ' ' + over[:160]).strip()
 
 
 def main():
@@ -153,16 +163,38 @@ def main():
                 # enumerate targets inside the main (non-modal) window
                 def targets():
                     return pg.evaluate("""() => {
+                      window.__covered = [];
                       const w = document.querySelector('section.win:not(.inactive)') || document.querySelector('section.win');
                       if (!w) return [];
                       const out = [];
-                      const vis = el => { const r = el.getBoundingClientRect(); return r.width > 2 && r.height > 2 && !el.disabled && !el.classList.contains('disabled'); };
+                      // wholly behind other controls: nobody can use it (the forms keep such leftovers)
+                      const seen = el => { const r = el.getBoundingClientRect(), t = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return !t || el.contains(t); };
+                      const vis = el => { const r = el.getBoundingClientRect(); return r.width > 2 && r.height > 2 && !el.disabled && !el.classList.contains('disabled') && (seen(el) || !window.__covered.push(el.innerText.trim().slice(0, 40))); };
                       w.querySelectorAll('.tb-btn').forEach((el, i) => vis(el) && out.push(['tb', i, (el.title || el.innerText || '').trim().slice(0, 40)]));
                       w.querySelectorAll('button.v-btn').forEach((el, i) => vis(el) && out.push(['btn', i, el.innerText.trim().slice(0, 40)]));
                       w.querySelectorAll('.v-tab').forEach((el, i) => vis(el) && out.push(['tab', i, el.innerText.trim().slice(0, 40)]));
-                      w.querySelectorAll('.v-grid').forEach((el, i) => el.querySelector('tbody tr') && out.push(['grid', i, 'row']));
+                      w.querySelectorAll('.v-grid').forEach((el, i) => el.querySelector('tbody tr') && (seen(el) || seen(el.querySelector('tbody tr'))) && out.push(['grid', i, 'row']));
                       return out;
                     }""")
+
+                def popup_items():
+                    """Right-click menus of the grids: many modules have their actions only there."""
+                    out = []
+                    grids = pg.locator('section.win:not(.inactive) .v-grid')
+                    for g in range(min(grids.count(), 6)):
+                        try:
+                            grids.nth(g).locator('tbody tr').first.locator('td').nth(1).click(button='right', timeout=1200)
+                            pg.wait_for_timeout(200)
+                        except Exception:  # noqa
+                            continue
+                        n = pg.locator('.dropdown[role=menu] > .dd-item').count()
+                        for i in range(n):
+                            el = pg.locator('.dropdown[role=menu] > .dd-item').nth(i)
+                            if el.is_enabled():
+                                out.append((g, i, el.inner_text().strip()[:40]))
+                        pg.keyboard.press('Escape')
+                        pg.wait_for_timeout(80)
+                    return out
 
                 done = set()
                 for _round in range(3):
@@ -171,7 +203,7 @@ def main():
                         if key in done or len(done) >= MAX_ACTIONS:
                             continue
                         done.add(key)
-                        if re.search(r'çap|print|bağla|çıxış|exit|close|excel|export|sil\b|delete', label, re.I) and kind != 'tab':
+                        if SKIP.search(label) and kind != 'tab':
                             continue  # printing/exporting/closing/deleting is not exercised
                         where = f'{kind}:{label or idx}'
                         win = 'section.win:not(.inactive)'
@@ -179,6 +211,9 @@ def main():
                                'grid': f'{win} .v-grid'}[kind]
                         try:
                             el = pg.locator(sel).nth(idx)
+                            if not el.is_visible():
+                                done.discard(key)
+                                continue  # hidden by an earlier action; the next round sees what is there now
                             pg.evaluate('() => { window.__churn.frames = 0; window.__churn.on = true; }')
                             if kind == 'grid':
                                 rows = el.locator('tbody tr')
@@ -190,11 +225,27 @@ def main():
                             pg.wait_for_timeout(900)
                             rec['churnActions'][where] = pg.evaluate('() => { window.__churn.on = false; return window.__churn.frames; }')
                         except Exception as e:  # noqa
-                            rec['errors'].append(f'{where}: [click] {str(e).splitlines()[0][:160]}')
+                            rec['errors'].append(f'{where}: [click] {why(e)}')
                         rec['steps'] += 1
                         collect(rec, where)
                         drain(rec, where)
                         collect(rec, where + ' (close)')
+                for g, i, label in popup_items()[:MAX_POPUP]:
+                    if SKIP.search(label):
+                        continue
+                    where = f'menu{g}:{label or i}'
+                    try:
+                        pg.locator('section.win:not(.inactive) .v-grid').nth(g).locator('tbody tr').first.locator('td').nth(1).click(button='right', timeout=1500)
+                        pg.wait_for_timeout(200)
+                        pg.locator('.dropdown[role=menu] > .dd-item').nth(i).click(timeout=1500)
+                        pg.wait_for_timeout(900)
+                    except Exception as e:  # noqa
+                        rec['errors'].append(f'{where}: [click] {why(e)}')
+                    rec['steps'] += 1
+                    collect(rec, where)
+                    drain(rec, where)
+                    collect(rec, where + ' (close)')
+                rec['covered'] = pg.evaluate('() => window.__covered || []')
                 rec['churnIdleAfter'] = idle_churn(1500)
             except Exception as e:  # noqa
                 rec['errors'].append(f'crawler: {str(e)[:200]}')

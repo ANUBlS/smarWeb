@@ -17,18 +17,6 @@ export default {
    "source": "Packages/SB_Credit/EnforcementManager/DataModEnforcement.pas"
   },
   {
-   "unit": "ExecutionManagers",
-   "file": "ExecutionManagers",
-   "form": "TExecutionManager",
-   "ok": 70,
-   "fail": 0,
-   "activeForm": "TExecutionManager",
-   "classes": [
-    "TExecutionManager"
-   ],
-   "source": "Packages/SB_Credit/EnforcementManager/ExecutionManagers.pas"
-  },
-  {
    "unit": "UnitEnforcementManager",
    "file": "UnitEnforcementManager",
    "form": "TEnforcementManager",

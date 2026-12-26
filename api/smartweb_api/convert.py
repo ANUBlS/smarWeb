@@ -41,10 +41,20 @@ def ora_type(dbtype: Any, precision: int | None, scale: int | None) -> str:
 
 
 def columns_of(description) -> list[dict]:
+    """Column definitions. Repeated names get _1, _2 … as in DOA: the persistent fields and the code of the
+    modules use them (`select cu.name, pri.name …` → NAME, NAME_1)."""
     out = []
+    given = {str(d[0]).upper() for d in description or []}
+    used: set[str] = set()
     for d in description or []:
         name, dbtype, _disp, size, precision, scale = d[0], d[1], d[2], d[3], d[4], d[5]
-        col = {'name': str(name).upper(), 'type': ora_type(dbtype, precision, scale)}
+        name = base = str(name).upper()
+        n = 0
+        while name in used or (n and name in given):
+            n += 1
+            name = f'{base}_{n}'
+        used.add(name)
+        col = {'name': name, 'type': ora_type(dbtype, precision, scale)}
         if size:
             col['size'] = int(size)
         if precision:

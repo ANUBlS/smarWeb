@@ -100,6 +100,8 @@ def test_apply_record_update_changes_only_modified_columns(client, conn, session
     conn.on(r'select \* from account where 1 = 0', columns=[('ID', 'NUMBER', 10, 0), ('ACC_NO', 'VARCHAR2'),
                                                            ('OPEN_DAT', 'DATE'), ('NAME', 'VARCHAR2')])
     conn.on(r'update account', rowcount=1)
+    conn.on(r'^select rowid, NAME from account where rowid = :rid for update nowait', columns=[('ROWID', 'ROWID'), ('NAME', 'VARCHAR2')],
+            rows=[('AAAx1', 'Köhnə ad')])
     conn.on(r'from account t where t.rowid', columns=[('ID', 'NUMBER', 10, 0), ('NAME', 'VARCHAR2'), ('ROWID', 'ROWID')],
             rows=[(7, 'Yeni ad', 'AAAx1')])
     r = client.post('/api/apply-record', headers=session, json={
@@ -178,3 +180,9 @@ def test_dataset_over_plsql_ref_cursor(client, conn, session):
     assert r.status_code == 200, r.text
     j = r.json()
     assert [c['name'] for c in j['columns']] == ['ID', 'NAME'] and j['rows'] == [[1, 'Azər Tikinti ASC'], [2, 'Nur Pharma']]
+
+
+def test_repeated_column_names_are_numbered_like_doa(client, conn, session):
+    conn.on(r'^select c', columns=[(n, 'VARCHAR2') for n in ('NAME', 'ID', 'NAME', 'NAME', 'ID', 'ID_1')], rows=[tuple('abcdef')])
+    r = client.post('/api/query', headers=session, json={'sql': 'select c.name from a c, b', 'source': 'T'}).json()
+    assert [c['name'] for c in r['columns']] == ['NAME', 'ID', 'NAME_1', 'NAME_2', 'ID_2', 'ID_1'] and r['rows'] == [list('abcdef')]

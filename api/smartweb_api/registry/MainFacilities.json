@@ -406,10 +406,6 @@
      "call": "CallProcedure"
     },
     {
-     "name": "add_interchange",
-     "call": "CallProcedure"
-    },
-    {
      "name": "add_moderned_wares",
      "call": "CallProcedure"
     },

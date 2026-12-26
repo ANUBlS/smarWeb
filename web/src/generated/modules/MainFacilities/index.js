@@ -90,18 +90,6 @@ export default {
    "source": "Packages/MainFacilities/UntDifferenceReport.pas"
   },
   {
-   "unit": "UntInterChange",
-   "file": "UntInterChange",
-   "form": "TFrmInterChange",
-   "ok": 9,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TFrmInterChange"
-   ],
-   "source": "Packages/MainFacilities/UntInterChange.pas"
-  },
-  {
    "unit": "UntMainFacilitiesImpl",
    "file": "UntMainFacilitiesImpl",
    "form": "TMainFacilities",

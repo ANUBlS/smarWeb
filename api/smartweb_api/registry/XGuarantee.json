@@ -23,7 +23,6 @@
   "Account_edit_Unit",
   "BProc_Trans",
   "CULogoutputImpl",
-  "CommonDecls",
   "CommonDeclsImpl",
   "Creditİmpl",
   "CurrencyToHRImpl",
@@ -31,7 +30,6 @@
   "Cust_contactUnit",
   "CustomersImpl",
   "DataCustNomImpl",
-  "DataMGuarantee",
   "DepozLmpl",
   "Form1_BalCnImpl",
   "FormBalCnImpl",
@@ -46,7 +44,6 @@
   "Form_AccountsImpl",
   "Form_BalCnImpl",
   "Form_Statmentlmpl",
-  "LogoutputImpl",
   "OpenAccdataImpl",
   "OpenAccountImpl",
   "OraVariables",
@@ -76,11 +73,9 @@
   "SBUtils",
   "SMSUnit",
   "TemporaryTransactionsFormImpl",
-  "TemporaryTransactionsViewFormImpl",
   "Transaction_DataModuleUnit",
   "Transaction_DestinationImpl",
   "Transaction_PropertiesImpl",
-  "Unit16",
   "UnitChangePasswordForm",
   "UnitDataBussProc",
   "UnitNote",
@@ -106,74 +101,6 @@
   "sboapiDataModuleImpl"
  ],
  "datasets": [
-  {
-   "name": "ods_avto_qizl",
-   "source": "TAfForm.ods_avto_qizl",
-   "kind": "TOracleDataSet",
-   "sql": "select*from cm_guarantee_field_info where gur_type=:v_gur_type",
-   "variables": [
-    {
-     "name": "V_GUR_TYPE",
-     "type": "integer"
-    }
-   ],
-   "unit": "AftoInfiIpl"
-  },
-  {
-   "name": "Ods_goldstandart",
-   "source": "TAfForm.Ods_goldstandart",
-   "kind": "TOracleDataSet",
-   "sql": "select id,standart||' '||description standart1, standart,description,price,percent  from crfw_gold_standart",
-   "variables": [],
-   "unit": "AftoInfiIpl"
-  },
-  {
-   "name": "ods_gold",
-   "source": "TAfForm.ods_gold",
-   "kind": "TOracleDataSet",
-   "sql": "select*from crfw_gold_lombard where creditid =:v_crid and cardid=:v_cardid",
-   "variables": [
-    {
-     "name": "V_CRID",
-     "type": "integer"
-    },
-    {
-     "name": "V_CARDID",
-     "type": "integer"
-    }
-   ],
-   "unit": "AftoInfiIpl"
-  },
-  {
-   "name": "ods_goldsum",
-   "source": "TAfForm.ods_goldsum",
-   "kind": "TOracleDataSet",
-   "sql": "select LISTAGG(gold_name,',')name, sum(gold_liquid_price) likvid,sum(gold_price) price from crfw_gold_lombard where creditid =:v_crid and cardid=:v_cardid",
-   "variables": [
-    {
-     "name": "V_CRID",
-     "type": "integer"
-    },
-    {
-     "name": "V_CARDID",
-     "type": "integer"
-    }
-   ],
-   "unit": "AftoInfiIpl"
-  },
-  {
-   "name": "ods_sum",
-   "source": "TAfForm.ods_sum",
-   "kind": "TOracleDataSet",
-   "sql": "select\nsum(gold_liquid_price)lik ,sum(gold_price) baz\nfrom crfw_gold_lombard where creditid=:v_crid\ngroup by creditid",
-   "variables": [
-    {
-     "name": "V_CRID",
-     "type": "integer"
-    }
-   ],
-   "unit": "AftoInfiIpl"
-  },
   {
    "name": "CompanySet",
    "source": "TFrmDashinmaz.CompanySet",
@@ -480,14 +407,6 @@
     },
     {
      "name": "Guarantee_Add2",
-     "call": "CallProcedure"
-    },
-    {
-     "name": "Guarantee_AddGold",
-     "call": "CallProcedure"
-    },
-    {
-     "name": "delete_gold_lombard",
      "call": "CallProcedure"
     }
    ]

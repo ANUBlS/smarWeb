@@ -30,18 +30,6 @@ export default {
    "source": "Packages/CreditManager/ExportUnit.pas"
   },
   {
-   "unit": "MuzaffarUnit",
-   "file": "MuzaffarUnit",
-   "form": "TMuzaffarRpt",
-   "ok": 0,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TMuzaffarRpt"
-   ],
-   "source": "Packages/CreditManager/MuzaffarUnit.pas"
-  },
-  {
    "unit": "ReserveHistoryUnit",
    "file": "ReserveHistoryUnit",
    "form": "TFrmHistory",

@@ -34,16 +34,7 @@
   "UnitSBOraLogOn",
   "sboapiDataModuleImpl"
  ],
- "datasets": [
-  {
-   "name": "ODSFixed",
-   "source": "TDataModuleFixed.ODSFixed",
-   "kind": "TOracleDataSet",
-   "sql": "select * from wr_fixed",
-   "variables": [],
-   "unit": "FixedDataModule"
-  }
- ],
+ "datasets": [],
  "packages": [],
  "sql": []
 }

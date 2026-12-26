@@ -61,21 +61,44 @@ class CodedChar(str):
     """A character written as #nnnn in the source (AzLat-or-Russian decided per run)."""
 
 
+AZ_LATIN = set('ÜüÖöÇçĞğİıŞş')
+
+
+def fix_codepage(t):
+    """A form saved on a Western/Turkish Windows wrote its Cyrillic (AzLat) captions as #203#255#252#226: the
+    cp1251 bytes read as Latin letters, "Ëÿüâ" for "Ləğv". A run with letters Azerbaijani does not have is read back."""
+    if all(ch in AZ_LATIN for ch in t):
+        return t
+    for enc in ('cp1254', 'cp1252'):
+        try:
+            b = t.encode(enc)
+        except UnicodeEncodeError:
+            continue
+        if all(x >= 0xC0 for x in b):
+            return b.decode('cp1251')
+    return t
+
+
 def join_coded(parts):
+    """Coded characters are AzLat when any run of the string shows it: "Дюврцн сону" has one encoding, though
+    its second word could also be Russian."""
     from azsmart import looks_azlat
-    out = []
+    out = []  # str, or [text] for a coded run
     run = []
+    azlat = False
     for p in parts + [None]:
         if isinstance(p, CodedChar):
             run.append(str(p))
             continue
         if run:
-            t = ''.join(run)
-            out.append(azdec(t) if looks_azlat(t) else t)
+            raw = ''.join(run)
+            t = fix_codepage(raw)
+            azlat = azlat or t != raw or looks_azlat(t)
+            out.append([t])
             run = []
         if p is not None:
             out.append(p)
-    return ''.join(out)
+    return ''.join((azdec(p[0]) if azlat else p[0]) if isinstance(p, list) else p for p in out)
 
 
 def parse_string(tk):

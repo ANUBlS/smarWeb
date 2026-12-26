@@ -797,7 +797,6 @@
   }
  ],
  "sql": [
-  "Delete this module?",
-  "select bal_cn bal_acc, nvl(bal_acc, 0) hav from (select bal_acc from sba_balance_acc where upper(username)=upper('%s') and optype=%d) s, bal_spr1 b where s.bal_acc(+)=b.bal_cn"
+  "Delete this module?"
  ]
 }

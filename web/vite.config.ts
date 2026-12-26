@@ -31,7 +31,8 @@ function appLog(): Plugin {
     name: 'smartweb-applog',
     async configureServer(server) {
       // @ts-expect-error plain ES module without types
-      const { handleAppLog } = await import('./applog.mjs');
+      const { createAppLog } = await import('./applog.mjs');
+      const handleAppLog = createAppLog();
       server.middlewares.use((req, res, next) => { if (!handleAppLog(req, res)) next(); });
     },
   };

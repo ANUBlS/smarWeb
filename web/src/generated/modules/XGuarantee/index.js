@@ -5,18 +5,6 @@ export default {
  "mainForm": "TGuaranteeMgr",
  "units": [
   {
-   "unit": "AftoInfiIpl",
-   "file": "AftoInfiIpl",
-   "form": "TAfForm",
-   "ok": 15,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TAfForm"
-   ],
-   "source": "Packages/Guarantee/AftoInfiIpl.pas"
-  },
-  {
    "unit": "DashinmazImpl",
    "file": "DashinmazImpl",
    "form": "TFrmDashinmaz",
@@ -53,18 +41,6 @@ export default {
    "source": "Packages/Guarantee/FormGinfolmpl.pas"
   },
   {
-   "unit": "FormGuaPldginfo",
-   "file": "FormGuaPldginfo",
-   "form": null,
-   "ok": 0,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TFormGuarpldginfo"
-   ],
-   "source": "Packages/Guarantee/FormGuaPldginfo.pas"
-  },
-  {
    "unit": "FormGua_Creditlmpl",
    "file": "FormGua_Creditlmpl",
    "form": "TFormGua_Credit",
@@ -99,18 +75,6 @@ export default {
     "TFormGuarpldginfo"
    ],
    "source": "Packages/Guarantee/FormGuarpldginfolmpl.pas"
-  },
-  {
-   "unit": "FromGuapldginfo",
-   "file": "FromGuapldginfo",
-   "form": null,
-   "ok": 0,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TFormGuarpldginfo"
-   ],
-   "source": "Packages/Guarantee/FromGuapldginfo.pas"
   },
   {
    "unit": "GuaranteeMgrImpl",
@@ -154,7 +118,6 @@ export default {
   "Account_edit_Unit",
   "BProc_Trans",
   "CULogoutputImpl",
-  "CommonDecls",
   "CommonDeclsImpl",
   "Creditİmpl",
   "CurrencyToHRImpl",
@@ -162,7 +125,6 @@ export default {
   "Cust_contactUnit",
   "CustomersImpl",
   "DataCustNomImpl",
-  "DataMGuarantee",
   "DepozLmpl",
   "Form1_BalCnImpl",
   "FormBalCnImpl",
@@ -177,7 +139,6 @@ export default {
   "Form_AccountsImpl",
   "Form_BalCnImpl",
   "Form_Statmentlmpl",
-  "LogoutputImpl",
   "OpenAccdataImpl",
   "OpenAccountImpl",
   "OraVariables",
@@ -207,11 +168,9 @@ export default {
   "SBUtils",
   "SMSUnit",
   "TemporaryTransactionsFormImpl",
-  "TemporaryTransactionsViewFormImpl",
   "Transaction_DataModuleUnit",
   "Transaction_DestinationImpl",
   "Transaction_PropertiesImpl",
-  "Unit16",
   "UnitChangePasswordForm",
   "UnitDataBussProc",
   "UnitNote",

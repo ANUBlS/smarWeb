@@ -21,6 +21,7 @@ import enumNames from '../generated/enums.json';
 // side-effect registrations of builtin classes
 import './vcl/classes';
 import './vcl/controls';
+import './vcl/net';
 import './vcl/actions';
 import './vcl/dbcontrols';
 import './vcl/office';

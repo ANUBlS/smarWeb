@@ -4,11 +4,12 @@ from __future__ import annotations
 from fastapi.responses import JSONResponse
 from fastapi import APIRouter, Depends, Header
 
-from .. import gateway, registry
+from .. import gateway, outbound, registry
 from ..config import settings
-from ..schemas import (ApplyRecordRequest, ApplyRecordResult, CursorRequest, ErrorBody, ExecuteRequest, ExecuteResult, FetchRequest, FetchResult, LogonRequest,
+from ..schemas import (ApplyRecordRequest, ApplyRecordResult, CursorRequest, ErrorBody, ExecuteRequest, ExecuteResult, FetchRequest, FetchResult, HttpRequest, HttpResult,
+                       LogonRequest,
                        LogonResult, OkResult, PackageCallRequest, PackageCallResult, QueryRequest, QueryResult,
-                       SavepointRequest)
+                       SavepointRequest, SessionResult)
 from ..sessions import Session, store
 
 router = APIRouter(prefix='/api', tags=['Gateway'], responses={400: {'model': ErrorBody}, 401: {'model': ErrorBody}})
@@ -37,7 +38,11 @@ def logon(r: LogonRequest):
         raise gateway.GatewayError(12154, f'ORA-12154: TNS:could not resolve the connect identifier {e}') from e
     except Exception as e:  # noqa: BLE001 - driver error
         raise gateway.oracle_error(e) from e
-    info = gateway.session_info(s)
+    try:
+        info = gateway.session_info(s)
+    except Exception as e:  # noqa: BLE001 - do not leave the connection behind
+        store.close(s.id)
+        raise gateway.oracle_error(e) from e
     return LogonResult(sessionId=s.id, username=s.username, database=s.database, **info)
 
 
@@ -45,6 +50,20 @@ def logon(r: LogonRequest):
 def logoff(s: Session = Depends(current)):
     store.close(s.id)
     return OkResult()
+
+
+@router.get('/session', response_model=SessionResult, summary='User of this session')
+def session(x_sb_session: str | None = Header(None)):
+    """Used by the web server to check who reads or writes the application log. Does not count as activity."""
+    s = store.get(x_sb_session, touch=False)
+    if not s:
+        raise gateway.GatewayError(401, 'Session expired or not logged on', status=401)
+    return SessionResult(username=s.username, database=s.database)
+
+
+@router.post('/http', response_model=HttpResult, summary='HTTP request of a form (TIdHTTP), to the hosts of SB_HTTP_HOSTS')
+def http(r: HttpRequest, s: Session = Depends(current)):
+    return outbound.request(r.method, r.url, r.headers, r.body, r.redirects, (r.timeoutMs or 30000) / 1000)
 
 
 @router.post('/query', response_model=QueryResult, summary='Open a dataset (TOracleDataSet.Open)')
@@ -77,11 +96,18 @@ def execute(r: ExecuteRequest, s: Session = Depends(current)):
 
 @router.post('/package', response_model=PackageCallResult, summary='Call a package routine (TOraclePackage.Call…)')
 def package(r: PackageCallRequest, s: Session = Depends(current)):
+    try:
+        registry.check_routine(r.package, r.name, r.source, s.username)
+    except PermissionError as e:
+        raise gateway.GatewayError(20403, str(e), status=403) from e
     return gateway.call_package(s, r.package, r.name, r.kind, r.mode, r.params)
 
 
 @router.post('/apply-record', response_model=ApplyRecordResult, summary='Post / delete a dataset record (DOA DML by ROWID)')
 def apply_record(r: ApplyRecordRequest, s: Session = Depends(current)):
+    _check(r.sql, r.source, s)
+    if settings.allowlist == 'enforce' and r.updatingTable and not registry.names_table(r.sql, r.updatingTable):
+        raise gateway.GatewayError(20403, f'{r.updatingTable} is not a table of the dataset {r.source}', status=403)
     return gateway.apply_record(s, r.model_dump())
 
 

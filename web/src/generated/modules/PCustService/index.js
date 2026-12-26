@@ -183,30 +183,6 @@ export default {
    "source": "Packages/PCustService2026/FormOperationShowLmpl.pas"
   },
   {
-   "unit": "FormOperationShowLmpl1",
-   "file": "FormOperationShowLmpl1",
-   "form": "TForm1",
-   "ok": 0,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TForm1"
-   ],
-   "source": "Packages/PCustService2026/FormOperationShowLmpl1.pas"
-  },
-  {
-   "unit": "FormStatementLmpl",
-   "file": "FormStatementLmpl",
-   "form": "TFormStatement",
-   "ok": 3,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TFormStatement"
-   ],
-   "source": "Packages/PCustService2026/FormStatementLmpl.pas"
-  },
-  {
    "unit": "FormStatmentlmpl",
    "file": "FormStatmentlmpl",
    "form": "TFormStatement",
@@ -379,18 +355,6 @@ export default {
    "source": "Packages/PCustService2026/SmsSending1.pas"
   },
   {
-   "unit": "UnitQaime",
-   "file": "Unit4",
-   "form": "TFormQaime",
-   "ok": 0,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TFormQaime"
-   ],
-   "source": "Packages/PCustService2026/Unit4.pas"
-  },
-  {
    "unit": "Unit7",
    "file": "Unit7",
    "form": "TForm7",
@@ -437,18 +401,6 @@ export default {
     "TForm_embasTrans"
    ],
    "source": "Packages/PCustService2026/UnitEmbasyTrans.pas"
-  },
-  {
-   "unit": "UnitForm_founder",
-   "file": "UnitForm_founder",
-   "form": "TForm_founder",
-   "ok": 0,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TForm_founder"
-   ],
-   "source": "Packages/PCustService2026/UnitForm_founder.pas"
   },
   {
    "unit": "UnitForm_other_change",
@@ -717,33 +669,18 @@ export default {
   "AccounFlagsLmpl",
   "Account_edit_Unit",
   "BProc_Trans",
-  "CC_ACCInUnit",
-  "CC_AccInForm_Unit",
-  "CC_AccOutForm_Unit",
-  "CC_AccState_Unit",
-  "CC_AccTransact_Unit",
-  "CC_AccTransaction_Unit",
-  "CC_Commision_Trans_Unit",
-  "CC_Country_Unit",
-  "CC_FormInterval_Unit",
-  "CC_Repairing_Unit",
-  "CC_Settings_Unit",
   "CMCurrencyEdit",
-  "CMHintBox",
   "CULogoutputImpl",
   "CommonDecls",
   "CommonDeclsImpl",
-  "Contractimpl",
   "Creditİmpl",
   "CurrencyToHRImpl",
   "CurrencyToHR_Azeri_Impl",
   "Cust_contactUnit",
   "CustomersImpl",
   "DMprop",
-  "DatModConstimpl",
   "DataCustNomImpl",
   "DepozLmpl",
-  "FlatsMgrIMPL",
   "Form1_BalCnImpl",
   "FormBalCnImpl",
   "FormCustNomImpl",
@@ -765,7 +702,6 @@ export default {
   "OpenAccountImpl",
   "OraVariables",
   "Payment_DataModul",
-  "RepContImpl",
   "ReportImpl",
   "RtDmImpl",
   "Rtl_AzeriAbo_Impl",
@@ -793,30 +729,18 @@ export default {
   "SBTransaction",
   "SBUtils",
   "SMSUnit",
-  "StatementFrmImpl",
   "TemporaryTransactionsFormImpl",
   "TemporaryTransactionsViewFormImpl",
   "Transaction_DataModuleUnit",
   "Transaction_DestinationImpl",
   "Transaction_PropertiesImpl",
-  "Unit7",
-  "Unit8",
-  "UnitAccBuyers",
-  "UnitAddBuyers",
   "UnitChangePasswordForm",
-  "UnitData",
   "UnitDataBussProc",
-  "UnitHesab",
   "UnitNote",
   "UnitPayment_order",
   "UnitProc_type",
-  "UnitRep",
-  "UnitReport",
-  "UnitReportR",
   "UnitSBOraLogOn",
-  "UnitTransView",
   "UnitTransaction",
-  "UnitUpdBuyers",
   "Unit_Archive",
   "Unit_Rekvezit",
   "Unit_Report",
@@ -830,7 +754,6 @@ export default {
   "addcombobox1",
   "cap_UntMainReport",
   "cap_UntSecondReport",
-  "cc_BuyersImpl",
   "cuCommonDecls",
   "cuTemporaryTransactionsViewFormImpl",
   "retelcommon",

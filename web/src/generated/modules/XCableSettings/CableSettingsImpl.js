@@ -678,7 +678,7 @@ export default function define($) {
   L0["post"] = (await $.mcall((await $.mv(L0["dataset"], "SQL")), "Add", [$.add($.add("order by ", (await $.mv(L0["column"], "FieldName"))), (await $.v(C, "orderbyAD")))]));
   await $.mcall(L0["dataset"], "Close", []);
   await $.mcall(L0["dataset"], "Open", []);
-  await $.stmt((await $.mcall((await $.mv(L0["dataset"], "SQL")), "Delete", [$.ref(async () => L0["post"], async ($t5) => { L0["post"] = $t5; })])));
+  await $.stmt((await $.mcall((await $.mv(L0["dataset"], "SQL")), "Delete", [L0["post"]])));
   return L0.result;
 }, {"params": ["DataSet", "Column"], "kind": "procedure", "ptypes": ["TOracleDataSet", "TColumn"]});
   U.method("TCableSettings", "DBGrid1TitleClick", async function DBGrid1TitleClick(Self, p0) {
@@ -711,13 +711,13 @@ export default function define($) {
   const C = $.chain(Self, U);
   const L0 = {"sender": $.copyArg(p0), result: undefined, "i": 0};
   await $.fixArgs(L0, ["sender"]);
-  { const $t6 = $.sub((await $.v(C, "ComponentCount")), 1);
+  { const $t5 = $.sub((await $.v(C, "ComponentCount")), 1);
     L0["i"] = 0;
-    let $t7 = true;
+    let $t6 = true;
     for (;;) {
-      if (!$t7) { L0["i"] = $.succ(L0["i"], 1); }
-      $t7 = false;
-      if (!($.ord(L0["i"]) <= $.ord($t6))) break;
+      if (!$t6) { L0["i"] = $.succ(L0["i"], 1); }
+      $t6 = false;
+      if (!($.ord(L0["i"]) <= $.ord($t5))) break;
       if ($.truthy((await $.and_(($.is_((await $.idx((await $.v(C, "Components")), [L0["i"]])), "TOracleDataSet")), async () => ($.eq((await $.mv((await $.idx((await $.v(C, "Components")), [L0["i"]])), "Tag")), 1)))))) {
         await $.mcall((await $.idx((await $.v(C, "Components")), [L0["i"]])), "Close", []);
         await $.mcall((await $.idx((await $.v(C, "Components")), [L0["i"]])), "Open", []);

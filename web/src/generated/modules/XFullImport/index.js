@@ -5,18 +5,6 @@ export default {
  "mainForm": "TFull_ImportImpl",
  "units": [
   {
-   "unit": "Form_ExcelSheetsImpl",
-   "file": "Form_ExcelSheetsImpl",
-   "form": "TForm_ExcelSheets",
-   "ok": 0,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TForm_ExcelSheets"
-   ],
-   "source": "Packages/Full_Import/Form_ExcelSheetsImpl.pas"
-  },
-  {
    "unit": "Form_ExcelSheetsUnit",
    "file": "Form_ExcelSheetsUnit",
    "form": "TForm_ExcelSheets",

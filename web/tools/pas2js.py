@@ -1381,7 +1381,10 @@ class Gen:
 
     def args_code(self, callee_name, args, sc):
         low = (callee_name or '').lower()
-        varpos = set(BUILTIN_VAR.get(low, [])) | set(self.sigs.get(low, []))
+        varpos = set(BUILTIN_VAR.get(low, []))
+        if low in ('delete', 'insert') and len(args) != 3:
+            varpos = set()  # SQL.Delete(PosT), Items.Insert(i, S): methods of lists, not System.Delete(S, i, n)
+        varpos |= set(self.sigs.get(low, []))
         out = []
         for i, a in enumerate(args):
             if i in varpos and self.is_lvalue(a):

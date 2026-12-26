@@ -15,22 +15,9 @@ export default {
     "TEmanet"
    ],
    "source": "Packages/Emanet/EmanetS.pas"
-  },
-  {
-   "unit": "Unit_ReportX",
-   "file": "Unit_ReportX",
-   "form": "TReportX",
-   "ok": 0,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TReportX"
-   ],
-   "source": "Packages/Emanet/Unit_ReportX.pas"
   }
  ],
  "lib": [
-  "Data_Unit",
   "OraVariables",
   "SBAccount",
   "SBAlert",

@@ -69,13 +69,8 @@ export default {
   "SBTransaction",
   "SBUtils",
   "TemporaryTransactionsViewFormImpl",
-  "Uninfo",
-  "Unit1",
-  "Unit2",
   "UnitChangePasswordForm",
   "UnitSBOraLogOn",
-  "Unthsd",
-  "ZamirImpl1",
   "sboapiDataModuleImpl"
  ],
  "plugins": {},

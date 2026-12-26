@@ -5,18 +5,6 @@ export default {
  "mainForm": "TCableMan",
  "units": [
   {
-   "unit": "CableAbout",
-   "file": "CableAbout",
-   "form": "TCableManAbout",
-   "ok": 1,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TCableManAbout"
-   ],
-   "source": "Packages/CableManager/CableAbout.pas"
-  },
-  {
    "unit": "CableManAccsImpl",
    "file": "CableManAccsImpl",
    "form": "TfrmAcc",

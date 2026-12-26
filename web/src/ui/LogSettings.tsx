@@ -1,7 +1,7 @@
 /* İdarəetmə / Jurnal ayarları: which events go to the daily log files, per module; log file viewer. */
 import { useEffect, useMemo, useState } from 'react';
 import { X, Save, RefreshCw, FileText } from 'lucide-react';
-import { loadLogSettings, saveLogSettings, flush, type LogSettings } from '../runtime/audit';
+import { loadLogSettings, saveLogSettings, flush, logFetch, type LogSettings } from '../runtime/audit';
 
 export interface ModuleChoice { name: string; caption: string }
 
@@ -96,8 +96,8 @@ function LogFiles() {
   const [err, setErr] = useState('');
   const load = async () => {
     try {
-      const r = await fetch('/applog/files', { cache: 'no-store' });
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      const r = await logFetch('/applog/files');
+      if (!r.ok) throw new Error((await r.json().catch(() => null))?.message ?? `HTTP ${r.status}`);
       const list = await r.json();
       setFiles(list);
       if (!cur && list.length) void open(list[0].name);
@@ -105,7 +105,7 @@ function LogFiles() {
   };
   const open = async (name: string) => {
     setCur(name);
-    const r = await fetch(`/applog/files/${encodeURIComponent(name)}`, { cache: 'no-store' });
+    const r = await logFetch(`/applog/files/${encodeURIComponent(name)}`);
     setText(r.ok ? await r.text() : `HTTP ${r.status}`);
   };
   useEffect(() => { void load(); }, []); // eslint-disable-line react-hooks/exhaustive-deps

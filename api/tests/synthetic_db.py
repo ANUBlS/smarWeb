@@ -64,6 +64,11 @@ def learn_tables():
                 if cols and not any(c.endswith('*') for c in cols):
                     TABLE_COLS.setdefault(t, set()).update(c for c in cols if re.fullmatch(r'[A-Z_][\w$#]*', c))
             learn_join_columns(d['sql'])
+        # statements the code builds: `Select kod_bFil, inn_Fil from Filialinfo where …`
+        for sql in registry.module(name).get('sql', []):
+            m = re.match(r'\s*select\s+([\w$#]+(?:\s*,\s*[\w$#]+)*)\s+from\s+([\w$#.]+)', sql, re.I)
+            if m:
+                TABLE_COLS.setdefault(m.group(2).split('.')[-1].upper(), set()).update(c.strip().upper() for c in m.group(1).split(','))
 
 
 def learn_join_columns(sql: str):
@@ -121,6 +126,11 @@ def learn_dfm_fields():
         while stack:
             o = stack.pop()
             stack.extend(o.get('children', []))
+            # persistent date fields: the column is a DATE whatever its name (unless another form reads a number there)
+            for c in o.get('children', []):
+                n, cls = c.get('props', {}).get('FieldName'), c.get('class', '')
+                if n and cls.endswith('Field'):
+                    FIELD_CLASSES.setdefault(n.upper(), set()).add('DATE' if re.match(r'TDate', cls) else 'OTHER')
             sql = '\n'.join(o.get('props', {}).get('SQL.Strings') or [])
             if not sql or re.search(r'\bjoin\b', sql, re.I):
                 continue
@@ -133,6 +143,38 @@ def learn_dfm_fields():
             names = [c.get('props', {}).get('FieldName') for c in o.get('children', []) if c.get('class', '').endswith('Field')]
             if t and names and not re.search(r'\bfrom\s+[\w$#.]+\s*\w*\s*,', sql, re.I):
                 TABLE_COLS.setdefault(t, set()).update(n.upper() for n in names if n and re.fullmatch(r'[A-Za-z_][\w$#]*', n))
+    # the same in concatenated statements: 'Select kod_bFil,inn_Fil from Filialinfo where kod_fil=''' + …
+    for mod in mod_sqls:
+        for js in glob.glob(mod + '/*.js'):
+            for cols, t in re.findall(r'"\s*select\s+([\w$#]+(?:\s*,\s*[\w$#]+)*)\s+from\s+([\w$#.]+)', open(js, encoding='utf-8').read(), re.I):
+                TABLE_COLS.setdefault(t.split('.')[-1].upper(), set()).update(c.strip().upper() for c in cols.split(','))
+    # `select x.*, b.name from XS_BENEFICIARY X, BankM b where x.rec_bank_id = b.id`: every alias.column is a
+    # column of that alias' table; columns the code reads belong to the table of the only star
+    for sqls in mod_sqls.values():
+        for sql in sqls.values():
+            al = aliases(sql)
+            for x, col in re.findall(r'\b([a-z]\w*)\s*\.\s*([a-z_][\w$#]*)', sql, re.I):
+                if x.upper() in al and col.upper() != 'ROWID':
+                    TABLE_COLS.setdefault(al[x.upper()], set()).add(col.upper())
+    # DataSet.FieldByName('status') in the code of `select * from …` datasets
+    for mod, sqls in mod_sqls.items():
+        low = {k.lower(): v for k, v in sqls.items()}
+        for js in glob.glob(mod + '/*.js'):
+            for ds, col in re.findall(r'"(\w+)"(?:, C, (?:false|true))?\)\)+, "(?:FieldByName|FindField|FieldValues)", \["([A-Za-z_][\w$#]*)"\]',
+                                      open(js, encoding='utf-8').read()):
+                sql = low.get(ds.lower(), '')
+                t = from_table(sql) if re.search(r'\*\s*from\b', sql, re.I) and not re.search(r'\bjoin\b|\bfrom\s+[\w$#.]+\s*\w*\s*,', sql, re.I) else None
+                if t:
+                    TABLE_COLS.setdefault(t, set()).add(col.upper())
+    # `with SomeDataSet do … FieldByName('dord')` does not name its dataset: every `select * from T` of the module
+    # gets the columns the module's code reads. (Whether T really has them only the bank's database can tell.)
+    for mod, sqls in mod_sqls.items():
+        code = ''.join(open(js, encoding='utf-8').read() for js in glob.glob(mod + '/*.js') if not js.endswith('index.js'))
+        read = {c.upper() for c in re.findall(r'"(?:FieldByName|FindField)", \["([A-Za-z_][\w$#]*)"\]', code, re.I)}
+        read |= {c.upper() for c in re.findall(r'\), \["([A-Za-z_][\w$#]*)"\]\)', code)}  # DataSet['dord']
+        stars = [*sqls.values(), *re.findall(r'"(\s*select\s*\*\s*from\s+[^"]*)"', code, re.I)]
+        for t in {t for q in stars if re.search(r'[\s,.t]\*\s*(?:,|from\b)', q, re.I) for t in {from_table(q), *(aliases(q).get(x.upper()) for x in re.findall(r'\b(\w+)\.\*', q))} if t}:
+            TABLE_COLS.setdefault(t, set()).update(read)
     for mod, grids in mod_grids.items():
         sqls, sources = mod_sqls[mod], mod_sources[mod]
         for src, cols in grids:
@@ -141,6 +183,19 @@ def learn_dfm_fields():
             if t:
                 TABLE_COLS.setdefault(t, set()).update(n.upper() for n in cols if n and re.fullmatch(r'[A-Za-z_][\w$#]*', n))
 
+
+
+def aliases(sql: str) -> dict[str, str]:
+    """ALIAS → TABLE of a statement without sub-queries, `from T1 a, T2 b` or `from T1 a join T2 b on …`."""
+    s = re.sub(r'--[^\n]*|/\*.*?\*/', ' ', sql, flags=re.S)
+    if len(re.findall(r'\bselect\b', s, re.I)) != 1:
+        return {}
+    m = re.search(r'\bfrom\b(.*?)(?:\bwhere\b|\border\s+by\b|\bgroup\s+by\b|$)', s, re.I | re.S)
+    out = {}
+    for t, al in re.findall(r'(?:^|,|\bjoin\b)\s*([\w$#.]+)\s+(?:as\s+)?(\w+)', m.group(1) if m else '', re.I):
+        if al.lower() not in ('left', 'right', 'inner', 'join', 'on', 'full', 'cross', 'outer'):
+            out[al.upper()] = t.split('.')[-1].upper()
+    return out
 
 
 def top_select(sql: str) -> str:
@@ -185,22 +240,25 @@ def select_list(sql: str) -> list[str]:
         if not it:
             continue
         if it == '*' or it.endswith('.*'):
-            t = from_table(s)
+            t = aliases(s).get(it[:-2].strip().upper()) or from_table(s)
             names += ['ROWID'] + sorted(TABLE_COLS.get(t, {'ID', 'NAME', 'CODE', 'DAT', 'AMMOUNT'}) - {'ROWID'})
             continue
-        a = re.search(r'\s+(?:as\s+)?"?([A-Za-z_][\w$#]*)"?\s*$', it, re.I)
-        if a and not re.search(r'[\w)]\s*$', it[:a.start()].strip()) is None:
+        a = re.search(r'''(?:\s+|(?<=[)']))(?:as\s+)?"?([A-Za-z_][\w$#]*)"?\s*$''', it, re.I)
+        if a and not re.search(r"[\w)']\s*$", it[:a.start()].strip()) is None:
             names.append(a.group(1).upper())
         else:
             names.append(re.sub(r'.*\.', '', it).strip('"').upper()[:30])
     return names
 
 
+FIELD_CLASSES: dict[str, set[str]] = {}
+
+
 def guess(name: str) -> str:
     n = name.upper()
     if n == 'ROWID':
         return 'ROWID'
-    if re.search(r'DAT|DATE|TIME', n):
+    if re.search(r'DAT|DATE|TIME', n) or FIELD_CLASSES.get(n) == {'DATE'}:
         return 'DATE'
     # BAL_CN, BAL_CN1 … are balance account numbers (integers), not balances
     if re.search(r'ID$|^ID|_ID|NO$|COUNT|CNT|KOD|CODE|VALUTE|VAL_ACC|STATUS|FLAG|TYPE|FIL|^BAL_CN', n):
@@ -244,7 +302,9 @@ class SyntheticCursor(FakeCursor):
             shown = {k: (v.value if hasattr(v, 'value') else v) for k, v in dict(binds or {}, **kw).items()}
             print('SQL', flat if len(flat) < 220 else flat[:150] + ' … ' + flat[-60:], shown or '', file=sys.stderr)
             names = select_list(sql) or ['VALUE']
-            types = [guess(n) for n in names]
+            # Max(dat) as BeginPeriod: the type of the column inside
+            inner = {n.upper(): c for c, n in re.findall(r'\b(?:max|min)\s*\(\s*(?:\w+\.)?(\w+)\s*\)\s+(?:as\s+)?(\w+)', sql, re.I)}
+            types = [guess(inner.get(n, n)) for n in names]
             cols = [(n, {'INT': 'NUMBER', 'ROWID': 'ROWID'}.get(t, t)) + ((10, 0) if t == 'INT' else ()) for n, t in zip(names, types)]
             head = top_select(sql)
             rest = sql[sql.find(head) + len(head):] if head else sql
@@ -259,6 +319,11 @@ class SyntheticCursor(FakeCursor):
             cyc = {k for k, n_ in enumerate(names) if big and re.fullmatch(r'VAL_ACC|VALUTE|CURRENCY|VAL_KOD', n_.upper())}
             self._set(cols, [tuple((i % 3) + 1 if k in cyc else value(n_, t, i) for k, (n_, t) in enumerate(zip(names, types)))
                              for i in range(n)])
+            # one record by ROWID (lock and re-select of a saved row): that row, not the first ones
+            rid = next((str(v) for v in vals if re.fullmatch(r'AAAR\d{4}', str(v))), None)
+            if rid and re.search(r'\browid\s*=\s*:', sql, re.I):
+                i = int(rid[4:])
+                self._rows = [tuple(value(n_, t, i) for n_, t in zip(names, types))]
             self.rowcount = len(self._rows)
             return
         shown = {k: (v.getvalue() if hasattr(v, 'getvalue') else getattr(v, 'value', v)) for k, v in dict(binds or {}, **kw).items()}

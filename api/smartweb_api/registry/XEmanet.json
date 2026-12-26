@@ -6,7 +6,6 @@
  "plugin": false,
  "plugins": {},
  "lib": [
-  "Data_Unit",
   "OraVariables",
   "SBAccount",
   "SBAlert",

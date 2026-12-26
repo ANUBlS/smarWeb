@@ -15,18 +15,6 @@ export default {
     "TFormImportService"
    ],
    "source": "Packages/ImportService/ImportServiceImpl1.pas"
-  },
-  {
-   "unit": "UnitHelp",
-   "file": "UnitHelp",
-   "form": "TFormHelp",
-   "ok": 1,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TFormHelp"
-   ],
-   "source": "Packages/ImportService/UnitHelp.pas"
   }
  ],
  "lib": [

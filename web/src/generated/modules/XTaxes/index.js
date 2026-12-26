@@ -66,9 +66,6 @@ export default {
   "SBSystem",
   "SBTransaction",
   "SBUtils",
-  "TaxsUnit",
-  "Unit1",
-  "Unit3",
   "UnitChangePasswordForm",
   "UnitSBOraLogOn",
   "sboapiDataModuleImpl"

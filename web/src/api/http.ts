@@ -4,7 +4,7 @@
  */
 import type {
   OracleApi, LogonRequest, LogonResult, QueryRequest, QueryResult, ExecuteRequest, ExecuteResult,
-  PackageCallRequest, PackageCallResult, ApplyRecordRequest, ApplyRecordResult,
+  PackageCallRequest, PackageCallResult, ApplyRecordRequest, ApplyRecordResult, HttpRequest, HttpResult,
 } from './types';
 import { OracleError } from './types';
 import { logger } from '../runtime/log';
@@ -48,7 +48,15 @@ export class HttpOracleApi implements OracleApi {
     this.session = res.sessionId;
     return res;
   }
-  async logoff() { await this.post('/logoff'); this.session = null; }
+  authHeaders(): Record<string, string> { return this.session ? { 'X-SB-Session': this.session } : {}; }
+  async logoff(leaving = false) {
+    const headers = this.authHeaders();
+    if (!this.session) return;
+    this.session = null;
+    // keepalive: the request survives the page (sendBeacon cannot carry the session header)
+    const sent = fetch(this.base.replace(/\/$/, '') + '/logoff', { method: 'POST', headers, keepalive: true }).catch(() => undefined);
+    if (!leaving) await sent;
+  }
   /** Çıxışlar → "Oracle sorğuları": every call with its module, dataset, rows and time; the SQL text at debug level. */
   private async traced<T>(kind: string, source: string | undefined, sql: string | undefined, f: () => Promise<T>, info: (r: T) => string): Promise<T> {
     const t0 = performance.now();
@@ -63,6 +71,9 @@ export class HttpOracleApi implements OracleApi {
       if (sql) logger.debug(sql.trim().replace(/\s+/g, ' ').slice(0, 1000));
       throw e;
     }
+  }
+  http(r: HttpRequest) {
+    return this.traced('http', `${r.method} ${r.url.split('?')[0]}`, undefined, () => this.post<HttpResult>('/http', r), (x) => `${x.status}`);
   }
   query(r: QueryRequest) {
     return this.traced('query', r.source, r.sql, () => this.post<QueryResult>('/query', { ...r, fieldHints: undefined }),

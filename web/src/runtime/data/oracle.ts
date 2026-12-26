@@ -194,7 +194,11 @@ export class TOracleDataSet extends TDataSet {
    *  SmartBank code relies on it (e.g. setting defaults right after Open, before Insert). */
   protected override browseWrite(f: import('./fields').TField, v: unknown) {
     const row = this.curRow();
-    if (row) row.v[f.key] = v;
+    if (row) {
+      row.orig ??= {};
+      if (!(f.key in row.orig)) row.orig[f.key] = row.v[f.key];
+      row.v[f.key] = v;
+    }
     return true;
   }
   SQL: TStrings;
@@ -375,7 +379,9 @@ export class TOracleDataSet extends TDataSet {
     };
     try {
       const r = await api.applyRecord({ source: this.sourceId(), sql: this.SQL.Text, updatingTable: this.UpdatingTable || undefined,
-        action, rowid: row.rowid ?? null, values: toApi(values), oldValues: toApi(old), fields: fieldNames });
+        action, rowid: row.rowid ?? null, values: toApi(values), oldValues: toApi(old), fields: fieldNames,
+        original: row.orig ? Object.fromEntries(Object.entries(toApi(row.orig)).filter(([k]) => k in row.orig!)) : undefined,
+        locking: str(this.LockingMode).toLowerCase() === 'lmnone' ? 'none' : 'check' });
       if (this.CommitOnPost) await api.commit();
       const back: Record<string, unknown> = {};
       if (r.values) for (const f of this.fields) if (f.key in r.values) back[f.key] = bindIn(r.values[f.key], f.fieldType.startsWith('date') ? 'date' : undefined);

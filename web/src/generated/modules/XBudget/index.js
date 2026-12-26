@@ -17,18 +17,6 @@ export default {
    "source": "Packages/BudgetMgr/BalansImpl.pas"
   },
   {
-   "unit": "BudgetAddFrm",
-   "file": "BudgetAddFrm",
-   "form": "TBudgetAddFr",
-   "ok": 1,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TBudgetAddFr"
-   ],
-   "source": "Packages/BudgetMgr/BudgetAddFrm.pas"
-  },
-  {
    "unit": "Dmbudgetimpl",
    "file": "Dmbudgetimpl",
    "form": "TDMBudget",
@@ -51,18 +39,6 @@ export default {
     "TBudgetSetAccaontfr"
    ],
    "source": "Packages/BudgetMgr/FrmAddBugcetimpl.pas"
-  },
-  {
-   "unit": "FrmAddBuugcetimpl",
-   "file": "FrmAddBuugcetimpl",
-   "form": "TBudgetAddFr",
-   "ok": 1,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TBudgetAddFr"
-   ],
-   "source": "Packages/BudgetMgr/FrmAddBuugcetimpl.pas"
   },
   {
    "unit": "FrmAddEditBdImpl",
@@ -111,18 +87,6 @@ export default {
     "TBudgetSetingFr"
    ],
    "source": "Packages/BudgetMgr/FrmSetingBudgetImpl.pas"
-  },
-  {
-   "unit": "Fshowimpl",
-   "file": "Fshowimpl",
-   "form": "TFrmshow",
-   "ok": 2,
-   "fail": 0,
-   "activeForm": null,
-   "classes": [
-    "TFrmshow"
-   ],
-   "source": "Packages/BudgetMgr/Fshowimpl.pas"
   },
   {
    "unit": "ReportFrmImpl",

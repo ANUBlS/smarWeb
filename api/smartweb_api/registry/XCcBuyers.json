@@ -6,23 +6,8 @@
  "plugin": false,
  "plugins": {},
  "lib": [
-  "CC_ACCInUnit",
-  "CC_AccInForm_Unit",
-  "CC_AccOutForm_Unit",
-  "CC_AccState_Unit",
-  "CC_AccTransact_Unit",
-  "CC_AccTransaction_Unit",
-  "CC_Commision_Trans_Unit",
-  "CC_Country_Unit",
-  "CC_FormInterval_Unit",
-  "CC_Repairing_Unit",
-  "CC_Settings_Unit",
   "CMHintBox",
-  "Contractimpl",
-  "DatModConstimpl",
-  "FlatsMgrIMPL",
   "OraVariables",
-  "RepContImpl",
   "SBAccount",
   "SBAlert",
   "SBAppInfo",
@@ -46,13 +31,8 @@
   "SBSystem",
   "SBTransaction",
   "SBUtils",
-  "UnitAccBuyers",
-  "UnitAddBuyers",
   "UnitChangePasswordForm",
-  "UnitData",
   "UnitSBOraLogOn",
-  "UnitUpdBuyers",
-  "cc_BuyersImpl",
   "sboapiDataModuleImpl"
  ],
  "datasets": [
@@ -307,109 +287,6 @@
     }
    ],
    "unit": "DatModConstimpl"
-  },
-  {
-   "name": "pledgetypes",
-   "source": "TDatModConstruction.pledgetypes",
-   "kind": "TOracleDataSet",
-   "sql": "SELECT id, type\n  FROM sbcm_pledgetypes",
-   "variables": [],
-   "unit": "DatModConstructionimpl"
-  },
-  {
-   "name": "Customers",
-   "source": "TDatModConstruction.Customers",
-   "kind": "TOracleDataSet",
-   "sql": "select id ,LASTNAME||'  '||FIRSTNAME||'  '||MIDDLENAME as byr_name  from cc_buyers",
-   "variables": [],
-   "unit": "DatModConstructionimpl"
-  },
-  {
-   "name": "Valutes",
-   "source": "TDatModConstruction.Valutes",
-   "kind": "TOracleDataSet",
-   "sql": "select *from avalute",
-   "variables": [],
-   "unit": "DatModConstructionimpl"
-  },
-  {
-   "name": "Filials",
-   "source": "TDatModConstruction.Filials",
-   "kind": "TOracleDataSet",
-   "sql": "select *from filial",
-   "variables": [],
-   "unit": "DatModConstructionimpl"
-  },
-  {
-   "name": "Credits",
-   "source": "TDatModConstruction.Credits",
-   "kind": "TOracleDataSet",
-   "sql": "select cont.id,\n       cont.contractno,\n       SBCM_CONSTRUCTION.get_credit_customers(cont.clientid) as CustName,\n       SBCM_CONSTRUCTION.get_contractaccount(ContAcc.loanaccid) as accno,\n       cont.opendate,\n       cont.closedate,\n       av.val_name,\n       cont.creditamount,\n       cont.amountflatkv,\n       SBCM_CONSTRUCTION.Get_CompanyID(cont.flatid) as companyid,\n       SBCM_CONSTRUCTION.Get_BuildingID(cont.flatid) as BuildingID,\n       cont.flatid,\n       cont.buildingno,\n       cont.blokno,\n       cont.flatno,\n       cont.branchid,\n       cont.usid,\n       cont.commitcontract as status,\n       state.rest,\n       SBCM_CONSTRUCTION.get_contractpayments(cont.id) as payamt \n       \nfrom  CONSTUCTION_CONTRACTS_ACTIVE cont ,\n      SBCM_CONSTRUCTION_ACCOUNTS  ContAcc,\n      CONSTUCTION_curr_state state,\n      avalute av\nwhere cont.id = ContAcc.id#\nand   Cont.id = state.id#   \nand   av.valute = cont.currency     \norder by :title    ",
-   "variables": [
-    {
-     "name": "TITLE",
-     "type": "subst"
-    }
-   ],
-   "unit": "DatModConstructionimpl"
-  },
-  {
-   "name": "CreditPurpose",
-   "source": "TDatModConstruction.CreditPurpose",
-   "kind": "TOracleDataSet",
-   "sql": "SELECT rowid,contnum,buyer,accid,branchid,flatid,\n      contcur,contamount,opendate,expdate,closedate,\n      interestrate,initialamount,userid,dueinterestrate\n  FROM cc_contracts \n  \nwhere id = :CrdID      \n     ",
-   "variables": [
-    {
-     "name": "CRDID",
-     "type": "integer"
-    }
-   ],
-   "unit": "DatModConstructionimpl"
-  },
-  {
-   "name": "Componies",
-   "source": "TDatModConstruction.Componies",
-   "kind": "TOracleDataSet",
-   "sql": "SELECT id, comp_name\n  FROM cc_companies\norder by comp_name\n",
-   "variables": [],
-   "unit": "DatModConstructionimpl"
-  },
-  {
-   "name": "buildings",
-   "source": "TDatModConstruction.buildings",
-   "kind": "TOracleDataSet",
-   "sql": "SELECT id, comp_id, bld_name\n  FROM cc_buildings\n--where comp_id = :comp_id\norder by bld_name\n",
-   "variables": [],
-   "unit": "DatModConstructionimpl"
-  },
-  {
-   "name": "Flats",
-   "source": "TDatModConstruction.Flats",
-   "kind": "TOracleDataSet",
-   "sql": "SELECT id, bld_id, flatnumber\n  FROM cc_flats  --where bld_id = :bld_id\norder by flatnumber",
-   "variables": [],
-   "unit": "DatModConstructionimpl"
-  },
-  {
-   "name": "Users",
-   "source": "TDatModConstruction.Users",
-   "kind": "TOracleDataSet",
-   "sql": "select id,name from user$\norder by name ",
-   "variables": [],
-   "unit": "DatModConstructionimpl"
-  },
-  {
-   "name": "Accounts",
-   "source": "TDatModConstruction.Accounts",
-   "kind": "TOracleDataSet",
-   "sql": "select id,name,acc_no from account\nwhere/* bal_cn1 in (SELECT  balcn\n  FROM sbcm_construction_links where parentid =(\nselect id from sbcm_construction_link where prname = 'CreditBal') )\nand */\nownid = :BID and\n close_dat is null\n",
-   "variables": [
-    {
-     "name": "BID",
-     "type": "integer"
-    }
-   ],
-   "unit": "DatModConstructionimpl"
   },
   {
    "name": "companie",

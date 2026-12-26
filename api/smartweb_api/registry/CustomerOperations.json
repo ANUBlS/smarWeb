@@ -22,15 +22,6 @@
   "AccounFlagsLmpl",
   "Account_edit_Unit",
   "BProc_Trans",
-  "CO_Choose_unit",
-  "CO_In_Unit",
-  "CO_Interval_unit",
-  "CO_MemorialRep1_unit",
-  "CO_Out_Unit",
-  "CO_Statement_impl",
-  "CO_TransactionPropertiesImpl",
-  "CO_datamod_impl",
-  "CO_reportUnit",
   "CULogoutputImpl",
   "CommonDeclsImpl",
   "Creditİmpl",
@@ -81,9 +72,6 @@
   "SBTransaction",
   "SBUtils",
   "SMSUnit",
-  "StatementDataModule",
-  "StatementImpl",
-  "StatementReportUnit",
   "TemporaryTransactionsFormImpl",
   "Transaction_DataModuleUnit",
   "Transaction_DestinationImpl",
@@ -108,11 +96,6 @@
   "addcombobox1",
   "cap_UntMainReport",
   "cap_UntSecondReport",
-  "co_commission_unit",
-  "co_info_unit",
-  "co_memorial",
-  "co_properties_unit",
-  "co_st_check",
   "cuCommonDecls",
   "cuTemporaryTransactionsViewFormImpl",
   "sboapiDataModuleImpl",
@@ -181,38 +164,6 @@
    "source": "TCO_Transactions.CreditAccData",
    "kind": "TOracleDataSet",
    "sql": "SELECT\n  A.ID,\n  A.ACC_NO,\n  SUBSTR(a.acc_no,(select value from settings where name='AccNoSearchPos'),30) as AccNoSearch,\n  A.VAL_ACC,\n  A.NAME,\n  B.CASHINCOMING AS ISCACHEACCOUNT,\n  t.ostat,\n  t.pok_ostat,\n  nvl(b.fromTrans,0) fromTrans\nFROM\n  ACCOUNT A\n ,BAL_SPR1 B \n ,tenostat t\nWHERE  \n  A.BAL_CN1 = B.BAL_CN\n  AND\n  A.CLOSE_DAT IS NULL\n  and t.acc_id = a.id\nORDER BY ACC_NO",
-   "variables": [],
-   "unit": "CO_Transact_Unitp"
-  },
-  {
-   "name": "DebitCurrencyData",
-   "source": "TCO_Transactions.DebitCurrencyData",
-   "kind": "TOracleDataSet",
-   "sql": "select\n  currency.valute as ID,\n  currency.val_name as SName,\n  currency.valu_name as Name,\n  rates.OSTAT as Rate\nfrom\n  avalute currency,\n  TEMPRATE rates\nwhere\n  rates.VAL_KOD = currency.VALUTE\norder by currency.valute",
-   "variables": [],
-   "unit": "CO_Transact_Unitp"
-  },
-  {
-   "name": "DebitAccData",
-   "source": "TCO_Transactions.DebitAccData",
-   "kind": "TOracleDataSet",
-   "sql": "SELECT\n  A.ID,\n  A.ACC_NO,\n  A.VAL_ACC,\n  A.NAME,\n  B.CASHINCOMING AS ISCACHEACCOUNT\nFROM\n  ACCOUNT A\n ,BAL_SPR1 B \nWHERE\n  A.BAL_CN1 = B.BAL_CN\n  AND\n  A.CLOSE_DAT IS NULL\nORDER BY ACC_NO\n ",
-   "variables": [],
-   "unit": "CO_Transact_Unitp"
-  },
-  {
-   "name": "CreditCurrencyData",
-   "source": "TCO_Transactions.CreditCurrencyData",
-   "kind": "TOracleDataSet",
-   "sql": "select\n  currency.valute as ID,\n  currency.val_name as SName,\n  currency.valu_name as Name,\n  rates.OSTAT as Rate\nfrom\n  avalute currency,\n  TEMPRATE rates\nwhere\n  rates.VAL_KOD = currency.VALUTE\norder by currency.valute",
-   "variables": [],
-   "unit": "CO_Transact_Unitp"
-  },
-  {
-   "name": "CreditAccData",
-   "source": "TCO_Transactions.CreditAccData",
-   "kind": "TOracleDataSet",
-   "sql": "SELECT\n  A.ID,\n  A.ACC_NO,\n  A.VAL_ACC,\n  A.NAME,\n  B.CASHINCOMING AS ISCACHEACCOUNT\nFROM\n  ACCOUNT A\n ,BAL_SPR1 B \nWHERE  \n  A.BAL_CN1 = B.BAL_CN\n  AND\n  A.CLOSE_DAT IS NULL\n\nORDER BY ACC_NO",
    "variables": [],
    "unit": "CO_Transact_Unitp"
   },
@@ -1704,14 +1655,6 @@
   },
   {
    "name": "BrowseCashInfo",
-   "source": "TForm3.BrowseCashInfo",
-   "kind": "TOracleDataSet",
-   "sql": "SELECT \n       issuedby,\n       max(id) as id, \n       max(person_doc) as person_doc, \n       max(seria) as seria, \n       max(docnumber) as docnumber, \n       max(fromwhen) as fromwhen\nFROM cashinfo \ngroup by issuedby\norder by issuedby",
-   "variables": [],
-   "unit": "Unit3"
-  },
-  {
-   "name": "BrowseCashInfo",
    "source": "TFormOrderInfo.BrowseCashInfo",
    "kind": "TOracleDataSet",
    "sql": "SELECT \n       issuedby,\n       max(id) as id, \n       max(person_doc) as person_doc, \n       max(seria) as seria, \n       max(docnumber) as docnumber, \n       max(fromwhen) as fromwhen\nFROM cashinfo \ngroup by issuedby\norder by issuedby",
@@ -1819,30 +1762,6 @@
     {
      "name": "update_CashInfo",
      "call": "CallProcedure"
-    }
-   ]
-  },
-  {
-   "component": "OraPackVExtraction",
-   "package": "V_Extraction",
-   "mode": "positional",
-   "source": "*.OraPackVExtraction",
-   "routines": [
-    {
-     "name": "check_account_number",
-     "call": "CallFloatFunction"
-    },
-    {
-     "name": "check_bal_number",
-     "call": "CallFloatFunction"
-    },
-    {
-     "name": "get_ostat",
-     "call": "CallProcedure"
-    },
-    {
-     "name": "get_rate",
-     "call": "CallFloatFunction"
     }
    ]
   },
