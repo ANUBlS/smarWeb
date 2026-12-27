@@ -278,6 +278,63 @@ name is added to `smartweb_api/registry/ready.json` after its checks pass (see *
 | P_CR_Conclusion — credit window (opened only from XGuaranty, which is waiting) | ⏸ waiting |
 | P_CM_DailyOper — credit window (reads dataset `odstime`, which the Delphi source never opens) | ⏸ waiting |
 | P_CMCrdFilter — credit window ("Ləğv et" uses a panel the Delphi source no longer sets (its assignment is commented out)) | ⏸ waiting |
+| P_NewDepositsApplyMoney — deposit window (6 datasets; dm_credit_tranches, sb_aca) | ✅ ready |
+| P_NewDepositsApplyMoneyArchive — deposit window (4 datasets; dm_credit_tranches, sb_aca) | ✅ ready |
+| P_NewDepositsBalanceSettings — deposit window (4 datasets) | ✅ ready |
+| P_NewDepositsCapitalize — deposit window (3 datasets; dm_payment, sb_aca) | ✅ ready |
+| P_NewDepositsContract — deposit window (15 datasets; dm_contract) | ✅ ready |
+| P_NewDepositsControl — deposit window (3 datasets; dm_control) | ✅ ready |
+| P_NewDepositsExtractMoney — deposit window (4 datasets; dm_payment, sb_aca) | ✅ ready |
+| P_NewDepositsExtractMoneyArchive — deposit window (4 datasets; dm_payment, sb_aca) | ✅ ready |
+| P_NewDepositsFilter — deposit window (7 datasets) | ✅ ready |
+| P_NewDepositsLogs — deposit window (3 datasets) | ✅ ready |
+| P_NewDepositsPercentConverting — deposit window (7 datasets; dm_calculator) | ✅ ready |
+| P_NewDepositsPercentSettings — deposit window (10 datasets; PieceSofWriting, dm_percent_converting, sb_aca) | ✅ ready |
+| P_NewDepositsProlongation — deposit window (2 datasets; dm_prolongation, sb_aca) | ✅ ready |
+| P_NewDepositsSettings — deposit window (12 datasets; DM_RPDEPOSITORY, dm_stored_programs, sbcm_rpdepository_new) | ✅ ready |
+| P_NewDepositsShedule — deposit window (4 datasets; DM_PAYMENT_SCHEDULES, dm_calculator, dm_stored_programs) | ✅ ready |
+| P_NewDepositsUntimelyEtMoney — deposit window (3 datasets; dm_payment) | ✅ ready |
+| P_SBDM_ApplyMoney — deposit window (4 datasets; sbcm_credit_tranches) | ✅ ready |
+| P_SBDM_ApplyMoney_new — deposit window (4 datasets; sb_aca, sbcm_credit_tranches_new) | ✅ ready |
+| P_SBDM_Capitalize — deposit window (2 datasets; sbcm_payment) | ✅ ready |
+| P_SBDM_Capitalize_new — deposit window (2 datasets; sb_aca, sbcm_payment_new) | ✅ ready |
+| P_SBDM_Contract — deposit window (15 datasets; sbcm_contract) | ✅ ready |
+| P_SBDM_Contract_new — deposit window (17 datasets; sbcm_contract_new) | ✅ ready |
+| P_SBDM_Control — deposit window (3 datasets; SBCM_CONTROL) | ✅ ready |
+| P_SBDM_ExtractMoney — deposit window (4 datasets; sbcm_payment) | ✅ ready |
+| P_SBDM_ExtractMoney_new — deposit window (4 datasets; sb_aca, sbcm_payment_new) | ✅ ready |
+| P_SBDM_Filter — deposit window (7 datasets) | ✅ ready |
+| P_SBDM_PartialPayment_new — deposit window (6 datasets; sb_aca, sbcm_payment_new) | ✅ ready |
+| P_SBDM_PercentChange — deposit window (1 datasets; sbcm_credit_tranches) | ✅ ready |
+| P_SBDM_PercentConverting — deposit window (7 datasets; sbcm_percent_converting) | ✅ ready |
+| P_SBDM_PercentSettings — deposit window (6 datasets) | ✅ ready |
+| P_SBDM_PercentSettings_new — deposit window (8 datasets; sb_aca, sbcm_percent_converting_new) | ✅ ready |
+| P_SBDM_Prognoz — deposit window (4 datasets) | ✅ ready |
+| P_SBDM_Prolongation — deposit window (2 datasets; sbcm_prolongation) | ✅ ready |
+| P_SBDM_Prolongation_new — deposit window (2 datasets; sb_aca, sbcm_prolongation_new) | ✅ ready |
+| P_SBDM_Settings — deposit window (14 datasets; SBCM_RPDEPOSITORY, sbcm_rpdepository) | ✅ ready |
+| P_SBDM_Settings_new — deposit window (14 datasets; SBCM_RPDEPOSITORY_new, sbcm_rpdepository_new) | ✅ ready |
+| P_SBDM_TaxPayments — deposit window (2 datasets) | ✅ ready |
+| P_SBDM_TransactionViewer_2 — deposit window (a second copy; the only call to it is commented out in the Delphi source) | ⏸ waiting |
+| P_SBDM_UntimelyEtMoney — deposit window (3 datasets; sbcm_payment) | ✅ ready |
+| P_SBDM_UntimelyEtMoney_new — deposit window (3 datasets; sbcm_payment_new) | ✅ ready |
+| P_Sbdm_Shedule_new — deposit window (4 datasets; SBCM_PAYMENT_SCHEDULE1_new, sbcm_percent_converting_new) | ✅ ready |
+| P_SBDM_TransactionViewer — deposit window (10 datasets) | ✅ ready |
+| P_CM_CardPercentViewer — credit window (4 datasets) | ✅ ready |
+| P_CM_CreditArchViewer — credit window (1 datasets) | ✅ ready |
+| P_SBDM_DepozitAccSettings_new — deposit window (the form is empty in the Delphi source) | ⏸ waiting |
+| P_Guarantee — window (8 datasets; CM_GUARANTE) | ✅ ready |
+| P_Investisiya_Contracts — investment window (13 datasets) | ✅ ready |
+| P_Investisiya_settings — investment window (4 datasets) | ✅ ready |
+| P_Investment_Transaction — investment window (7 datasets; ins_investment) | ✅ ready |
+| P_Investment_payment — investment window (8 datasets; ins_investment) | ✅ ready |
+| P_NominalCustomers — window (35 datasets; PG_PCustService) | ✅ ready |
+| P_Open_account — window (3 datasets) | ✅ ready |
+| P_PcustXohks — window (28 datasets; SBOP, SB_ACA, XS_CONTROL) | ✅ ready |
+| P_TransInfoPack — window (13 datasets) | ✅ ready |
+| P_Sb_General — window (151 datasets; MMX, PG_PCustService, P_Business_Proc, SBOP) | ✅ ready |
+| P_InvestmentPercentConverting — window (the table of the form has no data source in the Delphi source) | ⏸ waiting |
+| P_Ferid — window (nothing in the program opens it) | ⏸ waiting |
 | all others | gateway works; own Swagger section pending |
 
 The web client uses the gateway for **every** module already; the per-module sections document and

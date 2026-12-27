@@ -19,7 +19,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from dfm2json import parse_file as parse_dfm, shown_texts  # noqa: E402
 from source_fixes import fixed_path  # noqa: E402
 from modules import ACTIONS, REPORT_ACTIONS  # noqa: E402
-from extra_modules import EXTRA, EXTRA_ROOT, CATEGORY_ORDER, FIRST_ACTION, MENU_HIDDEN, INI_MENU_HIDDEN, PLUGIN_FAMILIES  # noqa: E402
+from extra_modules import EXTRA, EXTRA_ROOT, CATEGORY_ORDER, FIRST_ACTION, MENU_HIDDEN, INI_MENU_HIDDEN, PLUGIN_FAMILIES, PLUGIN_SOURCE  # noqa: E402
 from pas2js import parse_unit_file, collect_sigs, gen_unit, PasError  # noqa: E402
 
 REPO = os.environ.get('SMARWEB_REPO') or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')) + '/'
@@ -479,6 +479,8 @@ def main():
             cands = dpk_index.get(ref)
             if not cands:
                 continue
+            if ref in PLUGIN_SOURCE:
+                cands = [f for f in cands if os.path.dirname(f[len(REPO):]) == PLUGIN_SOURCE[ref]] or cands
             usable = [f for f in cands if dpk_units(f)] or cands
             best = sorted(usable, key=lambda f: (-common(os.path.dirname(f[len(REPO):]), near),
                                                  bool(SKIP_DIR_RE.search('/' + f.lower())), len(f)))[0]

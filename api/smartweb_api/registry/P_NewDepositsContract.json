@@ -1,7 +1,7 @@
 {
  "name": "P_NewDepositsContract",
  "caption": "",
- "dir": "Packages/SBDM_Contract_new",
+ "dir": "NewDepositsManager/NewDepositsContract",
  "mainForm": null,
  "plugin": true,
  "plugins": {},
@@ -41,8 +41,21 @@
    "name": "ClientTypes",
    "source": "TNewDataModDepositsContract.ClientTypes",
    "kind": "TOracleDataSet",
-   "sql": "SELECT id, category\n  FROM sbcm_categories_new\n",
-   "variables": [],
+   "sql": "SELECT rowid,id,category,custategory,rezcategory,valcategory\n  FROM dm_categories where custategory=:custcategory and rezcategory=:rezcategory and valcategory=:valcategory\n",
+   "variables": [
+    {
+     "name": "CUSTCATEGORY",
+     "type": "integer"
+    },
+    {
+     "name": "REZCATEGORY",
+     "type": "integer"
+    },
+    {
+     "name": "VALCATEGORY",
+     "type": "integer"
+    }
+   ],
    "unit": "NewDepositsContractImpl"
   },
   {
@@ -57,7 +70,7 @@
    "name": "persons",
    "source": "TNewDataModDepositsContract.persons",
    "kind": "TOracleDataSet",
-   "sql": "SELECT id, name\n  FROM sbcm_persons_new",
+   "sql": "SELECT id, name\n  FROM dm_persons",
    "variables": [],
    "unit": "NewDepositsContractImpl"
   },
@@ -73,53 +86,7 @@
    "name": "Customers",
    "source": "TNewDataModDepositsContract.Customers",
    "kind": "TOracleDataSet",
-   "sql": "select id,name from customers",
-   "variables": [],
-   "unit": "NewDepositsContractImpl"
-  },
-  {
-   "name": "DepositAccs",
-   "source": "TNewDataModDepositsContract.DepositAccs",
-   "kind": "TOracleDataSet",
-   "sql": "SELECT   ac.id AS id, ac.kli_id AS custid, ac.acc_no AS accno,\n         ac.NAME AS clientname, ac.val_acc\n    FROM account ac\n   WHERE\n   kli_id = :CustID and\n   val_acc =:val_acc AND\n   (ac.bal_cn1 IN (SELECT accgroup\n                           FROM sbcm_acc_zone_info_new\n                          WHERE zoneid = (SELECT g.zoneid\n                                             FROM sbcm_acc_zones_new g\n                                            WHERE g.name = 'Deposit'))\n         )\nand close_dat is null\nORDER BY kli_id,accno",
-   "variables": [
-    {
-     "name": "VAL_ACC",
-     "type": "integer"
-    },
-    {
-     "name": "CUSTID",
-     "type": "integer"
-    }
-   ],
-   "unit": "NewDepositsContractImpl"
-  },
-  {
-   "name": "DepositPorps",
-   "source": "TNewDataModDepositsContract.DepositPorps",
-   "kind": "TOracleDataSet",
-   "sql": "SELECT cont.rowid,\n       cont.opendate, \n       cont.closedate, \n       cont.amount, \n       cont.contractno, \n       cont.contracttype,\n       cont.clienttype,\n       cont.sid#, \n       cont.branchid,\n       cont.Autopr, \n       cont.currency, \n       cont.personaltype,\n       cont.customerid,\n       cont.capitalperid,\n       cont.periodid,\n       sbcm_stored_programs_new.GetpercentCollection(cont.id) as interest,\n       ointr.overdueinterest,\n       ointr.dueinterest,\n       acc.contractaccid,\n       acc.clientaccid,\n       acc.interestaccid,\n       acc.booroweraccid,\n       acc.BEFO_INTERESTPEYTACCID,\n       cont.firstinterestpaydat\n  FROM sbcm_contracts_new cont,\n       sbcm_overdueinterests_new ointr,\n       sbcm_contract_accounts_new acc\n where \n      cont.id = :ContractID and     \n      ointr.id# = :ContractID and\n      acc.id# = :ContractID \n    \n       ",
-   "variables": [
-    {
-     "name": "CONTRACTID",
-     "type": "integer"
-    }
-   ],
-   "unit": "NewDepositsContractImpl"
-  },
-  {
-   "name": "DepositTypes1",
-   "source": "TNewDataModDepositsContract.DepositTypes1",
-   "kind": "TOracleDataSet",
-   "sql": "SELECT id, type,withdrawtype\n  FROM sbcm_deposit_types_new",
-   "variables": [],
-   "unit": "NewDepositsContractImpl"
-  },
-  {
-   "name": "ClientAccs",
-   "source": "TNewDataModDepositsContract.ClientAccs",
-   "kind": "TOracleDataSet",
-   "sql": "SELECT   ac.id AS id, ac.kli_id AS custid, ac.acc_no AS accno,\n         ac.NAME AS clientname, ac.val_acc\n    FROM account ac\n   WHERE\n    kli_id = :CustID and\n   (ac.bal_cn1 IN (SELECT accgroup\n                           FROM sbcm_acc_zone_info_new\n                          WHERE zoneid = (SELECT g.zoneid\n                                             FROM sbcm_acc_zones_new g\n                                            WHERE g.name = 'Account'))\n         )\nand close_dat is null\nORDER BY kli_id,accno\n",
+   "sql": "select rowid,id,name,nerezident,cust_type, case when\nnvl(cust_type,0)=0 then ' Hüquqi ' else   ' Fiziki ' end custtype_name from customers where id=:custid and close_dat is  null and cust_type<>4",
    "variables": [
     {
      "name": "CUSTID",
@@ -129,27 +96,10 @@
    "unit": "NewDepositsContractImpl"
   },
   {
-   "name": "InterestsAccs",
-   "source": "TNewDataModDepositsContract.InterestsAccs",
+   "name": "DepositTypes",
+   "source": "TNewDataModDepositsContract.DepositTypes",
    "kind": "TOracleDataSet",
-   "sql": "SELECT   ac.id AS id, ac.kli_id AS custid, ac.acc_no AS accno,\n         ac.NAME AS clientname, ac.val_acc\n    FROM account ac\n   WHERE\n   kli_id = :CustID and\n   val_acc =:val_acc AND\n   (ac.bal_cn1 IN (SELECT accgroup\n                           FROM sbcm_acc_zone_info_new\n                          WHERE zoneid = (SELECT g.zoneid\n                                             FROM sbcm_acc_zones_new g\n                                            WHERE g.name = 'Percent'))\n         )\nand close_dat is null\nORDER BY kli_id,accno\n",
-   "variables": [
-    {
-     "name": "VAL_ACC",
-     "type": "integer"
-    },
-    {
-     "name": "CUSTID",
-     "type": "integer"
-    }
-   ],
-   "unit": "NewDepositsContractImpl"
-  },
-  {
-   "name": "CreditAccs",
-   "source": "TNewDataModDepositsContract.CreditAccs",
-   "kind": "TOracleDataSet",
-   "sql": "SELECT   ac.id AS id, ac.kli_id AS custid, ac.acc_no AS accno,\n         ac.NAME AS clientname, ac.val_acc\n    FROM account ac\n   WHERE\n   (ac.bal_cn1 IN (SELECT accgroup\n                           FROM sbcm_acc_zone_info_new\n                          WHERE zoneid = (SELECT g.zoneid\n                                             FROM sbcm_acc_zones_new g\n                                            WHERE g.name = 'Credit'))\n         )\nand close_dat is null\nORDER BY kli_id,accno\n",
+   "sql": "SELECT id, type,status\n  FROM dm_types \n",
    "variables": [],
    "unit": "NewDepositsContractImpl"
   },
@@ -157,7 +107,7 @@
    "name": "DepCapperiod",
    "source": "TNewDataModDepositsContract.DepCapperiod",
    "kind": "TOracleDataSet",
-   "sql": "select id,period,description,periodid from sbcm_depcapitalperiods_new\nwhere periodid = :periodid\norder by period",
+   "sql": "select \n   id,\n   period,\n   description||'('||(select withdrtypedesc from dm_addtypes where withdrtype=type#)||')' as description,\n   periodid \nfrom \n  dm_depcapitalperiods\nwhere \n   periodid = :periodid\norder by period",
    "variables": [
     {
      "name": "PERIODID",
@@ -170,7 +120,7 @@
    "name": "DepPeriods",
    "source": "TNewDataModDepositsContract.DepPeriods",
    "kind": "TOracleDataSet",
-   "sql": "select id,period,description,depid,period_type from sbcm_depperiods_new\n\nwhere depid = :depid\norder by period ",
+   "sql": "select id,period,description,depid,period_type from dm_depperiods\n\nwhere depid = :depid\norder by period ",
    "variables": [
     {
      "name": "DEPID",
@@ -180,82 +130,119 @@
    "unit": "NewDepositsContractImpl"
   },
   {
-   "name": "BoorowerAccs",
-   "source": "TNewDataModDepositsContract.BoorowerAccs",
-   "kind": "TOracleDataSet",
-   "sql": "SELECT   ac.id AS id, ac.kli_id AS custid, ac.acc_no AS accno,\n         ac.NAME AS clientname, ac.val_acc\n    FROM account ac\n   WHERE\n    kli_id = :CustID and\n    val_acc =:val_acc AND\n   (ac.bal_cn1 IN (SELECT accgroup\n                           FROM sbcm_acc_zone_info_new\n                          WHERE zoneid = (SELECT g.zoneid\n                                             FROM sbcm_acc_zones_new g\n                                            WHERE g.name = 'Account'))\n         )\nand close_dat is null\nORDER BY kli_id,accno\n\n",
-   "variables": [
-    {
-     "name": "VAL_ACC",
-     "type": "integer"
-    },
-    {
-     "name": "CUSTID",
-     "type": "integer"
-    }
-   ],
-   "unit": "NewDepositsContractImpl"
-  },
-  {
    "name": "usrs",
    "source": "TNewDataModDepositsContract.usrs",
    "kind": "TOracleDataSet",
-   "sql": "select id,lower(name) as name from user$",
+   "sql": "select id,lower(name) as name from smart.user$",
    "variables": [],
    "unit": "NewDepositsContractImpl"
   },
   {
-   "name": "DSBEFO_INTERESTPEYTACC",
-   "source": "TNewDataModDepositsContract.DSBEFO_INTERESTPEYTACC",
+   "name": "ODSAccno",
+   "source": "TNewDataModDepositsContract.ODSAccno",
    "kind": "TOracleDataSet",
-   "sql": "SELECT   ac.id AS id, ac.kli_id AS custid, ac.acc_no AS accno,\n         ac.NAME AS clientname, ac.val_acc\n    FROM account ac\n   WHERE\n   kli_id = :CustID and\n   val_acc =:val_acc AND\n   (ac.bal_cn1 IN (SELECT accgroup FROM sbcm_acc_zone_info\nWHERE zoneid = (SELECT g.zoneid\nFROM sbcm_acc_zones g\nWHERE g.name = 'BefoPercent'))\n         )\nand close_dat is null\nORDER BY kli_id,accno\n",
+   "sql": "select * from dm_accno_columname",
+   "variables": [],
+   "unit": "NewDepositsContractImpl"
+  },
+  {
+   "name": "DmDepositPerSettings",
+   "source": "TNewDataModDepositsContract.DmDepositPerSettings",
+   "kind": "TOracleDataSet",
+   "sql": "select c.rowid,c.* from dm_depositpersettings c where c.depid=:depid and c.periodid=:periodid and c.capitalid=:capitalid and c.currencyid=:currencyid\nand firstamount<=:amount and lastamount>=:amount",
    "variables": [
     {
-     "name": "CUSTID",
+     "name": "DEPID",
      "type": "integer"
     },
     {
-     "name": "VAL_ACC",
+     "name": "PERIODID",
+     "type": "integer"
+    },
+    {
+     "name": "CAPITALID",
+     "type": "integer"
+    },
+    {
+     "name": "CURRENCYID",
+     "type": "integer"
+    },
+    {
+     "name": "AMOUNT",
+     "type": "float"
+    }
+   ],
+   "unit": "NewDepositsContractImpl"
+  },
+  {
+   "name": "DmProlanqasiya",
+   "source": "TNewDataModDepositsContract.DmProlanqasiya",
+   "kind": "TOracleDataSet",
+   "sql": "select 0 id,'Olunmasın' name from dual\nunion\nselect 1 id,'Olunsun' name from dual",
+   "variables": [],
+   "unit": "NewDepositsContractImpl"
+  },
+  {
+   "name": "DepositPorps",
+   "source": "TNewDataModDepositsContract.DepositPorps",
+   "kind": "TOracleDataSet",
+   "sql": "select cont.rowid,\n       cont.id,\n       cont.opendate, \n       cont.closedate, \n       cont.amount, \n       cont.contractno, \n       cont.contracttype,\n       cont.clienttype,\n       cont.sid#, \n       cont.branchid,\n       cont.currency, \n       cont.personaltype,\n       cont.customerid,\n       cont.capitalperid,\n       cont.periodid,\n       cont.interest,\n       cont.overdueinterest,\n       cont.dueinterest,\n       cont.firstinterestpaydat,\n       cont.prolanid,\n       cont.tocard,\n       cont.agentid,\n       cont.personsid,\n       cont.prizeid,\n       cont.deppersetid,\n       cont.bonusstatus\n     \nfrom   \n   dm_contracts cont\n  \nwhere \n      cont.id = :ContractID \n       ",
+   "variables": [
+    {
+     "name": "CONTRACTID",
      "type": "integer"
     }
    ],
    "unit": "NewDepositsContractImpl"
   },
   {
-   "name": "DSsbcm_dep_t_Befoperc",
-   "source": "TNewDataModDepositsContract.DSsbcm_dep_t_Befoperc",
+   "name": "CreditContractno",
+   "source": "TNewDataModDepositsContract.CreditContractno",
    "kind": "TOracleDataSet",
-   "sql": "SELECT *\n  FROM sbcm_deposit_types",
+   "sql": "select \n   creditid,\n   numberofcredit,\n   boorowerid,\n   dateofconclusion,\n   duedatefirstcontract,\n   creditlineamount,\n   annualyinterestrate,\n   rest,\n   interestrest,\n   branchid\nfrom \n  cm_portfolio p,\n  cm_curr_state s \nwhere \n   p.id=s.creditid\n and\n   instr(p.depozitids,:contractid)>0",
+   "variables": [
+    {
+     "name": "CONTRACTID",
+     "type": "integer"
+    }
+   ],
+   "unit": "NewDepositsContractImpl"
+  },
+  {
+   "name": "DmContractType",
+   "source": "TNewDataModDepositsContract.DmContractType",
+   "kind": "TOracleDataSet",
+   "sql": "select * from dm_contract_type\norder by topid",
    "variables": [],
    "unit": "NewDepositsContractImpl"
   }
  ],
  "packages": [
   {
-   "component": "sbcm_contract",
-   "package": "sbcm_contract_new",
+   "component": "dm_contract",
+   "package": "dm_contract",
    "mode": "named",
-   "source": "TNewDataModDepositsContract.sbcm_contract",
+   "source": "TNewDataModDepositsContract.dm_contract",
    "routines": [
     {
-     "name": "Check_BankAccount",
-     "call": "CallBooleanFunction"
+     "name": "dmaddcontract",
+     "call": "CallProcedure"
     },
     {
-     "name": "GetPeriod",
+     "name": "dmgenerateaccountnumber",
+     "call": "CallProcedure"
+    },
+    {
+     "name": "dmupdatecontract",
+     "call": "CallProcedure"
+    },
+    {
+     "name": "getaddaccount",
      "call": "CallIntegerFunction"
     },
     {
-     "name": "Get_DefaultContractRate",
-     "call": "CallFloatFunction"
-    },
-    {
-     "name": "NewDeposit",
-     "call": "CallProcedure"
-    },
-    {
-     "name": "UpdateDeposit",
-     "call": "CallProcedure"
+     "name": "getcontractno",
+     "call": "CallStringFunction"
     }
    ]
   }

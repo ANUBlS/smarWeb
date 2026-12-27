@@ -1112,14 +1112,6 @@
   "sql": 0
  },
  {
-  "name": "P_CargoBlank",
-  "caption": "",
-  "plugin": true,
-  "datasets": 12,
-  "packages": 2,
-  "sql": 0
- },
- {
   "name": "P_Cm_AutoReserve_Settings",
   "caption": "",
   "plugin": true,
@@ -1184,38 +1176,6 @@
   "sql": 0
  },
  {
-  "name": "P_InsContracterminated",
-  "caption": "",
-  "plugin": true,
-  "datasets": 12,
-  "packages": 2,
-  "sql": 0
- },
- {
-  "name": "P_InsPayment",
-  "caption": "",
-  "plugin": true,
-  "datasets": 17,
-  "packages": 3,
-  "sql": 0
- },
- {
-  "name": "P_InsPaymentPlan",
-  "caption": "",
-  "plugin": true,
-  "datasets": 9,
-  "packages": 2,
-  "sql": 0
- },
- {
-  "name": "P_Ins_ReinsR_contract",
-  "caption": "",
-  "plugin": true,
-  "datasets": 6,
-  "packages": 0,
-  "sql": 0
- },
- {
   "name": "P_Investisiya_Contracts",
   "caption": "",
   "plugin": true,
@@ -1256,14 +1216,6 @@
   "sql": 0
  },
  {
-  "name": "P_Loss",
-  "caption": "",
-  "plugin": true,
-  "datasets": 47,
-  "packages": 3,
-  "sql": 0
- },
- {
   "name": "P_NewDepositsApplyMoney",
   "caption": "",
   "plugin": true,
@@ -1297,14 +1249,6 @@
  },
  {
   "name": "P_NewDepositsContract",
-  "caption": "",
-  "plugin": true,
-  "datasets": 17,
-  "packages": 1,
-  "sql": 0
- },
- {
-  "name": "P_NewDepositsContract_2",
   "caption": "",
   "plugin": true,
   "datasets": 15,
@@ -1448,44 +1392,12 @@
   "sql": 0
  },
  {
-  "name": "P_PaymenTerminateimpl",
-  "caption": "",
-  "plugin": true,
-  "datasets": 6,
-  "packages": 2,
-  "sql": 0
- },
- {
-  "name": "P_Paymentloss",
-  "caption": "",
-  "plugin": true,
-  "datasets": 8,
-  "packages": 2,
-  "sql": 0
- },
- {
   "name": "P_PcustXohks",
   "caption": "",
   "plugin": true,
   "datasets": 28,
   "packages": 6,
   "sql": 15
- },
- {
-  "name": "P_Reinsurance",
-  "caption": "",
-  "plugin": true,
-  "datasets": 51,
-  "packages": 3,
-  "sql": 0
- },
- {
-  "name": "P_ResponsibilityBlank",
-  "caption": "",
-  "plugin": true,
-  "datasets": 7,
-  "packages": 2,
-  "sql": 0
  },
  {
   "name": "P_SBDM_ApplyMoney",
@@ -1816,14 +1728,6 @@
   "sql": 0
  },
  {
-  "name": "P_TravelBlank",
-  "caption": "",
-  "plugin": true,
-  "datasets": 12,
-  "packages": 2,
-  "sql": 0
- },
- {
   "name": "P_cm_Intcorrection",
   "caption": "",
   "plugin": true,
@@ -1916,14 +1820,6 @@
   "caption": "",
   "plugin": true,
   "datasets": 6,
-  "packages": 0,
-  "sql": 0
- },
- {
-  "name": "P_ins_reins_exelinp",
-  "caption": "",
-  "plugin": true,
-  "datasets": 0,
   "packages": 0,
   "sql": 0
  },

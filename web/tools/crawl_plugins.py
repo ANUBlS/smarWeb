@@ -20,8 +20,11 @@ REPO = os.path.join(HERE, '..', '..')
 OUT, ONLY = sys.argv[1], sys.argv[2].split(',')
 BASE = sys.argv[3] if len(sys.argv) > 3 else 'http://localhost:5173/'
 MAX_ACTIONS = int(os.environ.get('MAX_ACTIONS', '25'))
-MAX_PARAMS = int(os.environ.get('MAX_PARAMS', '12'))
-HOSTS = os.environ.get('HOSTS', 'XCreditsMgrSB,XCreditArchive,PCustService,XCalcRateAccount').split(',')
+MAX_PARAMS = int(os.environ.get('MAX_PARAMS', '20'))
+HOSTS = os.environ.get('HOSTS', 'XCreditsMgrSB,XCreditArchive,XDepositsMgr,XDepositsMgrNew,XNewDeposits,XNewDepositsArchive,PCustService,XCalcRateAccount,XInvestment').split(',')
+# packages whose InitPlugin takes more than the parameter: (host, further arguments)
+ARGS = {'P_Sb_General': ('PCustService', ['1', '1']), 'P_PcustXohks': ('PCustService', ['Name 1', '1']),
+        'P_TransInfoPack': ('PCustService', [])}
 # {host: [package, param]}: fills the main grid of the host first (the user does it with a filter)
 FILL = {'XCreditsMgrSB': ['CMSYSTEM.bpl', 'REFRESHDATA']}
 SKIP = re.compile(r'çap|print|bağla|çıxış|exit|close|excel|export|word|sil\b|delete', re.I)
@@ -55,7 +58,7 @@ def leaf(mod):
 
 
 def host_of(name):
-    for h in HOSTS:
+    for h in [ARGS[name][0]] if name in ARGS else HOSTS:
         for bpl, p in manifest(h)['plugins'].items():
             if p == name:
                 return h, bpl
@@ -82,7 +85,7 @@ def params_of(name, bpl):
                     _calls.append((p.lower(), a))
     out = [a for p, a in _calls if p == bpl]
     for u in manifest(name)['units']:
-        m = re.search(r'(?is)procedure\s+initplugin\b[^;]*?(?:\(([^)]*)\))?\s*;\s*(?:stdcall;|export;|cdecl;)*\s*'
+        m = re.search(r'(?is)procedure\s+(?:initplugin|exportproc)\b[^;]*?(?:\(([^)]*)\))?\s*;\s*(?:stdcall;|export;|cdecl;)*\s*'
                       r'(?:var|const|type|procedure|function|begin|resourcestring)\b.*?\nend;', text(os.path.join(REPO, u['source'])))
         if m and m[1]:
             arg = re.split(r'[,:;]', re.sub(r'(?i)^\s*(const|var)\s+', '', m[1]))[0].strip()
@@ -94,13 +97,20 @@ def params_of(name, bpl):
     seen = {}
     for a in out or ['']:
         seen.setdefault(a.lower(), a)
+    if os.environ.get('PARAMS'):  # only these
+        return os.environ['PARAMS'].split(',')
     return list(seen.values())[:MAX_PARAMS]
 
 
-START = """async ([bpl, param]) => {
+START = """async ([bpl, param, more = []]) => {
   window.__plg = 'running';
   const forms = [...window.__sbWindows.list].map(w => w.form).filter(f => f.__cls);
   const f = forms.find(f => f.__cls.findMethod('loadplugin')) || forms[0];
+  const ext = more.length && forms.find(f => f.__cls.findMethod('loadplugin' + (more.length + 1)));
+  if (ext) {
+    Promise.resolve(ext.__cls.findMethod('loadplugin' + (more.length + 1))(ext, bpl, param, ...more)).then(() => window.__plg = 'done', e => window.__plg = 'error: ' + (e.ClassName || '') + ' ' + (e.message || e));
+    return;
+  }
   const m = f && f.__cls.findMethod('loadplugin');
   const g = !m && f && await f.__cls.env.lookup('loadplugin');  // CommonDecls.LoadPlugin
   if (!m && typeof g !== 'function') { window.__plg = 'no LoadPlugin'; return; }
@@ -147,7 +157,7 @@ def main():
                 pg.on('pageerror', lambda e: perr.append(str(e)[:300]))
                 pg.on('dialog', lambda d: d.dismiss())
                 try:
-                    crawl(pg, perr, rec, host, bpl, param)
+                    crawl(pg, perr, rec, host, bpl, param, ARGS.get(name, (0, []))[1])
                 except Exception as e:  # noqa
                     rec['errors'].append(f'{param}: crawler: {str(e)[:200]}')
                 pg.close()
@@ -158,7 +168,7 @@ def main():
         b.close()
 
 
-def crawl(pg, perr, rec, host, bpl, param):
+def crawl(pg, perr, rec, host, bpl, param, more=()):
     tag = param or '-'
 
     def collect(where):
@@ -194,7 +204,7 @@ def crawl(pg, perr, rec, host, bpl, param):
             pg.wait_for_timeout(300)
 
     def open_plugin(where):
-        pg.evaluate(START, [bpl, param])
+        pg.evaluate(START, [bpl, param, list(more)])
         pg.wait_for_timeout(1300)
         state = pg.evaluate('() => window.__plg')
         if state.startswith(('error', 'no ')):
@@ -222,7 +232,7 @@ def crawl(pg, perr, rec, host, bpl, param):
     wins = pg.locator('section.win').count()
 
     if bpl.startswith('cu_'):  # the first call loads cuCommonDecls, see START
-        pg.evaluate(START, [bpl, param])
+        pg.evaluate(START, [bpl, param, list(more)])
         pg.wait_for_timeout(1000)
         back_to(0, 'load')
         pg.evaluate('() => window.__sbLogClear()')

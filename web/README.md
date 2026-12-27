@@ -12,7 +12,7 @@ Reports (QuickReport layouts under *Bankın hesabatları*) are out of scope for
 this phase and show a notice in the menu.
 
 Besides the 50 items of the SmartBank.ini menu, the menu has an **Əlavə modullar**
-root with 111 more ActiveX modules found in the repository (insurance, credits,
+root with 111 more ActiveX modules found in the repository (credits,
 deposits, SWIFT/transfers, cards, compliance, import, administration …). The list,
 categories and captions live in `tools/extra_modules.py`; copies of the same
 package (same `CLASS_` GUID) were merged and report-only packages were left out.
@@ -165,14 +165,16 @@ smarWeb (Delphi repo)
   an inert value that is logged once in the Output panel, instead of failing with an access
   violation. Real `nil` references in application code still raise `EAccessViolation`.
 
+The insurance modules (`Insurance/`) are not needed and not part of the web version.
+
 ### Modules calling modules
 
 - `TPlgModalContainer.ShowModal(GUID, Params)` opens the module registered under that ActiveX
   GUID as a modal window (`Set_Params`, `Set_Owner`, `UIObjectActivate`); the module closes it with
   `PostMessage(Owner, WM_USER + 139, ModalResult, 0)`. Modules that are only opened this way
-  (insurance policies, blanks, suggestions …) are not listed in the menu.
+  are not listed in the menu.
 - `LoadPackage('X.bpl')` + `GetProcAddress(h, 'InitPlugin')` load the run-time package built from
-  `X.dpk` and call its exported routine — the deposit/credit/insurance managers' sub-functions.
+  `X.dpk` and call its exported routine — the deposit/credit managers' sub-functions.
 
 ### Module hosting
 

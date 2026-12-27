@@ -857,6 +857,16 @@ fn('UnloadPackage', () => undefined);
 fn('LoadLibrary', () => 0);
 fn('FreeLibrary', () => true);
 fn('SendMessage', (h, m, w, l) => sendMessage(h, m, w, l));
+/** keybd_event(VK_RETURN, 0, 0, 0): the key goes to the control that has the focus once the running code is done
+ *  (`Edit.SetFocus; keybd_event(VK_RETURN …)` runs the edit's OnKeyPress, as if the user had pressed Enter). */
+const VK_KEYS: Record<number, string> = { 8: 'Backspace', 9: 'Tab', 13: 'Enter', 27: 'Escape', 32: ' ', 33: 'PageUp', 34: 'PageDown', 35: 'End', 36: 'Home', 37: 'ArrowLeft', 38: 'ArrowUp', 39: 'ArrowRight', 40: 'ArrowDown', 45: 'Insert', 46: 'Delete' };
+fn('keybd_event', (vk, _scan, flags) => {
+  const code = num(vk);
+  const key = VK_KEYS[code] ?? (code >= 112 && code <= 123 ? `F${code - 111}` : String.fromCharCode(code).toLowerCase());
+  const up = (num(flags) & 2) !== 0; // KEYEVENTF_KEYUP
+  setTimeout(() => (document.activeElement ?? document.body).dispatchEvent(
+    new KeyboardEvent(up ? 'keyup' : 'keydown', { key, keyCode: code, which: code, bubbles: true, cancelable: true } as KeyboardEventInit)), 0);
+});
 // GUIDs travel as their canonical upper-case string form
 const normGuid = (g: unknown) => { const s = str(g).trim().toUpperCase(); return s.startsWith('{') ? s : `{${s}}`; };
 fn('StringToGUID', (g) => normGuid(g));
