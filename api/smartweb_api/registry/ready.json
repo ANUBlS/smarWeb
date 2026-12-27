@@ -254,5 +254,15 @@
   "P_Sbdm_Shedule_new",
   "P_SBDM_TransactionViewer",
   "P_CM_CardPercentViewer",
-  "P_CM_CreditArchViewer"
+  "P_CM_CreditArchViewer",
+  "P_Guarantee",
+  "P_Investisiya_Contracts",
+  "P_Investisiya_settings",
+  "P_Investment_Transaction",
+  "P_Investment_payment",
+  "P_NominalCustomers",
+  "P_Open_account",
+  "P_PcustXohks",
+  "P_TransInfoPack",
+  "P_Sb_General"
 ]

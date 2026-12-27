@@ -323,6 +323,18 @@ name is added to `smartweb_api/registry/ready.json` after its checks pass (see *
 | P_CM_CardPercentViewer — credit window (4 datasets) | ✅ ready |
 | P_CM_CreditArchViewer — credit window (1 datasets) | ✅ ready |
 | P_SBDM_DepozitAccSettings_new — deposit window (the form is empty in the Delphi source) | ⏸ waiting |
+| P_Guarantee — window (8 datasets; CM_GUARANTE) | ✅ ready |
+| P_Investisiya_Contracts — investment window (13 datasets) | ✅ ready |
+| P_Investisiya_settings — investment window (4 datasets) | ✅ ready |
+| P_Investment_Transaction — investment window (7 datasets; ins_investment) | ✅ ready |
+| P_Investment_payment — investment window (8 datasets; ins_investment) | ✅ ready |
+| P_NominalCustomers — window (35 datasets; PG_PCustService) | ✅ ready |
+| P_Open_account — window (3 datasets) | ✅ ready |
+| P_PcustXohks — window (28 datasets; SBOP, SB_ACA, XS_CONTROL) | ✅ ready |
+| P_TransInfoPack — window (13 datasets) | ✅ ready |
+| P_Sb_General — window (151 datasets; MMX, PG_PCustService, P_Business_Proc, SBOP) | ✅ ready |
+| P_InvestmentPercentConverting — window (the table of the form has no data source in the Delphi source) | ⏸ waiting |
+| P_Ferid — window (nothing in the program opens it) | ⏸ waiting |
 | all others | gateway works; own Swagger section pending |
 
 The web client uses the gateway for **every** module already; the per-module sections document and
